@@ -12,43 +12,46 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.viewModels
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.runtime.collectAsState
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.glucoseforwatch.feature.sync.SyncExecutionResult
+import com.glucoseforwatch.mobile.ble.SensorLink
+import com.glucoseforwatch.mobile.ble.SimulatedSensorLink
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 import com.glucoseforwatch.mobile.sync.ActiveGlucoseSyncController
 import com.glucoseforwatch.mobile.sync.PhoneAutoSyncScheduler
 import com.glucoseforwatch.mobile.sync.PhoneGlucoseSyncEngine
-import com.glucoseforwatch.mobile.ui.DexcomEntryActivity
-import com.glucoseforwatch.mobile.ui.HomeViewModel
+import com.glucoseforwatch.mobile.ui.BleHomeStateLoader
+import com.glucoseforwatch.mobile.ui.BleHomeUiState
+import com.glucoseforwatch.mobile.ui.BleSensorAction
 import com.glucoseforwatch.mobile.ui.ManualSyncFeedbackFormatter
 import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ui.AboutActivity
 import com.glucoseforwatch.mobile.ui.GlucoseUnitSettingsActivity
 import com.glucoseforwatch.mobile.ui.WatchSetupActivity
 import com.glucoseforwatch.mobile.ui.WearInstallerActivity
-import com.glucoseforwatch.mobile.ui.compose.HomeScreen
-import com.glucoseforwatch.mobile.ui.theme.GlucoseForWatchTheme
+import com.glucoseforwatch.mobile.ui.compose.BleHomeScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Home screen: glucose hero, companion status, settings rows, and manual sync. */
+/** Bluetooth-first home: sensor, link to the watch, watch, settings rows and manual send. */
 class MainActivity : ComponentActivity() {
-    private val homeViewModel: HomeViewModel by viewModels()
+    // Simulated until a real Bluetooth transport exists.
+    private val sensorLink: SensorLink = SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED)
     private val snackbarHostState = SnackbarHostState()
+    private var homeState by mutableStateOf<BleHomeUiState?>(null)
     private var syncBusy by mutableStateOf(false)
-    private var syncJustSucceeded by mutableStateOf(false)
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* denied is OK */ }
@@ -57,27 +60,30 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            GlucoseForWatchTheme {
-                val uiState by homeViewModel.uiState.collectAsState()
-                Scaffold(
-                    snackbarHost = { SnackbarHost(snackbarHostState) },
-                    containerColor = Color.Transparent,
-                ) { padding ->
-                    // Background runs edge to edge; only the content respects the system bars.
-                    HomeScreen(
-                        state = uiState,
-                        syncEnabled = !syncBusy,
-                        syncJustSucceeded = syncJustSucceeded,
-                        contentPadding = padding,
-                        onSyncClick = { lifecycleScope.launch { runManualSync() } },
-                        onDexcomClick = { openDexcomFlow() },
-                        onWatchClick = { openWatchSetup() },
-                        onUnitClick = { openGlucoseUnitSettings() },
-                        onBatteryClick = { openBatterySettings() },
-                        onPermissionsClick = { openAppDetailsSettings() },
-                        onAboutClick = { openAbout() },
-                    )
-                }
+            val dark = isSystemInDarkTheme()
+            val colorScheme = when {
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+                    if (dark) dynamicDarkColorScheme(this) else dynamicLightColorScheme(this)
+                dark -> darkColorScheme()
+                else -> lightColorScheme()
+            }
+            MaterialTheme(colorScheme = colorScheme) {
+                BleHomeScreen(
+                    state = homeState,
+                    syncEnabled = !syncBusy,
+                    snackbarHostState = snackbarHostState,
+                    onSensorActionClick = { action ->
+                        when (action) {
+                            BleSensorAction.ENABLE_BLUETOOTH -> openBluetoothSettings()
+                            BleSensorAction.GRANT_PERMISSION -> openAppDetailsSettings()
+                        }
+                    },
+                    onSyncClick = { lifecycleScope.launch { runManualSync() } },
+                    onWatchClick = { openWatchSetup() },
+                    onUnitClick = { openGlucoseUnitSettings() },
+                    onBatteryClick = { openBatterySettings() },
+                    onAboutClick = { openAbout() },
+                )
             }
         }
 
@@ -100,7 +106,9 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refreshHome() {
-        homeViewModel.refresh(this)
+        lifecycleScope.launch {
+            homeState = BleHomeStateLoader.load(this@MainActivity, sensorLink)
+        }
     }
 
     private suspend fun runManualSync() {
@@ -108,7 +116,7 @@ class MainActivity : ComponentActivity() {
 
         try {
             val settingsStore = AppSettingsStore(this)
-            if (!settingsStore.loadDexcomSettings().isConfigured()) {
+            if (!BuildConfig.DEBUG && !settingsStore.loadDexcomSettings().isConfigured()) {
                 snackbarHostState.showSnackbar(getString(R.string.manual_sync_dexcom_off))
                 return
             }
@@ -121,13 +129,6 @@ class MainActivity : ComponentActivity() {
                 )
             syncBusy = false
             refreshHome()
-            if (result !is SyncExecutionResult.Failure) {
-                syncJustSucceeded = true
-                lifecycleScope.launch {
-                    delay(SYNC_DONE_VISIBLE_MS)
-                    syncJustSucceeded = false
-                }
-            }
             snackbarHostState.showSnackbar(ManualSyncFeedbackFormatter.format(this, result))
         } finally {
             refreshHome()
@@ -135,8 +136,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun openDexcomFlow() {
-        startActivity(Intent(this, DexcomEntryActivity::class.java))
+    private fun openBluetoothSettings() {
+        runCatching { startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
     }
 
     private fun openWatchSetup() {
@@ -163,7 +164,7 @@ class MainActivity : ComponentActivity() {
 
     private fun scheduleAutoSyncIfReady() {
         val settingsStore = AppSettingsStore(this)
-        if (!settingsStore.loadDexcomSettings().isConfigured()) {
+        if (!BuildConfig.DEBUG && !settingsStore.loadDexcomSettings().isConfigured()) {
             return
         }
         if (settingsStore.isActiveSyncEnabled()) {
@@ -200,6 +201,5 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val HOME_REFRESH_INTERVAL_MS = 30_000L
-        const val SYNC_DONE_VISIBLE_MS = 1_800L
     }
 }

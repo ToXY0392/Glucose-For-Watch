@@ -6,12 +6,12 @@ import androidx.activity.ComponentActivity
 import com.glucoseforwatch.mobile.settings.LaunchStateStore
 import com.glucoseforwatch.mobile.ui.DexcomEntryActivity
 
-/** Routes to Dexcom entry or home on cold start. */
+/** Routes to home on cold start; Dexcom entry first only in release until it is set up. */
 class SplashActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val targetActivity =
-            if (LaunchStateStore(this).hasCompletedDexcomEntry()) {
+            if (BuildConfig.DEBUG || LaunchStateStore(this).hasCompletedDexcomEntry()) {
                 MainActivity::class.java
             } else {
                 DexcomEntryActivity::class.java
