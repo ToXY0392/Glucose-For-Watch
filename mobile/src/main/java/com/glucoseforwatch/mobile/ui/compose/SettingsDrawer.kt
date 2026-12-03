@@ -71,7 +71,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
 import com.glucoseforwatch.mobile.R
+import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
+import com.glucoseforwatch.mobile.ui.label
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import kotlinx.coroutines.delay
@@ -86,6 +88,7 @@ data class SettingsDrawerActions(
     val onSelectWatch: (ConnectedWatchNode) -> Unit,
     val onReconfigureWatch: () -> Unit,
     val onUnitSelected: (GlucoseDisplayUnit) -> Unit,
+    val onAppearanceSelected: (AppearanceMode) -> Unit,
     val onAutoSendChange: (Boolean) -> Unit,
     val onOpenBatterySettings: () -> Unit,
     val onDexcomLogin: () -> Unit,
@@ -93,9 +96,9 @@ data class SettingsDrawerActions(
     val onOpenLegal: (LegalPage) -> Unit,
 )
 
-private enum class DrawerCard { WATCH, UNIT, BACKGROUND, DEXCOM, ABOUT }
+private enum class DrawerCard { WATCH, UNIT, APPEARANCE, BACKGROUND, DEXCOM, ABOUT }
 
-/** Unit card closes this long after a choice, so the user sees the segment move. */
+/** Unit and Apparence cards close this long after a choice, so the user sees the segment move. */
 private const val UNIT_CLOSE_DELAY_MS = 300L
 
 /**
@@ -125,9 +128,9 @@ fun SettingsDrawer(
             open[card] = open[card] != true
         }
         Box(Modifier.fillMaxSize()) {
-            // The mockup blurs the home behind a 38 % white veil: same look without a backdrop blur.
+            // The mockup blurs the home behind a veil (white 38 % / dark 45 %): same look without a backdrop blur.
             BleBackground()
-            Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.38f)))
+            Box(Modifier.fillMaxSize().background(BlePalette.DrawerVeil))
             Column(
                 modifier =
                     Modifier
@@ -180,6 +183,23 @@ fun SettingsDrawer(
                     AccordionCard(
                         index = 2,
                         motion = motion,
+                        icon = R.drawable.ic_contrast_24,
+                        title = "Apparence",
+                        summary = state.appearanceLabel,
+                        expanded = open[DrawerCard.APPEARANCE] == true,
+                        onToggle = { toggle(DrawerCard.APPEARANCE) },
+                    ) {
+                        AppearanceSelector(state.appearance) { mode ->
+                            actions.onAppearanceSelected(mode)
+                            scope.launch {
+                                delay(UNIT_CLOSE_DELAY_MS)
+                                open[DrawerCard.APPEARANCE] = false
+                            }
+                        }
+                    }
+                    AccordionCard(
+                        index = 3,
+                        motion = motion,
                         icon = R.drawable.ic_battery_full_24,
                         title = "Arrière-plan",
                         summary = state.backgroundSummary,
@@ -187,7 +207,7 @@ fun SettingsDrawer(
                         onToggle = { toggle(DrawerCard.BACKGROUND) },
                     ) { BackgroundBody(state, actions) }
                     AccordionCard(
-                        index = 3,
+                        index = 4,
                         motion = motion,
                         icon = R.drawable.ic_cloud_24,
                         title = "Dexcom Share",
@@ -197,7 +217,7 @@ fun SettingsDrawer(
                         onToggle = { toggle(DrawerCard.DEXCOM) },
                     ) { DexcomBody(state, actions) }
                     AccordionCard(
-                        index = 4,
+                        index = 5,
                         motion = motion,
                         icon = R.drawable.ic_info_24,
                         title = "À propos",
@@ -235,7 +255,7 @@ private fun AccordionCard(
             Modifier
                 .fillMaxWidth()
                 .cardIn(index, motion)
-                .shadow(10.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.Shadow.copy(alpha = 0.08f))
+                .shadow(10.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
                 .background(BlePalette.Glass, shape)
                 .border(1.dp, BlePalette.BubbleStroke, shape),
     ) {
@@ -254,7 +274,7 @@ private fun AccordionCard(
                 modifier =
                     Modifier
                         .size(40.dp)
-                        .background(Color.White, CircleShape)
+                        .background(BlePalette.Surface, CircleShape)
                         .border(1.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
@@ -351,9 +371,27 @@ private fun WatchBody(state: SettingsDrawerUiState, actions: SettingsDrawerActio
     CardButton("Reconfigurer la montre", actions.onReconfigureWatch)
 }
 
-/** Two-segment unit picker; the chosen segment is white. */
+/** Two-segment unit picker; the chosen segment is raised. */
 @Composable
 private fun UnitSelector(selected: GlucoseDisplayUnit, onSelect: (GlucoseDisplayUnit) -> Unit) {
+    SegmentRow {
+        UnitSegment("mg/dL", selected == GlucoseDisplayUnit.MG_DL) { onSelect(GlucoseDisplayUnit.MG_DL) }
+        UnitSegment("mmol/L", selected == GlucoseDisplayUnit.MMOL_L) { onSelect(GlucoseDisplayUnit.MMOL_L) }
+    }
+}
+
+/** Clair | Sombre picker, same look as the unit picker. */
+@Composable
+private fun AppearanceSelector(selected: AppearanceMode, onSelect: (AppearanceMode) -> Unit) {
+    SegmentRow {
+        AppearanceMode.entries.forEach { mode ->
+            UnitSegment(mode.label, selected == mode) { onSelect(mode) }
+        }
+    }
+}
+
+@Composable
+private fun SegmentRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier =
             Modifier
@@ -362,10 +400,8 @@ private fun UnitSelector(selected: GlucoseDisplayUnit, onSelect: (GlucoseDisplay
                 .background(BlePalette.Ink.copy(alpha = 0.08f), RoundedCornerShape(20.dp))
                 .padding(3.dp)
                 .selectableGroup(),
-    ) {
-        UnitSegment("mg/dL", selected == GlucoseDisplayUnit.MG_DL) { onSelect(GlucoseDisplayUnit.MG_DL) }
-        UnitSegment("mmol/L", selected == GlucoseDisplayUnit.MMOL_L) { onSelect(GlucoseDisplayUnit.MMOL_L) }
-    }
+        content = content,
+    )
 }
 
 @Composable
@@ -376,7 +412,7 @@ private fun RowScope.UnitSegment(label: String, selected: Boolean, onClick: () -
             Modifier
                 .weight(1f)
                 .height(34.dp)
-                .then(if (selected) Modifier.shadow(2.dp, shape).background(Color.White, shape) else Modifier)
+                .then(if (selected) Modifier.shadow(2.dp, shape).background(BlePalette.SegmentSelected, shape) else Modifier)
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -405,8 +441,8 @@ private fun BackgroundBody(state: SettingsDrawerUiState, actions: SettingsDrawer
             colors =
                 SwitchDefaults.colors(
                     checkedTrackColor = BlePalette.Ink,
-                    checkedThumbColor = Color.White,
-                    uncheckedTrackColor = Color.White,
+                    checkedThumbColor = BlePalette.SwitchThumb,
+                    uncheckedTrackColor = BlePalette.Surface,
                     uncheckedThumbColor = BlePalette.InkSecondary,
                     uncheckedBorderColor = BlePalette.InkSecondary,
                 ),
@@ -506,8 +542,8 @@ private fun ReadOnlyField(label: String, value: String, masked: Boolean = false)
         visualTransformation = if (masked) PasswordVisualTransformation() else VisualTransformation.None,
         colors =
             OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
+                focusedContainerColor = BlePalette.Surface,
+                unfocusedContainerColor = BlePalette.Surface,
                 focusedBorderColor = BlePalette.Ink,
                 unfocusedBorderColor = BlePalette.Ink.copy(alpha = 0.24f),
                 focusedLabelColor = BlePalette.Ink,

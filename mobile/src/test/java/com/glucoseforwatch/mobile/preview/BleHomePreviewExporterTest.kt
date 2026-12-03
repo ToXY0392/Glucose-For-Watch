@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.glucoseforwatch.core.model.GlucoseReading
 import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ble.SensorLinkState
+import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.ui.BleHomeStateMapper
 import com.glucoseforwatch.mobile.ui.BleHomeUiState
 import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
@@ -34,6 +36,7 @@ import com.glucoseforwatch.mobile.ui.compose.GlassIconBubble
 import com.glucoseforwatch.mobile.ui.compose.StatusPastille
 import com.glucoseforwatch.mobile.ui.compose.WhiteActionButton
 import com.glucoseforwatch.mobile.ui.compose.WhiteGlassCard
+import com.glucoseforwatch.mobile.ui.theme.BleTheme
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -45,7 +48,7 @@ import java.io.FileOutputStream
 
 /**
  * Renders the Bluetooth-first home (ble-home-*.png) and the glass kit (ble-glass-kit.png) to build/app-previews, no device needed.
- * Light only, like the app (dark mode comes later).
+ * Light by default; the *-dark files use the dark palette (validated mockup seq 122).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [28], qualifiers = "w392dp-h872dp-xxhdpi")
@@ -150,6 +153,7 @@ class BleHomePreviewExporterTest {
         selectedWatchId = "node-1",
         selectedWatchName = "Pixel Watch 2",
         unit = GlucoseDisplayUnit.MG_DL,
+        appearance = AppearanceMode.LIGHT,
         autoSendEnabled = true,
         batteryUnrestricted = true,
         dexcomUsername = "utilisateur",
@@ -161,6 +165,7 @@ class BleHomePreviewExporterTest {
         onSelectWatch = {},
         onReconfigureWatch = {},
         onUnitSelected = {},
+        onAppearanceSelected = {},
         onAutoSendChange = {},
         onOpenBatterySettings = {},
         onDexcomLogin = {},
@@ -179,27 +184,59 @@ class BleHomePreviewExporterTest {
         watchCardOpen = true,
     )
 
+    @Test
+    fun receiving_dark() = export("ble-home-receiving-dark", state(SensorLinkState.Connected(sensorName, reading(2))), dark = true)
+
+    @Test
+    fun push_pending_dark() = export(
+        "ble-home-push-pending-dark",
+        state(SensorLinkState.Connected(sensorName, reading(2)), watchPushPending = true, watchBatteryPercent = 23),
+        dark = true,
+    )
+
+    @Test
+    fun sensor_lost_dark() = export(
+        "ble-home-sensor-lost-dark",
+        state(SensorLinkState.Lost(sensorName, reading(20)), watchBatteryPercent = 9),
+        dark = true,
+    )
+
+    @Test
+    fun bluetooth_off_dark() = export("ble-home-bluetooth-off-dark", state(SensorLinkState.BluetoothOff), dark = true)
+
+    @Test
+    fun drawer_dark() = export(
+        "ble-drawer-watch-open-dark",
+        state(SensorLinkState.Connected(sensorName, reading(2))),
+        drawer = true,
+        watchCardOpen = true,
+        dark = true,
+    )
+
     private fun export(
         fileStem: String,
         state: BleHomeUiState,
         drawer: Boolean = false,
         watchCardOpen: Boolean = false,
+        dark: Boolean = false,
     ) = render(fileStem) {
-        MaterialTheme(colorScheme = lightColorScheme()) {
-            BleHomeScreen(
-                state = state,
-                syncEnabled = true,
-                versionName = "1.0.0",
-                snackbarHostState = SnackbarHostState(),
-                onMenuClick = {},
-                onSensorActionClick = {},
-                onSyncClick = {},
-                drawerVisible = drawer,
-                drawerState = drawerState,
-                drawerActions = noActions,
-                motionEnabled = false,
-                watchCardOpenAtStart = watchCardOpen,
-            )
+        BleTheme(if (dark) AppearanceMode.DARK else AppearanceMode.LIGHT) {
+            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                BleHomeScreen(
+                    state = state,
+                    syncEnabled = true,
+                    versionName = "1.0.0",
+                    snackbarHostState = SnackbarHostState(),
+                    onMenuClick = {},
+                    onSensorActionClick = {},
+                    onSyncClick = {},
+                    drawerVisible = drawer,
+                    drawerState = drawerState,
+                    drawerActions = noActions,
+                    motionEnabled = false,
+                    watchCardOpenAtStart = watchCardOpen,
+                )
+            }
         }
     }
 

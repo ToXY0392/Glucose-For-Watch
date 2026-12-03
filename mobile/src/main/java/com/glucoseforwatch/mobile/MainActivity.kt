@@ -4,19 +4,19 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Color as AndroidColor
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -46,7 +46,11 @@ import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
 import com.glucoseforwatch.mobile.ui.compose.BleHomeScreen
 import com.glucoseforwatch.mobile.ui.compose.LegalPage
 import com.glucoseforwatch.mobile.ui.compose.SettingsDrawerActions
+import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.settings.DisplaySettingsStore
+import com.glucoseforwatch.mobile.ui.theme.BleTheme
+import com.glucoseforwatch.mobile.ui.theme.bleSystemBarStyle
+import com.glucoseforwatch.mobile.ui.theme.isDark
 import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
 import kotlinx.coroutines.delay
@@ -61,39 +65,43 @@ class MainActivity : ComponentActivity() {
     private var syncBusy by mutableStateOf(false)
     private var drawerOpen by mutableStateOf(false)
     private var drawerState by mutableStateOf<SettingsDrawerUiState?>(null)
+    private var appearance by mutableStateOf(AppearanceMode.LIGHT)
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* denied is OK */ }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Light background in every system theme (dark mode comes later): dark status bar icons.
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
-        )
+        appearance = DisplaySettingsStore(this).loadAppearanceMode()
+        // Edge-to-edge from the first frame; bar icons are set to the app mode just below.
+        enableEdgeToEdge()
         setContent {
-            MaterialTheme(colorScheme = lightColorScheme()) {
-                BleHomeScreen(
-                    state = homeState,
-                    syncEnabled = !syncBusy,
-                    versionName = BuildConfig.VERSION_NAME,
-                    snackbarHostState = snackbarHostState,
-                    onMenuClick = {
-                        drawerOpen = true
-                        refreshDrawer()
-                    },
-                    onSensorActionClick = { action ->
-                        when (action) {
-                            BleSensorAction.ENABLE_BLUETOOTH -> openBluetoothSettings()
-                            BleSensorAction.GRANT_PERMISSION -> openAppDetailsSettings()
-                        }
-                    },
-                    onSyncClick = { lifecycleScope.launch { runManualSync() } },
-                    drawerVisible = drawerOpen,
-                    drawerState = drawerState,
-                    drawerActions = drawerActions,
-                )
+            val dark = appearance.isDark()
+            // System bar icons follow the app mode (Clair / Sombre), not the phone theme.
+            LaunchedEffect(dark) { applySystemBars(dark) }
+            BleTheme(appearance) {
+                MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                    BleHomeScreen(
+                        state = homeState,
+                        syncEnabled = !syncBusy,
+                        versionName = BuildConfig.VERSION_NAME,
+                        snackbarHostState = snackbarHostState,
+                        onMenuClick = {
+                            drawerOpen = true
+                            refreshDrawer()
+                        },
+                        onSensorActionClick = { action ->
+                            when (action) {
+                                BleSensorAction.ENABLE_BLUETOOTH -> openBluetoothSettings()
+                                BleSensorAction.GRANT_PERMISSION -> openAppDetailsSettings()
+                            }
+                        },
+                        onSyncClick = { lifecycleScope.launch { runManualSync() } },
+                        drawerVisible = drawerOpen,
+                        drawerState = drawerState,
+                        drawerActions = drawerActions,
+                    )
+                }
             }
         }
 
@@ -127,6 +135,7 @@ class MainActivity : ComponentActivity() {
             },
             onReconfigureWatch = { startActivity(OnboardingActivity.reconfigureIntent(this)) },
             onUnitSelected = { unit -> saveUnit(unit) },
+            onAppearanceSelected = { mode -> saveAppearance(mode) },
             onAutoSendChange = { enabled -> setAutoSend(enabled) },
             onOpenBatterySettings = { openBatterySettings() },
             onDexcomLogin = { startActivity(Intent(this, DexcomEntryActivity::class.java)) },
@@ -149,6 +158,18 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             PhoneGlucoseSyncEngine(this@MainActivity).run(triggeredFromWatch = false, forcePushCurrentReading = true)
         }
+    }
+
+    /** Applied at once: the whole screen switches to the chosen mode. */
+    private fun saveAppearance(mode: AppearanceMode) {
+        DisplaySettingsStore(this).saveAppearanceMode(mode)
+        appearance = mode
+        refreshDrawer()
+    }
+
+    private fun applySystemBars(dark: Boolean) {
+        val style = bleSystemBarStyle(dark)
+        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
     }
 
     private fun setAutoSend(enabled: Boolean) {

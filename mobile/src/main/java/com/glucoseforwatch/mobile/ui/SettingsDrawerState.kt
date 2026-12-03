@@ -4,19 +4,21 @@ import android.content.Context
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
 import com.glucoseforwatch.mobile.battery.BatteryOptimizationHelper
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
+import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.settings.DisplaySettingsStore
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Settings drawer (validated mockup v100): Montre, Unité, Arrière-plan, Dexcom Share, À propos. */
+/** Settings drawer (validated mockup v100 + dark seq 122): Montre, Unité, Apparence, Arrière-plan, Dexcom Share, À propos. */
 data class SettingsDrawerUiState(
     val watches: List<ConnectedWatchNode>,
     val selectedWatchId: String,
     val watchSummary: String,
     val watchConnected: Boolean,
     val unit: GlucoseDisplayUnit,
+    val appearance: AppearanceMode,
     val autoSendEnabled: Boolean,
     val batteryUnrestricted: Boolean,
     val dexcomConnected: Boolean,
@@ -24,6 +26,9 @@ data class SettingsDrawerUiState(
 ) {
     val unitLabel: String
         get() = if (unit == GlucoseDisplayUnit.MMOL_L) "mmol/L" else "mg/dL"
+
+    val appearanceLabel: String
+        get() = appearance.label
 
     val backgroundSummary: String
         get() = if (autoSendEnabled) "Envoi automatique activé" else "Envoi automatique désactivé"
@@ -37,6 +42,7 @@ data class SettingsDrawerUiState(
             selectedWatchId: String,
             selectedWatchName: String,
             unit: GlucoseDisplayUnit,
+            appearance: AppearanceMode,
             autoSendEnabled: Boolean,
             batteryUnrestricted: Boolean,
             dexcomUsername: String,
@@ -47,6 +53,7 @@ data class SettingsDrawerUiState(
             watchSummary = if (watches.isEmpty()) "Non connectée" else "$selectedWatchName · Connectée",
             watchConnected = watches.isNotEmpty(),
             unit = unit,
+            appearance = appearance,
             autoSendEnabled = autoSendEnabled,
             batteryUnrestricted = batteryUnrestricted,
             dexcomConnected = dexcomConfigured,
@@ -67,6 +74,7 @@ object SettingsDrawerStateLoader {
             selectedWatchId = watch.nodeId,
             selectedWatchName = watch.displayName,
             unit = DisplaySettingsStore(appContext).loadGlucoseDisplayUnit(),
+            appearance = DisplaySettingsStore(appContext).loadAppearanceMode(),
             autoSendEnabled = settings.isActiveSyncEnabled(),
             batteryUnrestricted = BatteryOptimizationHelper(appContext).loadStatus().isProtectedFromOptimization,
             dexcomUsername = dexcom.username,
@@ -74,3 +82,11 @@ object SettingsDrawerStateLoader {
         )
     }
 }
+
+/** Segment label of the Apparence picker. */
+val AppearanceMode.label: String
+    get() =
+        when (this) {
+            AppearanceMode.LIGHT -> "Clair"
+            AppearanceMode.DARK -> "Sombre"
+        }

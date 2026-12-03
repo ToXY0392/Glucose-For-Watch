@@ -5,13 +5,16 @@ import android.graphics.Canvas
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
+import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.ui.compose.CguScreen
 import com.glucoseforwatch.mobile.ui.compose.MedicalWarningScreen
 import com.glucoseforwatch.mobile.ui.compose.NoticeScreen
 import com.glucoseforwatch.mobile.ui.compose.PrivacyPolicyScreen
+import com.glucoseforwatch.mobile.ui.theme.BleTheme
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -21,7 +24,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.io.FileOutputStream
 
-/** Renders the four À propos reading pages to build/app-previews/legal-*.png, no device needed. */
+/** Renders the four À propos reading pages to build/app-previews/legal-*.png (and *-dark.png), no device needed. */
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [28], qualifiers = "w392dp-h872dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -39,9 +42,18 @@ class LegalPreviewExporterTest {
     fun privacy() = export("legal-privacy") { PrivacyPolicyScreen(onBackClick = {}) }
 
     private fun export(fileStem: String, content: @Composable () -> Unit) {
+        export(fileStem, AppearanceMode.LIGHT, content)
+        export("$fileStem-dark", AppearanceMode.DARK, content)
+    }
+
+    private fun export(fileStem: String, mode: AppearanceMode, content: @Composable () -> Unit) {
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         val composeView = ComposeView(activity)
-        composeView.setContent { MaterialTheme(colorScheme = lightColorScheme()) { content() } }
+        composeView.setContent {
+            BleTheme(mode) {
+                MaterialTheme(colorScheme = if (mode == AppearanceMode.DARK) darkColorScheme() else lightColorScheme()) { content() }
+            }
+        }
         activity.setContentView(composeView)
         composeView.measure(
             View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),

@@ -56,11 +56,14 @@ private val ButtonLabelStyle =
  */
 @Composable
 internal fun BleBackground(modifier: Modifier = Modifier) {
+    val stops = BlePalette.BackgroundStops
+    val haloGreen = BlePalette.HaloGreen
+    val haloYellow = BlePalette.HaloYellow
     Canvas(modifier = modifier.fillMaxSize()) {
         drawRect(
             brush =
                 Brush.verticalGradient(
-                    *BlePalette.BackgroundStops.toTypedArray(),
+                    *stops.toTypedArray(),
                     startY = 0f,
                     endY = size.height * 1.25f,
                 ),
@@ -68,13 +71,13 @@ internal fun BleBackground(modifier: Modifier = Modifier) {
         // Mockup frame is 390 px wide: halos sit at the same place relative to the width.
         val unit = size.width / 390f
         drawHalo(
-            color = BlePalette.HaloGreen,
+            color = haloGreen,
             alpha = 0.6f,
             center = Offset(60f * unit, 70f * unit),
             radius = 190f * unit,
         )
         drawHalo(
-            color = BlePalette.HaloYellow,
+            color = haloYellow,
             alpha = 0.6f,
             center = Offset(size.width - 50f * unit, size.height - 60f * unit),
             radius = 190f * unit,
@@ -92,7 +95,7 @@ internal fun WhiteGlassCard(
     Box(
         modifier =
             modifier
-                .shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.Shadow.copy(alpha = 0.08f))
+                .shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
                 .background(BlePalette.Glass, shape)
                 .border(1.dp, BlePalette.GlassStroke, shape),
         content = content,
@@ -115,9 +118,9 @@ internal fun WhiteActionButton(
         shape = CircleShape,
         colors =
             ButtonDefaults.buttonColors(
-                containerColor = Color.White,
+                containerColor = BlePalette.Surface,
                 contentColor = BlePalette.Ink,
-                disabledContainerColor = Color.White,
+                disabledContainerColor = BlePalette.Surface,
                 disabledContentColor = BlePalette.Ink.copy(alpha = 0.38f),
             ),
         border = BorderStroke(1.5.dp, BlePalette.Ink),
@@ -145,7 +148,7 @@ internal fun GlassIconBubble(
         modifier =
             modifier
                 .size(48.dp)
-                .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.Shadow.copy(alpha = 0.08f))
+                .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
                 .background(BlePalette.Glass, CircleShape)
                 .border(1.dp, BlePalette.BubbleStroke, CircleShape),
     ) {
@@ -164,7 +167,7 @@ internal fun StatusPastille(
         modifier =
             modifier
                 .size(72.dp)
-                .background(Color.White, CircleShape)
+                .background(BlePalette.Surface, CircleShape)
                 .border(1.5.dp, if (connected) BlePalette.Connected else BlePalette.Disconnected, CircleShape),
         contentAlignment = Alignment.Center,
     ) {

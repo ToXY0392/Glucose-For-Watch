@@ -1,6 +1,7 @@
 package com.glucoseforwatch.mobile.ui
 
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
+import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -13,6 +14,7 @@ class SettingsDrawerStateTest {
     private fun state(
         watches: List<ConnectedWatchNode> = listOf(watch),
         unit: GlucoseDisplayUnit = GlucoseDisplayUnit.MG_DL,
+        appearance: AppearanceMode = AppearanceMode.LIGHT,
         autoSend: Boolean = true,
         dexcomConfigured: Boolean = true,
     ) = SettingsDrawerUiState.of(
@@ -20,6 +22,7 @@ class SettingsDrawerStateTest {
         selectedWatchId = if (watches.isEmpty()) "" else "node-1",
         selectedWatchName = if (watches.isEmpty()) "" else "Pixel Watch 2",
         unit = unit,
+        appearance = appearance,
         autoSendEnabled = autoSend,
         batteryUnrestricted = true,
         dexcomUsername = "utilisateur",
@@ -41,6 +44,12 @@ class SettingsDrawerStateTest {
     fun unit_summary_follows_saved_unit() {
         assertEquals("mg/dL", state(unit = GlucoseDisplayUnit.MG_DL).unitLabel)
         assertEquals("mmol/L", state(unit = GlucoseDisplayUnit.MMOL_L).unitLabel)
+    }
+
+    @Test
+    fun appearance_summary_follows_saved_mode() {
+        assertEquals("Clair", state(appearance = AppearanceMode.LIGHT).appearanceLabel)
+        assertEquals("Sombre", state(appearance = AppearanceMode.DARK).appearanceLabel)
     }
 
     @Test

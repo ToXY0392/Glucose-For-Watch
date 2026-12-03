@@ -4,18 +4,12 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Color as AndroidColor
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -41,6 +35,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.glucoseforwatch.mobile.ui.theme.setBleContent
 
 /**
  * First launch (validated mockup v114): welcome, the watch part (choose, prepare, read the code
@@ -91,15 +86,9 @@ class OnboardingActivity : ComponentActivity() {
         uiState = savedInstanceState?.let(::restore) ?: uiState.copy(step = OnboardingFlow.start(reconfigure))
         if (uiState.step == OnboardingStep.CHOOSE_WATCH || uiState.selectedWatchId.isNotBlank()) loadWatches()
         if (uiState.step == OnboardingStep.SEARCHING) startSearch()
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
-        )
-        setContent {
-            MaterialTheme(colorScheme = lightColorScheme()) {
-                BackHandler(onBack = ::goBack)
-                OnboardingScreen(state = uiState, actions = actions)
-            }
+        setBleContent {
+            BackHandler(onBack = ::goBack)
+            OnboardingScreen(state = uiState, actions = actions)
         }
     }
 

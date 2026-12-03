@@ -233,7 +233,7 @@ private fun ReadCodeScreen(state: OnboardingUiState, actions: OnboardingActions)
                 modifier =
                     Modifier
                         .size(64.dp)
-                        .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.Shadow.copy(alpha = 0.08f))
+                        .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
                         .background(BlePalette.Glass, CircleShape)
                         .border(1.dp, BlePalette.BubbleStroke, CircleShape),
             ) {
@@ -478,7 +478,7 @@ private fun HeroDisc(@DrawableRes icon: Int) {
         modifier =
             Modifier
                 .size(96.dp)
-                .background(Color.White, CircleShape)
+                .background(BlePalette.Surface, CircleShape)
                 .border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
@@ -489,7 +489,7 @@ private fun HeroDisc(@DrawableRes icon: Int) {
 @Composable
 private fun SmallDisc(@DrawableRes icon: Int, ring: Color) {
     Box(
-        modifier = Modifier.size(48.dp).background(Color.White, CircleShape).border(1.5.dp, ring, CircleShape),
+        modifier = Modifier.size(48.dp).background(BlePalette.Surface, CircleShape).border(1.5.dp, ring, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink)
@@ -539,7 +539,7 @@ private fun NumberedStep(number: Int, before: String, bold: String, after: Strin
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
-            modifier = Modifier.size(28.dp).background(Color.White, CircleShape).border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
+            modifier = Modifier.size(28.dp).background(BlePalette.Surface, CircleShape).border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Text("$number", style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Medium), color = BlePalette.Ink)
@@ -563,7 +563,7 @@ private fun Spinner() {
     Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
         CircularProgressIndicator(
             color = BlePalette.Ink,
-            trackColor = Color.White.copy(alpha = 0.6f),
+            trackColor = BlePalette.Surface.copy(alpha = BlePalette.Surface.alpha * 0.6f),
             strokeWidth = 6.dp,
             modifier = Modifier.size(72.dp),
         )
@@ -600,7 +600,7 @@ private fun CheckRow(checked: Boolean, onChange: (Boolean) -> Unit, label: @Comp
         Checkbox(
             checked = checked,
             onCheckedChange = null,
-            colors = CheckboxDefaults.colors(checkedColor = BlePalette.Ink, uncheckedColor = BlePalette.InkSecondary),
+            colors = CheckboxDefaults.colors(checkedColor = BlePalette.Ink, uncheckedColor = BlePalette.InkSecondary, checkmarkColor = BlePalette.SwitchThumb),
         )
         label()
     }
@@ -616,8 +616,8 @@ private fun Field(label: String, value: String, onChange: (String) -> Unit, keyb
         keyboardOptions = KeyboardOptions(keyboardType = keyboard),
         colors =
             OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
+                focusedContainerColor = BlePalette.Surface,
+                unfocusedContainerColor = BlePalette.Surface,
                 focusedBorderColor = BlePalette.Ink,
                 unfocusedBorderColor = BlePalette.Ink.copy(alpha = 0.24f),
                 focusedLabelColor = BlePalette.Ink,

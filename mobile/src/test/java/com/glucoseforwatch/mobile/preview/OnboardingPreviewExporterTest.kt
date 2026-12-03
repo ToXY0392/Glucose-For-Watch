@@ -5,13 +5,16 @@ import android.graphics.Canvas
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.platform.ComposeView
+import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.ui.OnboardingStep
 import com.glucoseforwatch.mobile.ui.OnboardingUiState
 import com.glucoseforwatch.mobile.ui.WatchPairingFields
 import com.glucoseforwatch.mobile.ui.compose.OnboardingActions
 import com.glucoseforwatch.mobile.ui.compose.OnboardingScreen
+import com.glucoseforwatch.mobile.ui.theme.BleTheme
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.io.FileOutputStream
 
-/** Renders each first-launch screen to build/app-previews/onboarding-*.png, no device needed. */
+/** Renders each first-launch screen to build/app-previews/onboarding-*.png (and *-dark.png), no device needed. */
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [28], qualifiers = "w392dp-h872dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -97,11 +100,18 @@ class OnboardingPreviewExporterTest {
     fun dexcom_share() = export("onboarding-10-dexcom-share", OnboardingUiState(OnboardingStep.SHARE_ACCOUNT))
 
     private fun export(fileStem: String, state: OnboardingUiState) {
+        export(fileStem, state, AppearanceMode.LIGHT)
+        export("$fileStem-dark", state, AppearanceMode.DARK)
+    }
+
+    private fun export(fileStem: String, state: OnboardingUiState, mode: AppearanceMode) {
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         val composeView = ComposeView(activity)
         composeView.setContent {
-            MaterialTheme(colorScheme = lightColorScheme()) {
-                OnboardingScreen(state = state, actions = noActions)
+            BleTheme(mode) {
+                MaterialTheme(colorScheme = if (mode == AppearanceMode.DARK) darkColorScheme() else lightColorScheme()) {
+                    OnboardingScreen(state = state, actions = noActions)
+                }
             }
         }
         activity.setContentView(composeView)
