@@ -4,20 +4,18 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color as AndroidColor
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,41 +35,54 @@ import com.glucoseforwatch.mobile.ui.BleHomeUiState
 import com.glucoseforwatch.mobile.ui.BleSensorAction
 import com.glucoseforwatch.mobile.ui.ManualSyncFeedbackFormatter
 import com.glucoseforwatch.mobile.R
-import com.glucoseforwatch.mobile.ui.AboutActivity
-import com.glucoseforwatch.mobile.ui.GlucoseUnitSettingsActivity
-import com.glucoseforwatch.mobile.ui.WatchSetupActivity
-import com.glucoseforwatch.mobile.ui.WearInstallerActivity
+import com.glucoseforwatch.mobile.ui.CguActivity
+import com.glucoseforwatch.mobile.ui.DexcomEntryActivity
+import com.glucoseforwatch.mobile.ui.MedicalWarningActivity
+import com.glucoseforwatch.mobile.ui.NoticeActivity
+import com.glucoseforwatch.mobile.ui.OnboardingActivity
+import com.glucoseforwatch.mobile.ui.PrivacyPolicyActivity
+import com.glucoseforwatch.mobile.ui.SettingsDrawerStateLoader
+import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
 import com.glucoseforwatch.mobile.ui.compose.BleHomeScreen
+import com.glucoseforwatch.mobile.ui.compose.LegalPage
+import com.glucoseforwatch.mobile.ui.compose.SettingsDrawerActions
+import com.glucoseforwatch.mobile.settings.DisplaySettingsStore
+import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
+import com.glucoseforwatch.core.model.GlucoseDisplayUnit
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Bluetooth-first home: sensor, link to the watch, watch, settings rows and manual send. */
+/** Bluetooth-first home: watch card (with manual send), sensor card, settings drawer. */
 class MainActivity : ComponentActivity() {
     // Simulated until a real Bluetooth transport exists.
     private val sensorLink: SensorLink = SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED)
     private val snackbarHostState = SnackbarHostState()
     private var homeState by mutableStateOf<BleHomeUiState?>(null)
     private var syncBusy by mutableStateOf(false)
+    private var drawerOpen by mutableStateOf(false)
+    private var drawerState by mutableStateOf<SettingsDrawerUiState?>(null)
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* denied is OK */ }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Light background in every system theme (dark mode comes later): dark status bar icons.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+        )
         setContent {
-            val dark = isSystemInDarkTheme()
-            val colorScheme = when {
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-                    if (dark) dynamicDarkColorScheme(this) else dynamicLightColorScheme(this)
-                dark -> darkColorScheme()
-                else -> lightColorScheme()
-            }
-            MaterialTheme(colorScheme = colorScheme) {
+            MaterialTheme(colorScheme = lightColorScheme()) {
                 BleHomeScreen(
                     state = homeState,
                     syncEnabled = !syncBusy,
+                    versionName = BuildConfig.VERSION_NAME,
                     snackbarHostState = snackbarHostState,
+                    onMenuClick = {
+                        drawerOpen = true
+                        refreshDrawer()
+                    },
                     onSensorActionClick = { action ->
                         when (action) {
                             BleSensorAction.ENABLE_BLUETOOTH -> openBluetoothSettings()
@@ -79,10 +90,9 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     onSyncClick = { lifecycleScope.launch { runManualSync() } },
-                    onWatchClick = { openWatchSetup() },
-                    onUnitClick = { openGlucoseUnitSettings() },
-                    onBatteryClick = { openBatterySettings() },
-                    onAboutClick = { openAbout() },
+                    drawerVisible = drawerOpen,
+                    drawerState = drawerState,
+                    drawerActions = drawerActions,
                 )
             }
         }
@@ -103,6 +113,68 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         scheduleAutoSyncIfReady()
+        // Back from battery, Dexcom or watch screens: show what changed there.
+        if (drawerOpen) refreshDrawer()
+    }
+
+    private val drawerActions =
+        SettingsDrawerActions(
+            onClose = { drawerOpen = false },
+            onSelectWatch = { watch ->
+                WatchConnectionRepository(this).savePreferredWatch(watch)
+                refreshDrawer()
+                refreshHome()
+            },
+            onReconfigureWatch = { startActivity(OnboardingActivity.reconfigureIntent(this)) },
+            onUnitSelected = { unit -> saveUnit(unit) },
+            onAutoSendChange = { enabled -> setAutoSend(enabled) },
+            onOpenBatterySettings = { openBatterySettings() },
+            onDexcomLogin = { startActivity(Intent(this, DexcomEntryActivity::class.java)) },
+            onDexcomLogout = { logoutDexcom() },
+            onOpenLegal = { page -> openLegal(page) },
+        )
+
+    private fun refreshDrawer() {
+        lifecycleScope.launch {
+            drawerState = SettingsDrawerStateLoader.load(this@MainActivity)
+        }
+    }
+
+    /** Same as the former unit screen: save, then push the current reading in the new unit. */
+    private fun saveUnit(unit: GlucoseDisplayUnit) {
+        val store = DisplaySettingsStore(this)
+        if (store.loadGlucoseDisplayUnit() == unit) return
+        store.saveGlucoseDisplayUnit(unit)
+        refreshDrawer()
+        lifecycleScope.launch {
+            PhoneGlucoseSyncEngine(this@MainActivity).run(triggeredFromWatch = false, forcePushCurrentReading = true)
+        }
+    }
+
+    private fun setAutoSend(enabled: Boolean) {
+        AppSettingsStore(this).setActiveSyncEnabled(enabled)
+        if (enabled) ActiveGlucoseSyncController.start(this) else ActiveGlucoseSyncController.stop(this)
+        refreshDrawer()
+    }
+
+    /**
+     * Forgets the Share credentials only. Release still reads Share alone, so its sync stops too;
+     * debug reads the (simulated) sensor and keeps sending.
+     */
+    private fun logoutDexcom() {
+        AppSettingsStore(this).clearDexcomSettings()
+        if (!BuildConfig.DEBUG) ActiveGlucoseSyncController.stop(this)
+        refreshDrawer()
+    }
+
+    private fun openLegal(page: LegalPage) {
+        val target = when (page) {
+            LegalPage.MEDICAL_WARNING -> MedicalWarningActivity::class.java
+            LegalPage.NOTICE -> NoticeActivity::class.java
+            LegalPage.TERMS -> CguActivity::class.java
+            LegalPage.PRIVACY -> PrivacyPolicyActivity::class.java
+        }
+        startActivity(Intent(this, target))
     }
 
     private fun refreshHome() {
@@ -138,22 +210,6 @@ class MainActivity : ComponentActivity() {
 
     private fun openBluetoothSettings() {
         runCatching { startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
-    }
-
-    private fun openWatchSetup() {
-        startActivity(Intent(this, WatchSetupActivity::class.java))
-    }
-
-    private fun openGlucoseUnitSettings() {
-        startActivity(Intent(this, GlucoseUnitSettingsActivity::class.java))
-    }
-
-    private fun openAbout() {
-        startActivity(Intent(this, AboutActivity::class.java))
-    }
-
-    private fun openWearInstaller() {
-        startActivity(Intent(this, WearInstallerActivity::class.java))
     }
 
     private fun openBatterySettings() {

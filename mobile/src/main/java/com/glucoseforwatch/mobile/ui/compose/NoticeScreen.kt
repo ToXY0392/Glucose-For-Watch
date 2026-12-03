@@ -1,87 +1,77 @@
 package com.glucoseforwatch.mobile.ui.compose
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import com.glucoseforwatch.mobile.R
 
+/** Notice d’utilisation: draft text of the validated mockup (v96), to be proofread before release. */
 @Composable
 fun NoticeScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val content = rememberRawText(R.raw.notice_utilisateur)
-
-    CompanionAppScaffold(modifier = modifier) { paddingValues ->
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(0.dp),
-        ) {
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 22.dp)
-                        .padding(bottom = 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = stringResource(R.string.notice_title),
-                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 14.dp),
-                )
-                Text(
-                    text = stringResource(R.string.notice_subtitle),
-                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 10.dp),
-                )
-                Card(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(top = 22.dp),
-                    colors =
-                        CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                        ),
-                    shape = CardDefaults.shape,
-                ) {
-                    Text(
-                        text = content,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(22.dp),
-                    )
-                }
-                RoundBackButton(
-                    onClick = onBack,
-                    modifier = Modifier.padding(top = 22.dp, bottom = 28.dp),
-                )
-            }
-        }
-    }
+    LegalPageScreen(
+        title = "Notice d’utilisation",
+        sections = SECTIONS,
+        footnote = "Brouillon — à faire relire avant publication.",
+        onBack = onBack,
+        modifier = modifier,
+    )
 }
+
+private val SECTIONS =
+    listOf(
+        LegalSection(
+            heading = "Avant de commencer",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "Un téléphone Android et une montre Wear OS déjà reliée à ce téléphone.",
+                        "Un capteur Dexcom en service, utilisé par l’appli Dexcom sur ce téléphone.",
+                        "Pour la configuration : montre et téléphone sur le même Wi-Fi.",
+                    ),
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "Première mise en route",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "**Choisir ma montre** : touchez la montre qui recevra la glycémie.",
+                        "**Configurer la montre** : sur la montre, activez les options pour les développeurs " +
+                            "(Numéro de build, 7 fois), puis Débogage ADB et Débogage sans fil, puis « Associer un nouvel appareil ».",
+                        "**Lire le code** : touchez « Scanner le code de la montre » et visez son écran, " +
+                            "les codes se remplissent tout seuls, puis touchez Configurer.",
+                        "**Bluetooth** : autorisez la recherche, l’appli trouve le capteur en service.",
+                        "**Dexcom Share** : facultatif, une deuxième source si le capteur est hors de portée.",
+                    ),
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "Au quotidien",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "L’accueil montre l’état de la montre (avec sa batterie) et du capteur.",
+                        "Vert : tout va bien. Rouge : à traiter vite.",
+                        "Ajoutez la tuile ou la complication Glucose For Watch depuis le cadran de la montre.",
+                        "Laissez l’envoi automatique activé et la batterie non restreinte (menu ☰, Arrière-plan).",
+                    ),
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "En cas de problème",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "**Capteur hors de portée** : rapprochez le téléphone du capteur.",
+                        "**Bluetooth désactivé** : touchez « Activer le Bluetooth » sur l’accueil.",
+                        "**Montre non connectée** : vérifiez qu’elle est allumée, près du téléphone, Bluetooth activé.",
+                        "**Valeur figée** : regardez l’heure de la dernière lecture et vérifiez dans l’appli Dexcom.",
+                    ),
+                ),
+            ),
+        ),
+    )

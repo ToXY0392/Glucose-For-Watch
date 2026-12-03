@@ -9,7 +9,7 @@
 
 | Tool | Role | Path |
 |------|------|------|
-| **AppPreviewExporterTest** | 6 Home states → PNG | `mobile/.../preview/AppPreviewExporterTest.kt` |
+| **Preview exporter tests** | Home + drawer, first launch, À propos pages → PNG | `mobile/.../preview/*PreviewExporterTest.kt` |
 | **export-app-preview.ps1** | Run export without hardware | `scripts/qa/export-app-preview.ps1` |
 | **Showkase** | Compose preview catalog (debug) | `mobile/src/debug/` · `@ShowkaseComposable` |
 | **Wear @Preview** | Tile / status Compose | `wear/.../WearStatusScreenPreview.kt` |

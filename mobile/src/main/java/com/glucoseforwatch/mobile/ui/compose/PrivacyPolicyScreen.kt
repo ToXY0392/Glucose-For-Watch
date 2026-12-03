@@ -1,59 +1,60 @@
 package com.glucoseforwatch.mobile.ui.compose
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.glucoseforwatch.mobile.ui.theme.GlucoseForWatchTheme
 
-private const val PrivacyPolicyScreenTitle = "Politique de confidentialité"
-
+/** Politique de confidentialité: draft text of the validated mockup (v96), to be proofread before release. */
 @Composable
 fun PrivacyPolicyScreen(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LegalScrollScreenLayout(
-        title = PrivacyPolicyScreenTitle,
-        onBackClick = onBackClick,
+    LegalPageScreen(
+        title = "Politique de confidentialité",
+        sections = SECTIONS,
+        footnote = "Brouillon — à faire relire avant publication.",
+        onBack = onBackClick,
         modifier = modifier,
-    ) {
-        LegalBodyParagraph(
-            text = "La protection de vos données de santé est notre priorité absolue.",
-        )
-        LegalSectionHeading(text = "Fonctionnement local")
-        LegalBodyParagraph(
-            text =
-                "Glucose For Watch agit uniquement comme une passerelle entre les serveurs Dexcom " +
-                    "et votre montre connectée.",
-        )
-        LegalSectionHeading(text = "Identifiants et données")
-        LegalBodyParagraph(
-            text =
-                "Vos identifiants de connexion Dexcom sont chiffrés et stockés localement et uniquement " +
-                    "sur votre appareil. Les données glycémiques récupérées ne sont ni stockées de manière " +
-                    "permanente, ni partagées avec des tiers, ni revendues, ni envoyées sur des serveurs " +
-                    "externes nous appartenant. Elles transitent uniquement pour être affichées sur votre écran.",
-        )
-        LegalBodyParagraph(
-            text =
-                "En utilisant cette application, vous consentez à ce traitement local de vos informations.",
-        )
-    }
+    )
 }
 
-@Preview(showBackground = true, name = "Privacy Policy Screen")
-@Composable
-internal fun PrivacyPolicyScreenPreview() {
-    GlucoseForWatchTheme {
-        PrivacyPolicyScreen(
-            onBackClick = {},
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background),
-        )
-    }
-}
+private val SECTIONS =
+    listOf(
+        LegalSection(
+            heading = "Données utilisées",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "Les lectures du capteur, reçues en Bluetooth par le téléphone.",
+                        "Leur envoi à votre montre par la liaison Wear OS.",
+                        "Vos identifiants Dexcom Share, si vous l’activez : chiffrés sur le téléphone.",
+                        "L’état de la synchronisation : heures, accusés de réception, batterie.",
+                        "La caméra, seulement pour photographier le code de la montre. " +
+                            "La photo est effacée dès que les codes sont lus.",
+                    ),
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "Où elles restent",
+            blocks = listOf(
+                LegalBlock.Paragraph(
+                    "Sur votre téléphone et votre montre. Le projet n’exploite aucun serveur, n’affiche aucune publicité " +
+                        "et n’intègre aucun outil de mesure d’audience. Si vous activez Dexcom Share, l’appli se connecte " +
+                        "aux serveurs de Dexcom, qui ont leur propre politique.",
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "De votre côté",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "Verrouillez votre téléphone et votre montre.",
+                        "Retirez l’accès Dexcom Share si vous arrêtez l’appli.",
+                        "Ne publiez pas de captures avec de vraies valeurs de glycémie.",
+                    ),
+                ),
+            ),
+        ),
+    )

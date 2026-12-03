@@ -31,8 +31,6 @@ ACCENT_ON_VALUE = re.compile(
 )
 
 GLUCOSE_SURFACES = [
-    "mobile/src/main/java/com/glucoseforwatch/mobile/ui/HomeStateMapper.kt",
-    "mobile/src/main/java/com/glucoseforwatch/mobile/ui/compose/HomeGlucoseColor.kt",
     "wear/src/main/java/com/glucoseforwatch/wear/tile/ToxyTileTheme.kt",
     "wear/src/main/java/com/glucoseforwatch/wear/tile/GlucoseTileChrome.kt",
     "wear/src/main/java/com/glucoseforwatch/wear/data/GlucoseCache.kt",

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Export mobile home preview PNGs via Robolectric (AUTO-1).
+# Export mobile preview PNGs via Robolectric (AUTO-1): home + drawer, first launch, À propos pages.
 # Usage: bash scripts/qa/export_app_previews.sh
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT_DIR"
 
-echo "[gfw] Exporting mobile home preview PNGs"
+echo "[gfw] Exporting mobile preview PNGs"
 ./gradlew :mobile:testDebugUnitTest \
-  --tests "com.glucoseforwatch.mobile.preview.AppPreviewExporterTest"
+  --tests "com.glucoseforwatch.mobile.preview.*"
 
 PREVIEW_DIR="$ROOT_DIR/mobile/build/app-previews"
 if ! compgen -G "$PREVIEW_DIR/*.png" > /dev/null; then

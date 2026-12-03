@@ -1,56 +1,63 @@
 package com.glucoseforwatch.mobile.ui.compose
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.glucoseforwatch.mobile.ui.theme.GlucoseForWatchTheme
 
-private const val CguScreenTitle = "Conditions Générales d'Utilisation"
-
+/** Conditions d’utilisation: draft text of the validated mockup (v96), to be proofread before release. */
 @Composable
 fun CguScreen(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LegalScrollScreenLayout(
-        title = CguScreenTitle,
-        onBackClick = onBackClick,
+    LegalPageScreen(
+        title = "Conditions d’utilisation",
+        sections = SECTIONS,
+        footnote = "Résumé de la licence du projet (fichier LICENSE). Brouillon — à faire relire avant publication.",
+        onBack = onBackClick,
         modifier = modifier,
-    ) {
-        LegalBodyParagraph(
-            text =
-                "En utilisant l'application Glucose For Watch, vous acceptez les présentes " +
-                    "Conditions Générales d'Utilisation.",
-        )
-        LegalBodyParagraph(
-            text =
-                "L'application est fournie « en l'état », sans aucune garantie expresse ou implicite " +
-                    "de fonctionnement continu. Glucose For Watch dépend des serveurs de Dexcom, de la " +
-                    "connectivité Bluetooth et du système d'exploitation de votre montre et de votre " +
-                    "téléphone. Par conséquent, le développeur ne peut être tenu responsable des retards, " +
-                    "des échecs de synchronisation ou de l'indisponibilité des données.",
-        )
-        LegalBodyParagraph(
-            text =
-                "Vous reconnaissez que cette application est un outil de confort destiné à faciliter " +
-                    "l'affichage de vos données, et que vous l'utilisez à vos propres risques.",
-        )
-    }
+    )
 }
 
-@Preview(showBackground = true, name = "CGU Screen")
-@Composable
-internal fun CguScreenPreview() {
-    GlucoseForWatchTheme {
-        CguScreen(
-            onBackClick = {},
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background),
-        )
-    }
-}
+private val SECTIONS =
+    listOf(
+        LegalSection(
+            heading = "Ce que vous pouvez faire",
+            blocks = listOf(
+                LegalBlock.Paragraph(
+                    "Installer les APK officiels publiés sur le dépôt GitHub du projet, pour votre usage personnel et " +
+                        "non commercial, sur des appareils qui vous appartiennent ou que vous contrôlez.",
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "Ce qui n’est pas permis",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "redistribuer, copier ailleurs, réempaqueter ou modifier l’appli ;",
+                        "en faire un usage commercial ;",
+                        "la publier sur un magasin d’applications.",
+                    ),
+                ),
+                LegalBlock.Paragraph("Tout autre usage demande une autorisation écrite du titulaire des droits."),
+            ),
+        ),
+        LegalSection(
+            heading = "Versions de test",
+            blocks = listOf(
+                LegalBlock.Paragraph(
+                    "Les APK sont signés en mode debug et ne sont pas prêts pour la production. Une mise à jour peut " +
+                        "demander de désinstaller l’appli, ce qui efface ses données locales (dont les identifiants Dexcom Share).",
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "Santé et responsabilité",
+            blocks = listOf(
+                LegalBlock.Paragraph(
+                    "Glucose For Watch n’est pas un dispositif médical. Voir l’avertissement médical. " +
+                        "L’appli est fournie telle quelle, sans garantie.",
+                ),
+            ),
+        ),
+    )

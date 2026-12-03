@@ -1,57 +1,65 @@
 package com.glucoseforwatch.mobile.ui.compose
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.glucoseforwatch.mobile.ui.theme.GlucoseForWatchTheme
 
-private const val MedicalWarningScreenTitle = "Avertissement médical"
-
+/** Avertissement médical: draft text of the validated mockup (v96), to be proofread before release. */
 @Composable
 fun MedicalWarningScreen(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LegalScrollScreenLayout(
-        title = MedicalWarningScreenTitle,
-        onBackClick = onBackClick,
+    LegalPageScreen(
+        title = "Avertissement médical",
+        sections = SECTIONS,
+        footnote = "Brouillon — à faire relire avant publication.",
+        onBack = onBackClick,
         modifier = modifier,
-    ) {
-        LegalSectionHeading(text = "AVERTISSEMENT IMPORTANT")
-        LegalBodyParagraph(
-            text =
-                "Glucose For Watch N'EST PAS un dispositif médical. Cette application n'a pas été " +
-                    "évaluée ni approuvée par la FDA, l'EMA ou toute autre autorité de santé publique.",
-        )
-        LegalBodyParagraph(
-            text =
-                "Elle ne remplace en aucun cas l'application officielle Dexcom, le récepteur Dexcom " +
-                    "fourni par le fabricant, ni l'avis d'un professionnel de santé. Les données affichées " +
-                    "peuvent subir des décalages temporels ou des erreurs de transmission.",
-        )
-        LegalBodyParagraph(
-            text =
-                "Ne prenez jamais de décision thérapeutique (comme l'administration d'insuline ou la prise " +
-                    "de sucre) en vous basant uniquement sur les valeurs affichées sur cette application. " +
-                    "Fiez-vous toujours à votre application Dexcom officielle ou à un lecteur de glycémie " +
-                    "capillaire en cas de doute, de symptômes discordants ou pour toute décision de traitement.",
-        )
-    }
+    )
 }
 
-@Preview(showBackground = true, name = "Medical Warning Screen")
-@Composable
-internal fun MedicalWarningScreenPreview() {
-    GlucoseForWatchTheme {
-        MedicalWarningScreen(
-            onBackClick = {},
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background),
-        )
-    }
-}
+private val SECTIONS =
+    listOf(
+        LegalSection(
+            blocks = listOf(
+                LegalBlock.Paragraph("**Glucose For Watch n’est pas un dispositif médical certifié.**"),
+                LegalBlock.Paragraph(
+                    "Les valeurs affichées sur le téléphone et la montre sont données à titre d’information. " +
+                        "Elles ne doivent jamais servir seules à une décision de traitement.",
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "Vérifiez toujours",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "avec l’appli Dexcom officielle et son lecteur ;",
+                        "avec les conseils de votre équipe soignante ;",
+                        "en cas de doute, par une glycémie capillaire.",
+                    ),
+                ),
+            ),
+        ),
+        LegalSection(
+            heading = "Limites de l’appli",
+            blocks = listOf(
+                LegalBlock.Bullets(
+                    listOf(
+                        "Une valeur peut arriver en retard ou manquer : capteur hors de portée, Bluetooth coupé, " +
+                            "montre déconnectée, téléphone qui met l’appli en veille.",
+                        "Une valeur ancienne n’est pas une valeur actuelle : regardez toujours l’heure de la dernière lecture.",
+                        "L’appli ne remplace pas les alertes Dexcom. Gardez-les activées dans l’appli Dexcom.",
+                    ),
+                ),
+            ),
+        ),
+        LegalSection(
+            blocks = listOf(
+                LegalBlock.Paragraph(
+                    "Glucose For Watch est un projet indépendant, sans lien avec Dexcom. Les développeurs ne sont pas " +
+                        "responsables des décisions prises à partir de l’appli. Utilisation à vos risques.",
+                ),
+            ),
+        ),
+    )

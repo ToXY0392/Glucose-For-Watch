@@ -3,6 +3,11 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Android 12+: find the sensor already paired by the Dexcom app; never used for location. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -55,24 +60,12 @@
             android:exported="false" />
 
         <activity
-            android:name=".ui.AboutActivity"
+            android:name=".ui.OnboardingActivity"
+            android:theme="@style/Theme.GlucoseForWatch.Phone.NoAnimation"
             android:exported="false" />
-
-        <activity
-            android:name=".ui.WatchSetupActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.WearInstallerActivity"
-            android:exported="false"
-            android:theme="@style/Theme.GlucoseForWatch.Phone.NoAnimation" />
 
         <activity
             android:name=".ui.NoticeActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.GlucoseUnitSettingsActivity"
             android:exported="false" />
 
         <provider

@@ -1,177 +1,246 @@
 package com.glucoseforwatch.mobile.ui.compose
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ui.BleHomeUiState
 import com.glucoseforwatch.mobile.ui.BleSensorAction
+import com.glucoseforwatch.mobile.ui.BleSensorIcon
+import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
+import com.glucoseforwatch.mobile.ui.theme.BlePalette
+import kotlin.math.roundToInt
 
-/** Bluetooth-first home in standard Material 3: sensor → link → watch, then settings. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Battery level under which the watch battery turns red (validated mockup). */
+private const val LOW_BATTERY_PERCENT = 20
+
+/**
+ * Bluetooth-first home (validated mockup v114): menu bubble and centered title, then the
+ * watch card and the sensor card sharing the height, then the app version. No glucose value.
+ * The menu bubble opens [SettingsDrawer] over it.
+ */
 @Composable
 fun BleHomeScreen(
     state: BleHomeUiState?,
     syncEnabled: Boolean,
+    versionName: String,
     snackbarHostState: SnackbarHostState,
+    onMenuClick: () -> Unit,
     onSensorActionClick: (BleSensorAction) -> Unit,
     onSyncClick: () -> Unit,
-    onWatchClick: () -> Unit,
-    onUnitClick: () -> Unit,
-    onBatteryClick: () -> Unit,
-    onAboutClick: () -> Unit,
+    drawerVisible: Boolean,
+    drawerState: SettingsDrawerUiState?,
+    drawerActions: SettingsDrawerActions,
+    motionEnabled: Boolean = true,
+    watchCardOpenAtStart: Boolean = false,
 ) {
-    Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-    ) { padding ->
-        if (state == null) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
-            return@Scaffold
-        }
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            DeviceCard(
-                icon = R.drawable.ic_sensor_glucose,
-                label = "Capteur",
-                title = state.sensorTitle,
-                status = state.sensorStatus,
-            ) {
-                state.sensorAction?.let { action ->
-                    Button(onClick = { onSensorActionClick(action) }) {
-                        Text(
-                            when (action) {
-                                BleSensorAction.ENABLE_BLUETOOTH -> "Activer le Bluetooth"
-                                BleSensorAction.GRANT_PERMISSION -> "Autoriser"
-                            },
-                        )
+    Box(Modifier.fillMaxSize()) {
+        BleBackground()
+        Scaffold(
+            containerColor = Color.Transparent,
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+        ) { padding ->
+            Column(Modifier.fillMaxSize().padding(padding)) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    GlassIconBubble(
+                        icon = R.drawable.ic_menu_24,
+                        contentDescription = "Ouvrir le menu",
+                        onClick = onMenuClick,
+                        tint = BlePalette.InkSecondary,
+                        modifier = Modifier.align(Alignment.CenterStart),
+                    )
+                    Text("Glucose For Watch", style = TextStyle(fontSize = 22.sp, lineHeight = 28.sp), color = BlePalette.Ink)
+                }
+                if (state == null) {
+                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(color = BlePalette.Ink)
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier.weight(1f).padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        WatchCard(state, syncEnabled, onSyncClick)
+                        SensorCard(state, onSensorActionClick)
                     }
                 }
+                Text(
+                    text = "Glucose For Watch · version $versionName",
+                    style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center),
+                    color = BlePalette.InkSecondary,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp),
+                )
             }
-            LinkRow(receives = state.watchReceives, label = state.linkLabel)
-            DeviceCard(
-                icon = R.drawable.ic_watch_24,
-                label = "Montre",
-                title = state.watchTitle,
-                status = state.watchStatus,
-            ) {
-                OutlinedButton(onClick = onWatchClick) { Text("Configurer la montre") }
-            }
-            Button(
+        }
+        SettingsDrawer(
+            visible = drawerVisible,
+            state = drawerState,
+            actions = drawerActions,
+            motionEnabled = motionEnabled,
+            watchCardOpenAtStart = watchCardOpenAtStart,
+        )
+    }
+}
+
+@Composable
+private fun ColumnScope.WatchCard(state: BleHomeUiState, syncEnabled: Boolean, onSyncClick: () -> Unit) {
+    DeviceCard(
+        icon = if (state.watchOk) R.drawable.ic_watch_24 else R.drawable.ic_watch_off_24,
+        ok = state.watchOk,
+        label = "Montre",
+        title = state.watchTitle,
+        serial = null,
+        status = state.watchStatus,
+    ) {
+        state.watchBatteryPercent?.let { BatteryChip(it) }
+        if (state.watchConnected) {
+            WhiteActionButton(
+                text = "Tester l’envoi",
                 onClick = onSyncClick,
                 enabled = syncEnabled,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text("Envoyer à la montre")
-            }
-            HorizontalDivider()
-            SettingsItem("Unité de glycémie", onUnitClick)
-            SettingsItem("Batterie", onBatteryClick)
-            SettingsItem("À propos", onAboutClick)
+                icon = R.drawable.ic_send_24,
+            )
         }
     }
 }
 
 @Composable
-private fun DeviceCard(
+private fun ColumnScope.SensorCard(state: BleHomeUiState, onSensorActionClick: (BleSensorAction) -> Unit) {
+    DeviceCard(
+        icon = when (state.sensorIcon) {
+            BleSensorIcon.SENSOR -> R.drawable.ic_sensors_24
+            BleSensorIcon.SENSOR_OFF -> R.drawable.ic_sensors_off_24
+            BleSensorIcon.BLUETOOTH_OFF -> R.drawable.ic_bluetooth_disabled_24
+            BleSensorIcon.BLUETOOTH_SEARCHING -> R.drawable.ic_bluetooth_searching_24
+        },
+        ok = state.sensorOk,
+        label = "Capteur",
+        title = state.sensorTitle,
+        serial = state.sensorSerial,
+        status = state.sensorStatus,
+    ) {
+        state.sensorAction?.let { action ->
+            WhiteActionButton(
+                text = when (action) {
+                    BleSensorAction.ENABLE_BLUETOOTH -> "Activer le Bluetooth"
+                    BleSensorAction.GRANT_PERMISSION -> "Autoriser"
+                },
+                onClick = { onSensorActionClick(action) },
+            )
+        }
+    }
+}
+
+/** Card stretched to its share of the height, content centered, state icon top-right. */
+@Composable
+private fun ColumnScope.DeviceCard(
     @DrawableRes icon: Int,
+    ok: Boolean,
     label: String,
     title: String,
+    serial: String?,
     status: String,
-    action: @Composable () -> Unit,
+    extra: @Composable ColumnScope.() -> Unit,
 ) {
-    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+    WhiteGlassCard(Modifier.weight(1f).fillMaxWidth()) {
+        Icon(
+            painter = painterResource(if (ok) R.drawable.ic_check_circle_24 else R.drawable.ic_error_24),
+            contentDescription = if (ok) "OK" else "Problème",
+            tint = BlePalette.Ink,
+            modifier = Modifier.align(Alignment.TopEnd).padding(20.dp).size(24.dp),
+        )
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxSize().padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            StatusPastille(icon = icon, connected = ok)
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Icon(
-                    painter = painterResource(icon),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(32.dp),
+                Text(
+                    label,
+                    style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+                    color = BlePalette.InkSecondary,
                 )
-                Column {
-                    Text(label, style = MaterialTheme.typography.labelMedium)
-                    Text(title, style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        status,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                Text(title, style = TextStyle(fontSize = 22.sp, lineHeight = 28.sp), color = BlePalette.Ink)
+                serial?.let {
+                    Text("N° $it", style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
                 }
+                Text(
+                    status,
+                    style = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, textAlign = TextAlign.Center),
+                    color = BlePalette.InkSecondary,
+                )
             }
-            action()
+            extra()
         }
     }
 }
 
+/** Colored battery icon (green ≥ 20 %, red below) and the percentage. */
 @Composable
-private fun LinkRow(receives: Boolean, label: String) {
+private fun BatteryChip(percent: Int) {
+    val low = percent < LOW_BATTERY_PERCENT
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "Batterie de la montre : $percent %" },
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_bluetooth_24),
+            painter = painterResource(batteryIcon(percent)),
             contentDescription = null,
-            tint = if (receives) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            tint = if (low) BlePalette.Disconnected else BlePalette.Connected,
+            modifier = Modifier.size(22.dp),
         )
         Text(
-            label,
-            style = MaterialTheme.typography.bodyLarge,
-            color = if (receives) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+            "$percent %",
+            style = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium),
+            color = BlePalette.Ink,
         )
     }
 }
 
-@Composable
-private fun SettingsItem(text: String, onClick: () -> Unit) {
-    ListItem(
-        headlineContent = { Text(text) },
-        trailingContent = { Icon(painterResource(R.drawable.ic_chevron_forward_24), contentDescription = null) },
-        modifier = Modifier.clickable(onClick = onClick),
-    )
-}
+@DrawableRes
+private fun batteryIcon(percent: Int): Int =
+    when {
+        percent < LOW_BATTERY_PERCENT -> R.drawable.ic_battery_alert_24
+        percent >= 95 -> R.drawable.ic_battery_full_24
+        else -> when ((percent * 6 / 100f).roundToInt().coerceIn(1, 6)) {
+            1 -> R.drawable.ic_battery_1_bar_24
+            2 -> R.drawable.ic_battery_2_bar_24
+            3 -> R.drawable.ic_battery_3_bar_24
+            4 -> R.drawable.ic_battery_4_bar_24
+            5 -> R.drawable.ic_battery_5_bar_24
+            else -> R.drawable.ic_battery_6_bar_24
+        }
+    }

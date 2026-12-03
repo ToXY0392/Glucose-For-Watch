@@ -4,16 +4,36 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
 import com.glucoseforwatch.core.model.GlucoseReading
+import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ble.SensorLinkState
 import com.glucoseforwatch.mobile.ui.BleHomeStateMapper
 import com.glucoseforwatch.mobile.ui.BleHomeUiState
+import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
+import com.glucoseforwatch.mobile.ui.compose.SettingsDrawerActions
+import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
+import com.glucoseforwatch.core.model.GlucoseDisplayUnit
+import com.glucoseforwatch.mobile.ui.compose.BleBackground
 import com.glucoseforwatch.mobile.ui.compose.BleHomeScreen
+import com.glucoseforwatch.mobile.ui.compose.GlassIconBubble
+import com.glucoseforwatch.mobile.ui.compose.StatusPastille
+import com.glucoseforwatch.mobile.ui.compose.WhiteActionButton
+import com.glucoseforwatch.mobile.ui.compose.WhiteGlassCard
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -24,11 +44,11 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Renders the Bluetooth-first home to PNG (build/app-previews/ble-home-*.png), no device needed.
- * SDK 28 has no dynamic color: previews use the Material 3 baseline scheme.
+ * Renders the Bluetooth-first home (ble-home-*.png) and the glass kit (ble-glass-kit.png) to build/app-previews, no device needed.
+ * Light only, like the app (dark mode comes later).
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [28])
+@Config(manifest = Config.NONE, sdk = [28], qualifiers = "w392dp-h872dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class BleHomePreviewExporterTest {
     private val now = 1_700_000_000_000L
@@ -46,11 +66,12 @@ class BleHomePreviewExporterTest {
         sensor: SensorLinkState,
         watchConnected: Boolean = true,
         watchPushPending: Boolean = false,
+        watchBatteryPercent: Int = 80,
     ) = BleHomeStateMapper.map(
         sensor = sensor,
         watchConnected = watchConnected,
         watchName = "Pixel Watch 2",
-        watchBatteryPercent = 80,
+        watchBatteryPercent = watchBatteryPercent,
         watchPushPending = watchPushPending,
         nowEpochMs = now,
     )
@@ -59,13 +80,9 @@ class BleHomePreviewExporterTest {
     fun receiving() = export("ble-home-receiving", state(SensorLinkState.Connected(sensorName, reading(2))))
 
     @Test
-    fun receiving_dark() =
-        export("ble-home-receiving-dark", state(SensorLinkState.Connected(sensorName, reading(2))), dark = true)
-
-    @Test
     fun push_pending() = export(
         "ble-home-push-pending",
-        state(SensorLinkState.Connected(sensorName, reading(2)), watchPushPending = true),
+        state(SensorLinkState.Connected(sensorName, reading(2)), watchPushPending = true, watchBatteryPercent = 23),
     )
 
     @Test
@@ -75,7 +92,10 @@ class BleHomePreviewExporterTest {
     )
 
     @Test
-    fun sensor_lost() = export("ble-home-sensor-lost", state(SensorLinkState.Lost(sensorName, reading(20))))
+    fun sensor_lost() = export(
+        "ble-home-sensor-lost",
+        state(SensorLinkState.Lost(sensorName, reading(20)), watchBatteryPercent = 9),
+    )
 
     @Test
     fun sensor_found() = export("ble-home-sensor-found", state(SensorLinkState.Found(sensorName)))
@@ -89,24 +109,104 @@ class BleHomePreviewExporterTest {
     @Test
     fun permission_missing() = export("ble-home-permission-missing", state(SensorLinkState.PermissionMissing))
 
-    private fun export(fileStem: String, state: BleHomeUiState, dark: Boolean = false) {
-        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
-        val composeView = ComposeView(activity)
-        composeView.setContent {
-            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
-                BleHomeScreen(
-                    state = state,
-                    syncEnabled = true,
-                    snackbarHostState = SnackbarHostState(),
-                    onSensorActionClick = {},
-                    onSyncClick = {},
-                    onWatchClick = {},
-                    onUnitClick = {},
-                    onBatteryClick = {},
-                    onAboutClick = {},
-                )
+    @Test
+    fun glass_kit() = render("ble-glass-kit") {
+        Box(Modifier.fillMaxSize()) {
+            BleBackground()
+            Column(
+                modifier = Modifier.fillMaxSize().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                GlassIconBubble(R.drawable.ic_menu_24, contentDescription = "Menu", onClick = {})
+                WhiteGlassCard(Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        StatusPastille(R.drawable.ic_watch_24, connected = true)
+                        Text("Pixel Watch 2")
+                        WhiteActionButton("Tester l’envoi", onClick = {}, icon = R.drawable.ic_send_24)
+                    }
+                }
+                WhiteGlassCard(Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        StatusPastille(R.drawable.ic_sensor_glucose, connected = false)
+                        Text("Capteur")
+                        WhiteActionButton("Activer le Bluetooth", onClick = {})
+                    }
+                }
             }
         }
+    }
+
+    private val drawerState = SettingsDrawerUiState.of(
+        watches = listOf(ConnectedWatchNode(nodeId = "node-1", displayName = "Pixel Watch 2")),
+        selectedWatchId = "node-1",
+        selectedWatchName = "Pixel Watch 2",
+        unit = GlucoseDisplayUnit.MG_DL,
+        autoSendEnabled = true,
+        batteryUnrestricted = true,
+        dexcomUsername = "utilisateur",
+        dexcomConfigured = true,
+    )
+
+    private val noActions = SettingsDrawerActions(
+        onClose = {},
+        onSelectWatch = {},
+        onReconfigureWatch = {},
+        onUnitSelected = {},
+        onAutoSendChange = {},
+        onOpenBatterySettings = {},
+        onDexcomLogin = {},
+        onDexcomLogout = {},
+        onOpenLegal = {},
+    )
+
+    @Test
+    fun drawer() = export("ble-drawer", state(SensorLinkState.Connected(sensorName, reading(2))), drawer = true)
+
+    @Test
+    fun drawer_watch_open() = export(
+        "ble-drawer-watch-open",
+        state(SensorLinkState.Connected(sensorName, reading(2))),
+        drawer = true,
+        watchCardOpen = true,
+    )
+
+    private fun export(
+        fileStem: String,
+        state: BleHomeUiState,
+        drawer: Boolean = false,
+        watchCardOpen: Boolean = false,
+    ) = render(fileStem) {
+        MaterialTheme(colorScheme = lightColorScheme()) {
+            BleHomeScreen(
+                state = state,
+                syncEnabled = true,
+                versionName = "1.0.0",
+                snackbarHostState = SnackbarHostState(),
+                onMenuClick = {},
+                onSensorActionClick = {},
+                onSyncClick = {},
+                drawerVisible = drawer,
+                drawerState = drawerState,
+                drawerActions = noActions,
+                motionEnabled = false,
+                watchCardOpenAtStart = watchCardOpen,
+            )
+        }
+    }
+
+    private fun render(fileStem: String, content: @Composable () -> Unit) {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val composeView = ComposeView(activity)
+        composeView.setContent(content)
         activity.setContentView(composeView)
 
         val bitmap = captureView(composeView)

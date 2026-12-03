@@ -14,20 +14,33 @@ import kotlinx.coroutines.withContext
 /** What the user can do from the sensor card. */
 enum class BleSensorAction { ENABLE_BLUETOOTH, GRANT_PERMISSION }
 
-/** Bluetooth-first home: sensor, link to the watch, watch. No glucose value shown. */
+/** Picture in the sensor disc. */
+enum class BleSensorIcon { SENSOR, SENSOR_OFF, BLUETOOTH_OFF, BLUETOOTH_SEARCHING }
+
+/**
+ * Bluetooth-first home (validated mockup v114): watch card, then sensor card.
+ * No glucose value shown. "Ok" drives the green / red outline of each disc.
+ */
 data class BleHomeUiState(
-    val sensorTitle: String,
-    val sensorStatus: String,
-    val sensorAction: BleSensorAction?,
-    val watchReceives: Boolean,
-    val linkLabel: String,
     val watchTitle: String,
     val watchStatus: String,
     val watchConnected: Boolean,
+    val watchOk: Boolean,
+    /** Shown only when the watch is connected and reported a level. */
+    val watchBatteryPercent: Int?,
+    val sensorTitle: String,
+    val sensorSerial: String?,
+    val sensorStatus: String,
+    val sensorOk: Boolean,
+    val sensorIcon: BleSensorIcon,
+    val sensorAction: BleSensorAction?,
 )
 
 /** Pure mapping from sensor and watch state to home texts. */
 object BleHomeStateMapper {
+    /** Bluetooth name prefix seen on the Dexcom G7 sensor of the test phone. To confirm on other sensors. */
+    private const val G7_NAME_PREFIX = "DXCM"
+
     fun map(
         sensor: SensorLinkState,
         watchConnected: Boolean,
@@ -36,46 +49,54 @@ object BleHomeStateMapper {
         watchPushPending: Boolean,
         nowEpochMs: Long,
     ): BleHomeUiState {
-        val watchReceives = sensor is SensorLinkState.Connected && watchConnected && !watchPushPending
+        val sensorName = when (sensor) {
+            is SensorLinkState.Found -> sensor.sensorName
+            is SensorLinkState.Connected -> sensor.sensorName
+            is SensorLinkState.Lost -> sensor.sensorName
+            else -> null
+        }
         return BleHomeUiState(
-            sensorTitle = when (sensor) {
-                is SensorLinkState.Found -> sensor.sensorName
-                is SensorLinkState.Connected -> sensor.sensorName
-                is SensorLinkState.Lost -> sensor.sensorName
-                else -> "Capteur"
+            watchTitle = if (watchConnected) watchName else "Montre",
+            watchStatus = when {
+                !watchConnected -> "Non connectée"
+                watchPushPending -> "Connectée · ne répond pas"
+                else -> "Connectée"
             },
+            watchConnected = watchConnected,
+            watchOk = watchConnected && !watchPushPending,
+            watchBatteryPercent = watchBatteryPercent?.takeIf { watchConnected && it in 0..100 },
+            sensorTitle = sensorTitle(sensorName),
+            sensorSerial = sensorName,
             sensorStatus = when (sensor) {
                 SensorLinkState.BluetoothOff -> "Bluetooth désactivé"
                 SensorLinkState.PermissionMissing -> "Autorisation Bluetooth nécessaire"
                 SensorLinkState.Searching -> "Recherche du capteur…"
                 is SensorLinkState.Found -> "Trouvé · en attente de la première lecture"
-                is SensorLinkState.Connected -> "Connecté · ${readingAge(sensor.reading, nowEpochMs)}"
-                is SensorLinkState.Lost -> "Hors de portée · ${readingAge(sensor.lastReading, nowEpochMs)}"
+                is SensorLinkState.Connected -> "Connecté · ${readingAge(sensor.reading, nowEpochMs, "lecture ")}"
+                is SensorLinkState.Lost -> "Hors de portée · ${readingAge(sensor.lastReading, nowEpochMs, "")}"
+            },
+            sensorOk = sensor is SensorLinkState.Connected,
+            sensorIcon = when (sensor) {
+                SensorLinkState.BluetoothOff -> BleSensorIcon.BLUETOOTH_OFF
+                SensorLinkState.PermissionMissing -> BleSensorIcon.BLUETOOTH_SEARCHING
+                is SensorLinkState.Lost -> BleSensorIcon.SENSOR_OFF
+                else -> BleSensorIcon.SENSOR
             },
             sensorAction = when (sensor) {
                 SensorLinkState.BluetoothOff -> BleSensorAction.ENABLE_BLUETOOTH
                 SensorLinkState.PermissionMissing -> BleSensorAction.GRANT_PERMISSION
                 else -> null
             },
-            watchReceives = watchReceives,
-            linkLabel = if (watchReceives) {
-                "La montre reçoit le capteur"
-            } else {
-                "La montre ne reçoit pas encore le capteur"
-            },
-            watchTitle = if (watchConnected) watchName else "Montre",
-            watchStatus = when {
-                !watchConnected -> "Non connectée"
-                watchBatteryPercent != null -> "Connectée · $watchBatteryPercent %"
-                else -> "Connectée"
-            },
-            watchConnected = watchConnected,
         )
     }
 
-    private fun readingAge(reading: GlucoseReading, nowEpochMs: Long): String {
+    /** "Dexcom G7" for a G7 Bluetooth name, else the generic "Capteur". */
+    fun sensorTitle(sensorName: String?): String =
+        if (sensorName?.startsWith(G7_NAME_PREFIX) == true) "Dexcom G7" else "Capteur"
+
+    private fun readingAge(reading: GlucoseReading, nowEpochMs: Long, prefix: String): String {
         val minutes = (nowEpochMs - reading.timestampEpochMs) / 60_000L
-        return if (minutes < 1) "dernière lecture à l'instant" else "dernière lecture il y a $minutes min"
+        return if (minutes < 1) "${prefix}à l'instant" else "${prefix}il y a $minutes min"
     }
 }
 
@@ -85,7 +106,6 @@ object BleHomeStateLoader {
         val appContext = context.applicationContext
         val watchStatus = WatchConnectionRepository(appContext).loadStatus()
         val watchBattery = WatchSyncHealthRepository(appContext).load()?.batteryLevel
-            ?.takeIf { watchStatus.connected && it in 0..100 }
         val pushPending = SyncStatusRepository(appContext).load().watchPushPending ||
             PendingPushQueue(appContext).hasPending()
         BleHomeStateMapper.map(

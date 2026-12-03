@@ -34,11 +34,14 @@ class BleHomeStateTest {
     )
 
     @Test
-    fun connected_sensor_shows_name_and_reading_age() {
+    fun connected_g7_shows_brand_serial_and_reading_age() {
         val state = map(SensorLinkState.Connected("DXCMSIM", readingMinutesAgo(2)))
 
-        assertEquals("DXCMSIM", state.sensorTitle)
-        assertEquals("Connecté · dernière lecture il y a 2 min", state.sensorStatus)
+        assertEquals("Dexcom G7", state.sensorTitle)
+        assertEquals("DXCMSIM", state.sensorSerial)
+        assertEquals("Connecté · lecture il y a 2 min", state.sensorStatus)
+        assertTrue(state.sensorOk)
+        assertEquals(BleSensorIcon.SENSOR, state.sensorIcon)
         assertNull(state.sensorAction)
     }
 
@@ -46,30 +49,43 @@ class BleHomeStateTest {
     fun reading_under_one_minute_is_just_now() {
         val state = map(SensorLinkState.Connected("DXCMSIM", readingMinutesAgo(0)))
 
-        assertEquals("Connecté · dernière lecture à l'instant", state.sensorStatus)
+        assertEquals("Connecté · lecture à l'instant", state.sensorStatus)
     }
 
     @Test
-    fun lost_sensor_shows_out_of_range_and_last_reading_age() {
+    fun sensor_name_without_g7_prefix_keeps_generic_title() {
+        val state = map(SensorLinkState.Connected("OTHER01", readingMinutesAgo(2)))
+
+        assertEquals("Capteur", state.sensorTitle)
+        assertEquals("OTHER01", state.sensorSerial)
+    }
+
+    @Test
+    fun lost_sensor_is_out_of_range_and_not_ok() {
         val state = map(SensorLinkState.Lost("DXCMSIM", readingMinutesAgo(20)))
 
-        assertEquals("Hors de portée · dernière lecture il y a 20 min", state.sensorStatus)
-        assertFalse(state.watchReceives)
+        assertEquals("Hors de portée · il y a 20 min", state.sensorStatus)
+        assertFalse(state.sensorOk)
+        assertEquals(BleSensorIcon.SENSOR_OFF, state.sensorIcon)
     }
 
     @Test
-    fun states_without_sensor_name_use_generic_title_and_action() {
+    fun states_without_sensor_name_use_generic_title_icon_and_action() {
         val off = map(SensorLinkState.BluetoothOff)
         assertEquals("Capteur", off.sensorTitle)
+        assertNull(off.sensorSerial)
         assertEquals("Bluetooth désactivé", off.sensorStatus)
+        assertEquals(BleSensorIcon.BLUETOOTH_OFF, off.sensorIcon)
         assertEquals(BleSensorAction.ENABLE_BLUETOOTH, off.sensorAction)
 
         val permission = map(SensorLinkState.PermissionMissing)
         assertEquals("Autorisation Bluetooth nécessaire", permission.sensorStatus)
+        assertEquals(BleSensorIcon.BLUETOOTH_SEARCHING, permission.sensorIcon)
         assertEquals(BleSensorAction.GRANT_PERMISSION, permission.sensorAction)
 
         val searching = map(SensorLinkState.Searching)
         assertEquals("Recherche du capteur…", searching.sensorStatus)
+        assertFalse(searching.sensorOk)
         assertNull(searching.sensorAction)
     }
 
@@ -77,36 +93,36 @@ class BleHomeStateTest {
     fun found_sensor_waits_for_first_reading() {
         val state = map(SensorLinkState.Found("DXCMSIM"))
 
-        assertEquals("DXCMSIM", state.sensorTitle)
+        assertEquals("Dexcom G7", state.sensorTitle)
         assertEquals("Trouvé · en attente de la première lecture", state.sensorStatus)
-        assertFalse(state.watchReceives)
-    }
-
-    @Test
-    fun watch_receives_only_when_sensor_and_watch_connected_and_nothing_pending() {
-        val connected = SensorLinkState.Connected("DXCMSIM", readingMinutesAgo(2))
-
-        val ok = map(connected)
-        assertTrue(ok.watchReceives)
-        assertEquals("La montre reçoit le capteur", ok.linkLabel)
-
-        assertFalse(map(connected, watchConnected = false).watchReceives)
-        val pending = map(connected, watchPushPending = true)
-        assertFalse(pending.watchReceives)
-        assertEquals("La montre ne reçoit pas encore le capteur", pending.linkLabel)
+        assertFalse(state.sensorOk)
     }
 
     @Test
     fun watch_card_shows_name_status_and_battery() {
         val connected = map(SensorLinkState.Searching)
         assertEquals("Pixel Watch 2", connected.watchTitle)
-        assertEquals("Connectée · 80 %", connected.watchStatus)
+        assertEquals("Connectée", connected.watchStatus)
+        assertTrue(connected.watchOk)
+        assertEquals(80, connected.watchBatteryPercent)
 
-        assertEquals("Connectée", map(SensorLinkState.Searching, watchBatteryPercent = null).watchStatus)
+        assertNull(map(SensorLinkState.Searching, watchBatteryPercent = null).watchBatteryPercent)
+        assertNull(map(SensorLinkState.Searching, watchBatteryPercent = 140).watchBatteryPercent)
 
         val offline = map(SensorLinkState.Searching, watchConnected = false)
         assertEquals("Montre", offline.watchTitle)
         assertEquals("Non connectée", offline.watchStatus)
         assertFalse(offline.watchConnected)
+        assertFalse(offline.watchOk)
+        assertNull(offline.watchBatteryPercent)
+    }
+
+    @Test
+    fun pending_push_marks_watch_not_answering() {
+        val state = map(SensorLinkState.Connected("DXCMSIM", readingMinutesAgo(2)), watchPushPending = true)
+
+        assertEquals("Connectée · ne répond pas", state.watchStatus)
+        assertTrue(state.watchConnected)
+        assertFalse(state.watchOk)
     }
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build a browsable HTML gallery from AppPreviewExporterTest PNGs (AUTO-2).
+Build a browsable HTML gallery from the mobile preview exporter PNGs (AUTO-2).
 
 Reads:  mobile/build/app-previews/*.png
 Writes: mobile/build/preview-gallery/index.html (+ copies PNGs alongside)
@@ -44,7 +44,7 @@ def card_html(filename: str, label: str) -> str:
 def main() -> None:
     pngs = sorted(PREVIEW_SRC.glob("*.png"))
     if not pngs:
-        raise SystemExit(f"No PNG files in {PREVIEW_SRC} — run AppPreviewExporterTest first.")
+        raise SystemExit(f"No PNG files in {PREVIEW_SRC} — run scripts/qa/export_app_previews.sh first.")
 
     GALLERY_DIR.mkdir(parents=True, exist_ok=True)
     cards: list[str] = []
@@ -116,7 +116,7 @@ def main() -> None:
   <div class="wrap">
     <header>
       <h1>Mobile home — Robolectric preview gallery</h1>
-      <p>Generated from <code>AppPreviewExporterTest</code> (Compose <code>HomeScreen</code>).
+      <p>Generated from the <code>mobile.preview.*</code> exporter tests (Compose, Robolectric).
          Open offline after <code>export_app_previews.sh</code> or download the CI artifact.</p>
       <p class="meta">Generated {generated} · {len(pngs)} state(s)</p>
     </header>
