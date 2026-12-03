@@ -1,10 +1,13 @@
 package com.glucoseforwatch.mobile.ui
 
 import android.content.Context
+import com.glucoseforwatch.core.model.GlucoseFreshness
 import com.glucoseforwatch.core.model.GlucoseReading
 import com.glucoseforwatch.feature.sync.SyncStatusRepository
+import com.glucoseforwatch.mobile.BuildConfig
 import com.glucoseforwatch.mobile.ble.SensorLink
 import com.glucoseforwatch.mobile.ble.SensorLinkState
+import com.glucoseforwatch.mobile.data.PhoneGlucoseSourceFactory
 import com.glucoseforwatch.mobile.sync.PendingPushQueue
 import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
 import com.glucoseforwatch.mobile.watch.WatchSyncHealthRepository
@@ -34,6 +37,8 @@ data class BleHomeUiState(
     val sensorOk: Boolean,
     val sensorIcon: BleSensorIcon,
     val sensorAction: BleSensorAction?,
+    /** "lecture il y a 2 min" when Dexcom Share stands in for the sensor, else null. */
+    val relayStatus: String? = null,
 )
 
 /** Pure mapping from sensor and watch state to home texts. */
@@ -48,6 +53,7 @@ object BleHomeStateMapper {
         watchBatteryPercent: Int?,
         watchPushPending: Boolean,
         nowEpochMs: Long,
+        shareReadingTimestampEpochMs: Long? = null,
     ): BleHomeUiState {
         val sensorName = when (sensor) {
             is SensorLinkState.Found -> sensor.sensorName
@@ -87,15 +93,27 @@ object BleHomeStateMapper {
                 SensorLinkState.PermissionMissing -> BleSensorAction.GRANT_PERMISSION
                 else -> null
             },
+            relayStatus = relayStatus(sensor, shareReadingTimestampEpochMs, nowEpochMs),
         )
+    }
+
+    /** Share relay shown only when the sensor gives nothing fresh and Share has a newer, fresh reading. */
+    private fun relayStatus(sensor: SensorLinkState, shareTimestamp: Long?, nowEpochMs: Long): String? {
+        if (shareTimestamp == null || sensor is SensorLinkState.Connected) return null
+        if (GlucoseFreshness.isStale(shareTimestamp, nowEpochMs)) return null
+        val sensorTimestamp = (sensor as? SensorLinkState.Lost)?.lastReading?.timestampEpochMs ?: 0L
+        return if (shareTimestamp > sensorTimestamp) readingAge(shareTimestamp, nowEpochMs, "lecture ") else null
     }
 
     /** "Dexcom G7" for a G7 Bluetooth name, else the generic "Capteur". */
     fun sensorTitle(sensorName: String?): String =
         if (sensorName?.startsWith(G7_NAME_PREFIX) == true) "Dexcom G7" else "Capteur"
 
-    private fun readingAge(reading: GlucoseReading, nowEpochMs: Long, prefix: String): String {
-        val minutes = (nowEpochMs - reading.timestampEpochMs) / 60_000L
+    private fun readingAge(reading: GlucoseReading, nowEpochMs: Long, prefix: String): String =
+        readingAge(reading.timestampEpochMs, nowEpochMs, prefix)
+
+    private fun readingAge(timestampEpochMs: Long, nowEpochMs: Long, prefix: String): String {
+        val minutes = (nowEpochMs - timestampEpochMs) / 60_000L
         return if (minutes < 1) "${prefix}à l'instant" else "${prefix}il y a $minutes min"
     }
 }
@@ -106,7 +124,8 @@ object BleHomeStateLoader {
         val appContext = context.applicationContext
         val watchStatus = WatchConnectionRepository(appContext).loadStatus()
         val watchBattery = WatchSyncHealthRepository(appContext).load()?.batteryLevel
-        val pushPending = SyncStatusRepository(appContext).load().watchPushPending ||
+        val syncStatus = SyncStatusRepository(appContext).load()
+        val pushPending = syncStatus.watchPushPending ||
             PendingPushQueue(appContext).hasPending()
         BleHomeStateMapper.map(
             sensor = sensorLink.state(),
@@ -115,6 +134,8 @@ object BleHomeStateLoader {
             watchBatteryPercent = watchBattery,
             watchPushPending = pushPending,
             nowEpochMs = System.currentTimeMillis(),
+            shareReadingTimestampEpochMs = syncStatus.lastReadingTimestampEpochMs
+                .takeIf { BuildConfig.DEBUG && syncStatus.lastSourceName == PhoneGlucoseSourceFactory.SHARE_SOURCE_NAME && it > 0L },
         )
     }
 }

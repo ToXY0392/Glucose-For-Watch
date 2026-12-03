@@ -50,7 +50,7 @@ class PhoneGlucoseSyncEngine(private val context: Context) {
             var latestReading: GlucoseReading? = null
             val result = GlucoseSyncEngine(
                 source = object : GlucoseSourcePort {
-                    override val sourceName: String = source.sourceName
+                    override val sourceName: String get() = source.sourceName
                     override suspend fun latest(): GlucoseReading = withTimeout(FETCH_TIMEOUT_MS) {
                         source.latest().also { latestReading = it }
                     }

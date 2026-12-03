@@ -70,6 +70,7 @@ class BleHomePreviewExporterTest {
         watchConnected: Boolean = true,
         watchPushPending: Boolean = false,
         watchBatteryPercent: Int = 80,
+        shareMinutesAgo: Int? = null,
     ) = BleHomeStateMapper.map(
         sensor = sensor,
         watchConnected = watchConnected,
@@ -77,6 +78,7 @@ class BleHomePreviewExporterTest {
         watchBatteryPercent = watchBatteryPercent,
         watchPushPending = watchPushPending,
         nowEpochMs = now,
+        shareReadingTimestampEpochMs = shareMinutesAgo?.let { now - it * 60_000L },
     )
 
     @Test
@@ -98,6 +100,12 @@ class BleHomePreviewExporterTest {
     fun sensor_lost() = export(
         "ble-home-sensor-lost",
         state(SensorLinkState.Lost(sensorName, reading(20)), watchBatteryPercent = 9),
+    )
+
+    @Test
+    fun share_relay() = export(
+        "ble-home-share-relay",
+        state(SensorLinkState.Lost(sensorName, reading(20)), watchBatteryPercent = 9, shareMinutesAgo = 2),
     )
 
     @Test
@@ -198,6 +206,13 @@ class BleHomePreviewExporterTest {
     fun sensor_lost_dark() = export(
         "ble-home-sensor-lost-dark",
         state(SensorLinkState.Lost(sensorName, reading(20)), watchBatteryPercent = 9),
+        dark = true,
+    )
+
+    @Test
+    fun share_relay_dark() = export(
+        "ble-home-share-relay-dark",
+        state(SensorLinkState.Lost(sensorName, reading(20)), watchBatteryPercent = 9, shareMinutesAgo = 2),
         dark = true,
     )
 

@@ -357,7 +357,7 @@ private fun SearchingScreen(actions: OnboardingActions) {
             color = BlePalette.Ink,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
-        Body("Cela prend en général moins d’une minute.")
+        Body("Cela peut prendre jusqu’à 5 minutes : le capteur apparaît quand l’appli Dexcom s’y connecte.")
         WhiteGlassCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 TipRow(R.drawable.ic_smartphone_24, "Gardez le téléphone près du capteur.")

@@ -1,6 +1,8 @@
 package com.glucoseforwatch.mobile.ui.compose
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -21,7 +24,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -147,6 +152,7 @@ private fun ColumnScope.SensorCard(state: BleHomeUiState, onSensorActionClick: (
         serial = state.sensorSerial,
         status = state.sensorStatus,
     ) {
+        state.relayStatus?.let { RelayChip(it) }
         state.sensorAction?.let { action ->
             WhiteActionButton(
                 text = when (action) {
@@ -203,6 +209,35 @@ private fun ColumnScope.DeviceCard(
                 )
             }
             extra()
+        }
+    }
+}
+
+/** Dexcom Share stands in for the sensor (mockup seq 136): green cloud and the reading age. */
+@Composable
+private fun RelayChip(age: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .background(BlePalette.Surface, RoundedCornerShape(16.dp))
+            .border(1.dp, BlePalette.Ink.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+            .padding(start = 10.dp, top = 6.dp, end = 14.dp, bottom = 6.dp)
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_cloud_done_24),
+            contentDescription = null,
+            tint = BlePalette.Connected,
+            modifier = Modifier.size(20.dp),
+        )
+        Column {
+            Text(
+                "Relais Dexcom Share",
+                style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
+                color = BlePalette.Ink,
+            )
+            Text(age, style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
         }
     }
 }

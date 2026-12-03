@@ -24,6 +24,7 @@ class BleHomeStateTest {
         watchConnected: Boolean = true,
         watchBatteryPercent: Int? = 80,
         watchPushPending: Boolean = false,
+        shareMinutesAgo: Int? = null,
     ) = BleHomeStateMapper.map(
         sensor = sensor,
         watchConnected = watchConnected,
@@ -31,7 +32,25 @@ class BleHomeStateTest {
         watchBatteryPercent = watchBatteryPercent,
         watchPushPending = watchPushPending,
         nowEpochMs = now,
+        shareReadingTimestampEpochMs = shareMinutesAgo?.let { now - it * 60_000L },
     )
+
+    @Test
+    fun share_relay_shown_when_sensor_out_of_range_and_share_newer() {
+        val state = map(SensorLinkState.Lost("DXCMSIM", readingMinutesAgo(20)), shareMinutesAgo = 2)
+
+        assertEquals("Hors de portée · il y a 20 min", state.sensorStatus)
+        assertEquals("lecture il y a 2 min", state.relayStatus)
+        assertEquals("lecture il y a 3 min", map(SensorLinkState.Searching, shareMinutesAgo = 3).relayStatus)
+    }
+
+    @Test
+    fun no_share_relay_when_sensor_connected_or_share_old_or_older() {
+        assertNull(map(SensorLinkState.Connected("DXCMSIM", readingMinutesAgo(2)), shareMinutesAgo = 1).relayStatus)
+        assertNull(map(SensorLinkState.Searching, shareMinutesAgo = 30).relayStatus)
+        assertNull(map(SensorLinkState.Lost("DXCMSIM", readingMinutesAgo(20)), shareMinutesAgo = 25).relayStatus)
+        assertNull(map(SensorLinkState.Searching).relayStatus)
+    }
 
     @Test
     fun connected_g7_shows_brand_serial_and_reading_age() {
