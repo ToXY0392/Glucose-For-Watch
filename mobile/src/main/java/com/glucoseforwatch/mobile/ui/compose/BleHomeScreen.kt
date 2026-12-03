@@ -39,6 +39,8 @@ import com.glucoseforwatch.mobile.ui.BleSensorAction
 import com.glucoseforwatch.mobile.ui.BleSensorIcon
 import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
+import com.glucoseforwatch.mobile.ui.theme.DarkBleColors
+import com.glucoseforwatch.mobile.ui.theme.LocalBleColors
 import kotlin.math.roundToInt
 
 /** Battery level under which the watch battery turns red (validated mockup). */
@@ -221,7 +223,8 @@ private fun RelayChip(age: String) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .background(BlePalette.Surface, RoundedCornerShape(16.dp))
-            .border(1.dp, BlePalette.Ink.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+            // Mockup --gfw-line15: ink 15 % light, 22 % dark.
+            .border(1.dp, BlePalette.Ink.copy(alpha = if (LocalBleColors.current === DarkBleColors) 0.22f else 0.15f), RoundedCornerShape(16.dp))
             .padding(start = 10.dp, top = 6.dp, end = 14.dp, bottom = 6.dp)
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
     ) {
