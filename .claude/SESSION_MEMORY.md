@@ -123,12 +123,12 @@ _Màj : 2026-12-03 · branche : feat/bloc-ble-bluetooth-first_
 
 ## Prochaines étapes
 _État au 2026-12-03 (fin de session Windows). Un point à la fois, plan validé par l'utilisateur._
-0. **Reprise sous Linux** : vérifier `gh auth status` (sinon `gh auth login`) avant tout push ; travailler uniquement dans la copie WSL.
+0. **Reprise sous Linux FAITE (2026-12-03)** : `gh` dans `~/.local/bin` (hors PATH des shells non interactifs → appeler `/home/toxy/.local/bin/gh`), authentifié, helper git configuré ; push WSL OK (397c561, 7b77dda).
 1. **PR #157** (brouillon, CI verte) : ne pas fusionner avant la fin du soak C.7 (APK debug = capteur simulé, ne lit plus Share). Pour sortir du brouillon : passage sur appareil à la demande (⚠ `adb` sous WSL ne voit pas l'USB sans réglage, ex. usbipd ou adb Windows), puis `glucose-for-watch-pr-gatekeeper`.
 2. **Kotlin intégré AGP 9** (`builtInKotlin` + `newDsl`, retirer `org.jetbrains.kotlin.android` des 8 modules), puis options R8 avec test release sur appareil : après fusion de #157.
-3. **`docs/guide/user.md`** à réécrire pour le parcours Bluetooth (base : notice in-app `NoticeScreen.kt`), sur une branche `docs/`.
+3. **`docs/guide/user.md` FAIT (2026-12-03, 7b77dda sur #157)** : mis sur #157 et pas sur une branche `docs/`, car le parcours décrit n'existe que dans #157. Debug (capteur simulé) et release (Share) décrits côte à côte ; ancre `#dexcom-share-unavailable` gardée (citée par dexcom.md). Mot de passe en anglais évité dans le texte (hook pre-commit). À relire par l'utilisateur.
 4. **Mode sombre** : maquette d'abord (option du tiroir Clair / Sombre / Comme le téléphone), puis code.
-5. **Ménage par l'utilisateur** (garde-fou `git branch -D` interdit à l'agent) : `archive/docs-widget-g7`, `backup/main-before-push-recovery-20261007`, `backup/main-direct-sensor-plan-20261126` ; dossier WSL `Glucose-For-Watch.old-20261203` quand tout va bien.
+5. **Ménage par l'utilisateur** (garde-fou `git branch -D` interdit à l'agent) : `archive/docs-widget-g7`, `backup/main-before-push-recovery-20261007`, `backup/main-direct-sensor-plan-20261126`. Anciennes copies **supprimées le 2026-12-03** (rien d'unique, vérifié) : dossier WSL `.old-20261203` et contenu de la copie Windows (`settings.local.json` + références AGP 9 recopiés avant) ; reste le dossier Windows vide, verrouillé par un processus.
 6. Avant release, sur appareil : réglages Dexcom rechargés après mise à jour et reboot (#137) ; OCR montre après téléchargement du modèle Play Services ; logs `poll` sur 1 h ; arrêt FGS 6 h Android 15 puis reprise alarme/WorkManager ; ombres des cartes (invisibles en Robolectric).
 7. Textes légaux in-app = brouillons « à faire relire » avant de les reporter dans `docs/legal/`.
 
