@@ -140,6 +140,7 @@ _Màj : 2026-12-03 · branche : feat/bloc-ble-bluetooth-first_
 
 ## Prochaines étapes
 _État au 2026-12-03 (fin de session Windows). Un point à la fois, plan validé par l'utilisateur._
+**PAUSE 2026-12-03 (fin de journée)** : tout est commité et poussé sur #157 (dernier 6999d1e). Mode sombre (point 4) FAIT : Clair | Sombre, Clair par défaut, pas d'Auto. Lecture réelle G7 (mode compagnon) + relais Dexcom Share codés, debug seulement, **jamais testés sur appareil**. Reprise conseillée : test sur le téléphone (adb sous WSL à régler ; installation = accord explicite, remplace l'appli du soak C.7). Pas d'outil navigateur depuis WSL (Claude in Chrome est sous Windows) : comparaison maquette/appli par captures de l'utilisateur, ou session Claude Code côté Windows sur `\\wsl$`.
 0. **Reprise sous Linux FAITE (2026-12-03)** : `gh` dans `~/.local/bin` (hors PATH des shells non interactifs → appeler `/home/toxy/.local/bin/gh`), authentifié, helper git configuré ; push WSL OK (397c561, 7b77dda).
 1. **PR #157** (brouillon, CI verte) : ne pas fusionner avant la fin du soak C.7 (APK debug = capteur simulé, ne lit plus Share). Pour sortir du brouillon : passage sur appareil à la demande (⚠ `adb` sous WSL ne voit pas l'USB sans réglage, ex. usbipd ou adb Windows), puis `glucose-for-watch-pr-gatekeeper`.
 2. **Kotlin intégré AGP 9** (`builtInKotlin` + `newDsl`, retirer `org.jetbrains.kotlin.android` des 8 modules), puis options R8 avec test release sur appareil : après fusion de #157.
