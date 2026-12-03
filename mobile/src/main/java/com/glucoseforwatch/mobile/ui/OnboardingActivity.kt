@@ -21,6 +21,9 @@ import com.glucoseforwatch.feature.watchinstall.WearEmbeddedApkRepository
 import com.glucoseforwatch.feature.watchinstall.WearInstallOcr
 import com.glucoseforwatch.feature.watchinstall.WearInstallOcrParser
 import com.glucoseforwatch.mobile.MainActivity
+import com.glucoseforwatch.mobile.BuildConfig
+import com.glucoseforwatch.mobile.ble.CompanionSensorLink
+import com.glucoseforwatch.mobile.ble.G7CompanionListener
 import com.glucoseforwatch.mobile.ble.SensorLink
 import com.glucoseforwatch.mobile.ble.SensorLinkState
 import com.glucoseforwatch.mobile.ble.SimulatedSensorLink
@@ -51,8 +54,13 @@ class OnboardingActivity : ComponentActivity() {
     private var configureJob: Job? = null
     private var searchJob: Job? = null
 
-    // Simulated until a real Bluetooth transport exists (same scenario as the home).
-    private val sensorLink: SensorLink = SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED)
+    // Debug: real sensor in companion mode (same as the home). Release keeps the simulation.
+    private val sensorLink: SensorLink by lazy {
+        if (BuildConfig.DEBUG) CompanionSensorLink.create(this) else SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED)
+    }
+
+    /** Listens while the search screen is shown: the sensor appears when the Dexcom app connects (≤ 5 min). */
+    private val sensorListener by lazy { G7CompanionListener(this) {} }
     private var photoUri: Uri? = null
     private var photoFile: File? = null
 
@@ -171,7 +179,7 @@ class OnboardingActivity : ComponentActivity() {
 
     private fun goTo(step: OnboardingStep) {
         uiState = uiState.copy(step = step, message = null)
-        if (step == OnboardingStep.SEARCHING) startSearch() else searchJob?.cancel()
+        if (step == OnboardingStep.SEARCHING) startSearch() else stopSearch()
     }
 
     private fun goBack() {
@@ -291,9 +299,20 @@ class OnboardingActivity : ComponentActivity() {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
             BLUETOOTH_PERMISSIONS.all { ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED }
 
-    /** Waits until the sensor link names a sensor (simulated: at once), then shows it. */
+    override fun onDestroy() {
+        if (BuildConfig.DEBUG) sensorListener.stop()
+        super.onDestroy()
+    }
+
+    private fun stopSearch() {
+        searchJob?.cancel()
+        if (BuildConfig.DEBUG) sensorListener.stop()
+    }
+
+    /** Waits until the sensor link names a sensor, then shows it. */
     private fun startSearch() {
         searchJob?.cancel()
+        if (BuildConfig.DEBUG) sensorListener.start()
         searchJob =
             lifecycleScope.launch {
                 while (true) {
@@ -309,6 +328,7 @@ class OnboardingActivity : ComponentActivity() {
                         sensorTitle = BleHomeStateMapper.sensorTitle(name),
                         sensorSerial = name,
                     )
+                    if (BuildConfig.DEBUG) sensorListener.stop()
                     break
                 }
             }

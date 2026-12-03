@@ -24,6 +24,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.glucoseforwatch.mobile.ble.CompanionSensorLink
 import com.glucoseforwatch.mobile.ble.SensorLink
 import com.glucoseforwatch.mobile.ble.SimulatedSensorLink
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
@@ -58,8 +59,10 @@ import kotlinx.coroutines.launch
 
 /** Bluetooth-first home: watch card (with manual send), sensor card, settings drawer. */
 class MainActivity : ComponentActivity() {
-    // Simulated until a real Bluetooth transport exists.
-    private val sensorLink: SensorLink = SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED)
+    // Debug: real sensor in companion mode (readings saved by the sync service). Release keeps the simulation.
+    private val sensorLink: SensorLink by lazy {
+        if (BuildConfig.DEBUG) CompanionSensorLink.create(this) else SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED)
+    }
     private val snackbarHostState = SnackbarHostState()
     private var homeState by mutableStateOf<BleHomeUiState?>(null)
     private var syncBusy by mutableStateOf(false)

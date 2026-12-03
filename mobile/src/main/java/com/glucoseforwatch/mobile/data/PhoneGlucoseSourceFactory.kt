@@ -5,14 +5,14 @@ import com.glucoseforwatch.feature.dexcomshare.DexcomShareClient
 import com.glucoseforwatch.feature.dexcomshare.DexcomShareConfig
 import com.glucoseforwatch.mobile.BuildConfig
 import com.glucoseforwatch.mobile.ble.SensorLinkGlucoseSource
-import com.glucoseforwatch.mobile.ble.SimulatedSensorLink
+import com.glucoseforwatch.mobile.ble.CompanionSensorLink
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 
-/** Creates the [PhoneGlucoseSource]: simulated Bluetooth sensor in debug, Dexcom Share otherwise. */
+/** Creates the [PhoneGlucoseSource]: real Bluetooth sensor (companion mode) in debug, Dexcom Share otherwise. */
 object PhoneGlucoseSourceFactory {
     fun create(context: Context): PhoneGlucoseSource {
         if (BuildConfig.DEBUG) {
-            return SensorLinkGlucoseSource(SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED))
+            return SensorLinkGlucoseSource(CompanionSensorLink.create(context))
         }
         val settingsConfig = AppSettingsStore(context)
             .toDexcomShareConfig(BuildConfig.DEXCOM_SHARE_APPLICATION_ID.trim())
