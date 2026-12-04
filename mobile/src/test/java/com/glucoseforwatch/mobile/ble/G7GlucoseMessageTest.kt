@@ -88,6 +88,19 @@ class G7GlucoseMessageTest {
     }
 
     @Test
+    fun out_of_range_is_kept_at_low_and_high_limits() {
+        val now = 1_700_000_000_000L
+        fun value(glucose: Int) = G7GlucoseMessage.parse(packet(glucose = glucose))!!.toReading(now, null).valueMgDl
+
+        assertEquals(40, value(39))
+        assertEquals(40, value(40))
+        assertEquals(400, value(400))
+        assertEquals(400, value(450))
+        assertTrue(G7GlucoseMessage.parse(packet(glucose = 450))!!.usable)
+        assertFalse(G7GlucoseMessage.parse(packet(glucose = 0x0FFF))!!.usable)
+    }
+
+    @Test
     fun reading_uses_age_and_previous_value() {
         val now = 1_700_000_000_000L
         val previous = GlucoseReading(115, "FLAT", 0, now - 5 * 60_000L - 30_000L, stale = false)

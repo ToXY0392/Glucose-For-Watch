@@ -23,19 +23,24 @@ data class G7GlucoseMessage(
     val predictedMgDl: Int,
 ) {
     val usable: Boolean
-        get() = (state == STATE_OK || state == STATE_NEEDS_CALIBRATION) && glucoseMgDl in MIN_MG_DL..MAX_MG_DL
+        get() = (state == STATE_OK || state == STATE_NEEDS_CALIBRATION) &&
+            glucoseMgDl != NO_VALUE_ZERO && glucoseMgDl != NO_VALUE_MAX
 
-    /** Reading as the app knows it; [previous] (an earlier reading) gives the 5-minute delta. */
+    /**
+     * Reading as the app knows it; [previous] (an earlier reading) gives the 5-minute delta.
+     * Out-of-range values are kept at the 40 / 400 limits, which the watch shows as LOW / HI (like the Dexcom app).
+     */
     fun toReading(receivedAtEpochMs: Long, previous: GlucoseReading?): GlucoseReading {
         val timestamp = receivedAtEpochMs - ageSeconds * 1_000L
+        val value = glucoseMgDl.coerceIn(MIN_MG_DL, MAX_MG_DL)
         val delta =
             if (previous != null && timestamp - previous.timestampEpochMs in 1..MAX_DELTA_GAP_MS) {
-                glucoseMgDl - previous.valueMgDl
+                value - previous.valueMgDl
             } else {
                 0
             }
         return GlucoseReading(
-            valueMgDl = glucoseMgDl,
+            valueMgDl = value,
             trend = trendToken(trendRate),
             deltaMgDl = delta,
             timestampEpochMs = timestamp,
@@ -51,6 +56,10 @@ data class G7GlucoseMessage(
         private const val NO_TREND = 127
         private const val MIN_MG_DL = 40
         private const val MAX_MG_DL = 400
+
+        /** Assumed "no measure" markers (never observed): 0 and the 12-bit maximum. */
+        private const val NO_VALUE_ZERO = 0
+        private const val NO_VALUE_MAX = 0x0FFF
         private const val MAX_DELTA_GAP_MS = 10 * 60_000L
 
         /** Null when [bytes] is not a complete glucose message. */

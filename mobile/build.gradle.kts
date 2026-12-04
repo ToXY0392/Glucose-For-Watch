@@ -74,28 +74,35 @@ kotlin {
     }
 }
 
-val embeddedWearAssetOutputDir =
-    objects.directoryProperty().apply {
-        set(layout.buildDirectory.dir("embeddedWearApk/wear"))
-    }
+// AGP wires generated assets through a task @OutputDirectory property; a plain Copy task is never run.
+abstract class PrepareWearApkAssetTask : DefaultTask() {
+    @get:InputFile
+    abstract val wearApk: RegularFileProperty
 
-val prepareWearApkForDebugAssets by tasks.registering(Copy::class) {
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val target = outputDir.get().file("wear/glucose-for-watch-wear.apk").asFile
+        target.parentFile.mkdirs()
+        wearApk.get().asFile.copyTo(target, overwrite = true)
+    }
+}
+
+val prepareWearApkForDebugAssets by tasks.registering(PrepareWearApkAssetTask::class) {
     description = "Copie wear-debug.apk → assets packagés (clé wear/glucose-for-watch-wear.apk)."
     group = "glucose for watch"
     dependsOn(":wear:assembleDebug")
-    from(rootProject.layout.projectDirectory.file("wear/build/outputs/apk/debug/wear-debug.apk"))
-    into(embeddedWearAssetOutputDir)
-    rename { "glucose-for-watch-wear.apk" }
+    wearApk.set(rootProject.layout.projectDirectory.file("wear/build/outputs/apk/debug/wear-debug.apk"))
 }
 
-// AGP 9+ : assets générés — SourceSet API interdit les Provider ; Variant API relie la tâche au variant debug.
 androidComponents {
     onVariants(selector().withBuildType("debug")) { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(
             prepareWearApkForDebugAssets,
-        ) {
-            embeddedWearAssetOutputDir
-        }
+            PrepareWearApkAssetTask::outputDir,
+        )
     }
 }
 dependencies {

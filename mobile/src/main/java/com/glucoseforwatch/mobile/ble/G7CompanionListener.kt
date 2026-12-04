@@ -48,7 +48,9 @@ class G7CompanionListener(
             appContext,
             receiver,
             IntentFilter(BluetoothDevice.ACTION_ACL_CONNECTED),
-            ContextCompat.RECEIVER_NOT_EXPORTED,
+            // Sent by the Bluetooth app (its own uid, not system): a not-exported receiver never gets it.
+            // Safe: ACL_CONNECTED is a protected broadcast that only the system can send.
+            ContextCompat.RECEIVER_EXPORTED,
         )
         registered = true
         Log.i(TAG, "listening")
@@ -63,10 +65,21 @@ class G7CompanionListener(
 
     @SuppressLint("MissingPermission") // checked by hasConnectPermission
     private fun onDeviceConnected(device: BluetoothDevice) {
-        if (!CompanionSensorLink.hasConnectPermission(appContext)) return
-        val name = runCatching { device.name }.getOrNull() ?: return
+        if (!CompanionSensorLink.hasConnectPermission(appContext)) {
+            Log.i(TAG, "skip no_connect_permission")
+            return
+        }
+        val name = runCatching { device.name }.getOrNull()
+        if (name == null) {
+            Log.i(TAG, "skip no_name")
+            return
+        }
         // Only a sensor the phone already trusts: the bond made by the Dexcom app.
-        if (!name.startsWith(SENSOR_PREFIX) || device.bondState != BluetoothDevice.BOND_BONDED) return
+        if (!name.startsWith(SENSOR_PREFIX)) return
+        if (device.bondState != BluetoothDevice.BOND_BONDED) {
+            Log.i(TAG, "skip not_bonded name=$name")
+            return
+        }
         Log.i(TAG, "sensor_link name=$name")
         store.saveSensorSeen(name)
         device.connectGatt(appContext, false, GattListener(name), BluetoothDevice.TRANSPORT_LE)
@@ -75,6 +88,7 @@ class G7CompanionListener(
     @SuppressLint("MissingPermission") // only reached after onDeviceConnected checked the permission
     private inner class GattListener(private val sensorName: String) : BluetoothGattCallback() {
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
+            Log.i(TAG, "gatt_state status=$status state=$newState")
             when (newState) {
                 BluetoothProfile.STATE_CONNECTED -> gatt.discoverServices()
                 BluetoothProfile.STATE_DISCONNECTED -> gatt.close()
@@ -82,7 +96,9 @@ class G7CompanionListener(
         }
 
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
-            val service = gatt.getService(CGM_SERVICE) ?: return
+            val service = gatt.getService(CGM_SERVICE)
+            Log.i(TAG, "services status=$status cgm=${service != null}")
+            if (service == null) return
             // Local routing only: the Dexcom app already switched the notifications on.
             for (uuid in LISTENED) {
                 service.getCharacteristic(uuid)?.let { gatt.setCharacteristicNotification(it, true) }
@@ -93,19 +109,35 @@ class G7CompanionListener(
             gatt: BluetoothGatt,
             characteristic: BluetoothGattCharacteristic,
             value: ByteArray,
-        ) = handle(value)
+        ) = handle(characteristic, value)
 
         @Deprecated("Android 12 and older")
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 @Suppress("DEPRECATION")
-                characteristic.value?.let(::handle)
+                characteristic.value?.let { handle(characteristic, it) }
             }
         }
 
-        private fun handle(value: ByteArray) {
-            val message = G7GlucoseMessage.parse(value) ?: return
-            val reading = store.record(sensorName, message, System.currentTimeMillis()) ?: return
+        private fun handle(characteristic: BluetoothGattCharacteristic, value: ByteArray) {
+            // Opcode and length only: never a glucose value in the logs.
+            val opcode = value.firstOrNull()?.let { "0x%02X".format(it) } ?: "none"
+            Log.i(TAG, "notify char=${characteristic.uuid.toString().take(8)} op=$opcode len=${value.size}")
+            val message = G7GlucoseMessage.parse(value)
+            if (message == null) {
+                Log.i(TAG, "skip not_usable op=$opcode")
+                return
+            }
+            if (!message.usable) {
+                val inRange = message.glucoseMgDl in 40..400
+                Log.i(TAG, "skip unusable state=0x%02X inRange=$inRange ageS=${message.ageSeconds}".format(message.state))
+                return
+            }
+            val reading = store.record(sensorName, message, System.currentTimeMillis())
+            if (reading == null) {
+                Log.i(TAG, "skip duplicate seq=${message.sequence}")
+                return
+            }
             Log.i(TAG, "reading seq=${message.sequence} ageS=${message.ageSeconds}")
             onNewReading(reading)
         }
