@@ -1,5 +1,6 @@
 package com.glucoseforwatch.mobile.ui
 
+import com.glucoseforwatch.mobile.watch.WatchAdbTarget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -42,36 +43,26 @@ class OnboardingStateTest {
         assertTrue(OnboardingUiState(OnboardingStep.WELCOME, understood = true, accepted = true).canStart)
     }
 
-    @Test
-    fun valid_fields_are_ready_with_spaces_in_code() {
-        val input = WatchPairingValidator.validate(
-            WatchPairingFields(address = "192.168.1.42:37415", code = "482 913", adbPort = 41235),
-        )
+    private val target = WatchAdbTarget("adb-3A251RTJWWKFFD-DKGmGk", "192.168.1.107", 36841, 45775)
 
-        assertEquals(PairingInput.Ready("192.168.1.42", 37415, "482913", 41235), input)
+    @Test
+    fun found_watch_and_six_digits_are_ready() {
+        assertEquals(PairingInput.Ready("192.168.1.107", 36841, "482913", 45775), WatchPairingValidator.validate("482913", target))
     }
 
     @Test
-    fun bad_address_code_or_missing_connection_port_are_refused() {
-        assertTrue(WatchPairingValidator.validate(WatchPairingFields("192.168.1.42", "482913", 41235)) is PairingInput.Invalid)
-        assertTrue(WatchPairingValidator.validate(WatchPairingFields("192.168.1.42:99999", "482913", 41235)) is PairingInput.Invalid)
-        assertTrue(WatchPairingValidator.validate(WatchPairingFields("192.168.1.42:37415", "48291", 41235)) is PairingInput.Invalid)
-
-        val noPort = WatchPairingValidator.validate(WatchPairingFields("192.168.1.42:37415", "482913", null))
+    fun no_watch_or_short_code_are_refused() {
+        val noWatch = WatchPairingValidator.validate("482913", null)
         assertEquals(
-            "Port de connexion non lu : reprenez la photo de l’écran de la montre.",
-            (noPort as PairingInput.Invalid).message,
+            "Montre introuvable sur le Wi-Fi : sur la montre, touchez « Associer un nouvel appareil ».",
+            (noWatch as PairingInput.Invalid).message,
         )
+        assertTrue(WatchPairingValidator.validate("48291", target) is PairingInput.Invalid)
     }
 
     @Test
-    fun photo_fills_fields_and_keeps_typed_parts_it_missed() {
-        val typed = WatchPairingFields(address = "10.0.0.2:1111", code = "123456")
-
-        val full = WatchPairingValidator.fromOcr(typed, ip = "192.168.1.42", pairPort = 37415, pairCode = "482913", adbPort = 41235)
-        assertEquals(WatchPairingFields("192.168.1.42:37415", "482913", 41235), full)
-
-        val partial = WatchPairingValidator.fromOcr(typed, ip = "192.168.1.42", pairPort = null, pairCode = null, adbPort = 41235)
-        assertEquals(WatchPairingFields("10.0.0.2:1111", "123456", 41235), partial)
+    fun typed_code_keeps_six_digits_only() {
+        assertEquals("482913", WatchPairingValidator.cleanCode("48 29-13 7"))
+        assertEquals("", WatchPairingValidator.cleanCode("abc"))
     }
 }

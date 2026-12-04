@@ -3,6 +3,8 @@ package com.glucoseforwatch.mobile.ui.compose
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -22,26 +26,35 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -60,6 +73,7 @@ import androidx.compose.ui.unit.sp
 import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ui.OnboardingStep
 import com.glucoseforwatch.mobile.ui.OnboardingUiState
+import com.glucoseforwatch.mobile.ui.WatchPairingValidator
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 
@@ -74,8 +88,6 @@ data class OnboardingActions(
     val onSelectWatch: (ConnectedWatchNode) -> Unit,
     val onWatchChosen: () -> Unit,
     val onWatchPrepared: () -> Unit,
-    val onScan: () -> Unit,
-    val onAddressChange: (String) -> Unit,
     val onCodeChange: (String) -> Unit,
     val onConfigure: () -> Unit,
     val onCancelConfigure: () -> Unit,
@@ -219,46 +231,104 @@ private fun ReadCodeScreen(state: OnboardingUiState, actions: OnboardingActions)
     OnboardingPage(
         stepLabel = state.step.stepLabel,
         onBack = actions.onBack,
-        bottom = { WideButton("Configurer", actions.onConfigure, enabled = !state.readingPhoto) },
+        bottom = { WideButton("Configurer", actions.onConfigure) },
     ) {
         HeroDisc(R.drawable.ic_watch_24)
         Title("Configurer la montre")
-        SubTitle("2. Lire le code de la montre")
-        Body("Scannez l’écran de la montre : les codes se remplissent tout seuls.", small = true)
-        if (state.readingPhoto) {
-            CircularProgressIndicator(color = BlePalette.Ink, modifier = Modifier.size(64.dp))
-        } else {
-            IconButton(
-                onClick = actions.onScan,
-                modifier =
-                    Modifier
-                        .size(64.dp)
-                        .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
-                        .background(BlePalette.Glass, CircleShape)
-                        .border(1.dp, BlePalette.BubbleStroke, CircleShape),
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_photo_camera_24),
-                    contentDescription = "Scanner le code de la montre",
-                    tint = BlePalette.Ink,
-                    modifier = Modifier.size(28.dp),
-                )
-            }
-        }
+        SubTitle("2. Taper le code de la montre")
+        Body("Sur la montre, touchez « Associer un nouvel appareil », puis tapez ici le code à 6 chiffres affiché.", small = true)
         WhiteGlassCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (state.codesDetected) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(painterResource(R.drawable.ic_check_circle_24), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(20.dp))
-                        Text("Codes détectés", style = BodySmall, color = BlePalette.Ink)
-                    }
-                }
-                Field("Adresse et port", state.fields.address, actions.onAddressChange, KeyboardType.Uri)
-                Field("Code d’association", state.fields.code, actions.onCodeChange, KeyboardType.Number)
+                WatchSearchLine(state)
+                Text(
+                    "Code d’association",
+                    style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+                    color = BlePalette.InkSecondary,
+                )
+                CodeBoxes(state.code, actions.onCodeChange)
             }
         }
         state.message?.let { Message(it, state.messageIsError) }
     }
+}
+
+/** Searching, found (green) or not found (red, with what to check); the search goes on in all cases. */
+@Composable
+private fun WatchSearchLine(state: OnboardingUiState) {
+    val watchName = state.watches.firstOrNull { it.nodeId == state.selectedWatchId }?.displayName ?: "Montre"
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+    ) {
+        when {
+            state.watchTarget != null -> {
+                Icon(painterResource(R.drawable.ic_check_circle_24), contentDescription = null, tint = BlePalette.Connected, modifier = Modifier.size(20.dp))
+                Text("$watchName trouvée sur le Wi-Fi", style = BodySmall, color = BlePalette.Ink)
+            }
+            state.watchNotFound -> {
+                Icon(painterResource(R.drawable.ic_error_24), contentDescription = null, tint = BlePalette.Disconnected, modifier = Modifier.size(20.dp))
+                Text(
+                    "Montre introuvable : même Wi-Fi ? Débogage sans fil activé ? Code affiché sur la montre ?",
+                    style = BodySmall,
+                    color = BlePalette.Ink,
+                )
+            }
+            else -> {
+                CircularProgressIndicator(color = BlePalette.Ink, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                Text("Recherche de la montre sur le Wi-Fi…", style = BodySmall, color = BlePalette.InkSecondary)
+            }
+        }
+    }
+}
+
+/** One field shown as 6 boxes: typing fills them left to right, the next box to fill is outlined. */
+@Composable
+private fun CodeBoxes(code: String, onChange: (String) -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val field = rememberTextFieldState(code)
+    val latestOnChange by rememberUpdatedState(onChange)
+    LaunchedEffect(field) { snapshotFlow { field.text.toString() }.collect { latestOnChange(it) } }
+    BasicTextField(
+        state = field,
+        // Digits only, 6 at most: a pasted "48 29 13" becomes 482913.
+        inputTransformation =
+            InputTransformation {
+                val typed = asCharSequence().toString()
+                val clean = WatchPairingValidator.cleanCode(typed)
+                if (clean != typed) replace(0, length, clean)
+            },
+        lineLimits = TextFieldLineLimits.SingleLine,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        interactionSource = interaction,
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Code d’association, 6 chiffres" },
+        decorator = TextFieldDecorator { innerTextField ->
+            val digits = field.text
+            // 44 dp boxes at most, narrower on small screens so all 6 always fit.
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 304.dp),
+            ) {
+                repeat(WatchPairingValidator.CODE_LENGTH) { index ->
+                    val active = focused && index == digits.length.coerceAtMost(WatchPairingValidator.CODE_LENGTH - 1)
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .height(56.dp)
+                                .background(BlePalette.Surface, RoundedCornerShape(12.dp))
+                                .border(1.5.dp, if (active) BlePalette.Ink else BlePalette.Ink.copy(alpha = 0.15f), RoundedCornerShape(12.dp)),
+                    ) {
+                        Text(digits.getOrNull(index)?.toString().orEmpty(), style = TextStyle(fontSize = 24.sp, lineHeight = 32.sp), color = BlePalette.Ink)
+                    }
+                }
+            }
+            // The real (invisible) field keeps keyboard input and accessibility working.
+            Box(Modifier.size(1.dp).alpha(0f)) { innerTextField() }
+        },
+    )
 }
 
 @Composable
@@ -604,30 +674,6 @@ private fun CheckRow(checked: Boolean, onChange: (Boolean) -> Unit, label: @Comp
         )
         label()
     }
-}
-
-@Composable
-private fun Field(label: String, value: String, onChange: (String) -> Unit, keyboard: KeyboardType) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onChange,
-        label = { Text(label) },
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-        colors =
-            OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = BlePalette.Surface,
-                unfocusedContainerColor = BlePalette.Surface,
-                focusedBorderColor = BlePalette.Ink,
-                unfocusedBorderColor = BlePalette.Ink.copy(alpha = 0.24f),
-                focusedLabelColor = BlePalette.Ink,
-                unfocusedLabelColor = BlePalette.InkSecondary,
-                focusedTextColor = BlePalette.Ink,
-                unfocusedTextColor = BlePalette.Ink,
-                cursorColor = BlePalette.Ink,
-            ),
-        modifier = Modifier.fillMaxWidth(),
-    )
 }
 
 /** Status line under the code card; errors use the red state color. */

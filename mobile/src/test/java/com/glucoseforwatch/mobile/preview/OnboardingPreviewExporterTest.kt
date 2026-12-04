@@ -11,11 +11,11 @@ import androidx.compose.ui.platform.ComposeView
 import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.ui.OnboardingStep
 import com.glucoseforwatch.mobile.ui.OnboardingUiState
-import com.glucoseforwatch.mobile.ui.WatchPairingFields
 import com.glucoseforwatch.mobile.ui.compose.OnboardingActions
 import com.glucoseforwatch.mobile.ui.compose.OnboardingScreen
 import com.glucoseforwatch.mobile.ui.theme.BleTheme
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
+import com.glucoseforwatch.mobile.watch.WatchAdbTarget
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -42,8 +42,6 @@ class OnboardingPreviewExporterTest {
         onSelectWatch = {},
         onWatchChosen = {},
         onWatchPrepared = {},
-        onScan = {},
-        onAddressChange = {},
         onCodeChange = {},
         onConfigure = {},
         onCancelConfigure = {},
@@ -73,9 +71,17 @@ class OnboardingPreviewExporterTest {
         "onboarding-4-read-code",
         OnboardingUiState(
             OnboardingStep.READ_CODE,
-            fields = WatchPairingFields("192.168.1.42:37415", "482 913", 41235),
-            codesDetected = true,
+            watches = listOf(watch),
+            selectedWatchId = "node-1",
+            code = "4829",
+            watchTarget = WatchAdbTarget("adb-3A251RTJWWKFFD-DKGmGk", "192.168.1.107", 36841, 45775),
         ),
+    )
+
+    @Test
+    fun read_code_not_found() = export(
+        "onboarding-4-read-code-not-found",
+        OnboardingUiState(OnboardingStep.READ_CODE, watchNotFound = true),
     )
 
     @Test

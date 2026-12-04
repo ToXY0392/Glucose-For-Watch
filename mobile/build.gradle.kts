@@ -111,6 +111,8 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.security.crypto)
     implementation(libs.play.services.wearable)
+    // play-services-wearable pulls fragment 1.1.0; registerForActivityResult needs >= 1.3.
+    implementation(libs.androidx.fragment)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.kotlinx.coroutines.play.services)
 

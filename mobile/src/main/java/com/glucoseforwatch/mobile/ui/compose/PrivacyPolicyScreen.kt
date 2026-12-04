@@ -29,8 +29,7 @@ private val SECTIONS =
                         "Leur envoi à votre montre par la liaison Wear OS.",
                         "Vos identifiants Dexcom Share, si vous l’activez : chiffrés sur le téléphone.",
                         "L’état de la synchronisation : heures, accusés de réception, batterie.",
-                        "La caméra, seulement pour photographier le code de la montre. " +
-                            "La photo est effacée dès que les codes sont lus.",
+                        "Le réseau Wi-Fi local, seulement pour trouver la montre pendant sa configuration.",
                     ),
                 ),
             ),

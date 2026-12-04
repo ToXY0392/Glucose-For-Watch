@@ -40,8 +40,8 @@ private val SECTIONS =
                         "**Choisir ma montre** : touchez la montre qui recevra la glycémie.",
                         "**Configurer la montre** : sur la montre, activez les options pour les développeurs " +
                             "(Numéro de build, 7 fois), puis Débogage ADB et Débogage sans fil, puis « Associer un nouvel appareil ».",
-                        "**Lire le code** : touchez « Scanner le code de la montre » et visez son écran, " +
-                            "les codes se remplissent tout seuls, puis touchez Configurer.",
+                        "**Lire le code** : l’appli trouve la montre sur le Wi-Fi ; recopiez les 6 chiffres " +
+                            "affichés sur la montre, puis touchez Configurer.",
                         "**Bluetooth** : autorisez la recherche, l’appli trouve le capteur en service.",
                         "**Dexcom Share** : facultatif, une deuxième source si le capteur est hors de portée.",
                     ),

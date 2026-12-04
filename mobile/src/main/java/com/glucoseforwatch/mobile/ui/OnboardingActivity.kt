@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -14,12 +13,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
-import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import com.glucoseforwatch.feature.watchinstall.WearDirectAdbInstaller
 import com.glucoseforwatch.feature.watchinstall.WearEmbeddedApkRepository
-import com.glucoseforwatch.feature.watchinstall.WearInstallOcr
-import com.glucoseforwatch.feature.watchinstall.WearInstallOcrParser
 import com.glucoseforwatch.mobile.MainActivity
 import com.glucoseforwatch.mobile.BuildConfig
 import com.glucoseforwatch.mobile.ble.CompanionSensorLink
@@ -31,8 +27,8 @@ import com.glucoseforwatch.mobile.settings.LaunchStateStore
 import com.glucoseforwatch.mobile.settings.LegalConsentStore
 import com.glucoseforwatch.mobile.ui.compose.OnboardingActions
 import com.glucoseforwatch.mobile.ui.compose.OnboardingScreen
+import com.glucoseforwatch.mobile.watch.WatchAdbDiscovery
 import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -41,8 +37,8 @@ import kotlinx.coroutines.withContext
 import com.glucoseforwatch.mobile.ui.theme.setBleContent
 
 /**
- * First launch (validated mockup v114): welcome, the watch part (choose, prepare, read the code
- * from a photo, pair + install over wireless ADB), Bluetooth permission, sensor search, optional
+ * First launch (validated mockup v114): welcome, the watch part (choose, prepare, find the watch
+ * on the Wi-Fi and type its code, pair + install over wireless ADB), Bluetooth permission, sensor search, optional
  * Dexcom Share. Leaving towards the home marks it done. Opened with [EXTRA_RECONFIGURE] from the
  * drawer, it runs the watch part only.
  */
@@ -61,23 +57,23 @@ class OnboardingActivity : ComponentActivity() {
 
     /** Listens while the search screen is shown: the sensor appears when the Dexcom app connects (≤ 5 min). */
     private val sensorListener by lazy { G7CompanionListener(this) {} }
-    private var photoUri: Uri? = null
-    private var photoFile: File? = null
 
-    private val takePicture =
-        registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
-            val uri = photoUri
-            if (saved && uri != null) {
-                readCodesFromPhoto(uri, photoFile)
-            } else {
-                photoFile?.delete()
-                showMessage("Photo non prise. Réessayez.", error = true)
-            }
+    /** Finds the watch on the Wi-Fi while the code screen is shown. */
+    private val watchDiscovery by lazy {
+        WatchAdbDiscovery(this) { target ->
+            uiState = uiState.copy(watchTarget = target, watchNotFound = target == null && uiState.watchNotFound)
         }
+    }
+    private var notFoundJob: Job? = null
 
-    private val requestCamera =
+    private val requestLocalNetwork =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) launchCamera() else showMessage("Autorisez la caméra pour scanner l’écran de la montre.", error = true)
+            if (granted) {
+                startWatchDiscovery()
+            } else {
+                uiState = uiState.copy(watchNotFound = true)
+                showMessage("Autorisez « Appareils à proximité » pour trouver la montre sur le Wi-Fi.", error = true)
+            }
         }
 
     private val requestBluetooth =
@@ -94,13 +90,14 @@ class OnboardingActivity : ComponentActivity() {
         uiState = savedInstanceState?.let(::restore) ?: uiState.copy(step = OnboardingFlow.start(reconfigure))
         if (uiState.step == OnboardingStep.CHOOSE_WATCH || uiState.selectedWatchId.isNotBlank()) loadWatches()
         if (uiState.step == OnboardingStep.SEARCHING) startSearch()
+        if (uiState.step == OnboardingStep.READ_CODE) startWatchDiscovery()
         setBleContent {
             BackHandler(onBack = ::goBack)
             OnboardingScreen(state = uiState, actions = actions)
         }
     }
 
-    // The camera app can make Android recreate this screen: keep the step, the fields and the photo.
+    // Android may recreate this screen (permission dialog, rotation): keep the step and what was typed.
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         val state = uiState
@@ -108,37 +105,25 @@ class OnboardingActivity : ComponentActivity() {
         outState.putBoolean(KEY_UNDERSTOOD, state.understood)
         outState.putBoolean(KEY_ACCEPTED, state.accepted)
         outState.putString(KEY_WATCH_ID, state.selectedWatchId)
-        outState.putString(KEY_ADDRESS, state.fields.address)
-        outState.putString(KEY_CODE, state.fields.code)
-        state.fields.adbPort?.let { outState.putInt(KEY_ADB_PORT, it) }
+        outState.putString(KEY_CODE, state.code)
         outState.putString(KEY_DONE_NAME, state.doneWatchName)
         outState.putString(KEY_SENSOR_TITLE, state.sensorTitle)
         outState.putString(KEY_SENSOR_SERIAL, state.sensorSerial)
-        photoFile?.let { outState.putString(KEY_PHOTO, it.absolutePath) }
     }
 
-    private fun restore(saved: Bundle): OnboardingUiState {
-        saved.getString(KEY_PHOTO)?.let { path ->
-            val file = File(path)
-            photoFile = file
-            photoUri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
-        }
-        return OnboardingUiState(
+    // The watch itself is found again by the search, never saved.
+    private fun restore(saved: Bundle): OnboardingUiState =
+        OnboardingUiState(
             step = saved.getString(KEY_STEP)?.let { runCatching { OnboardingStep.valueOf(it) }.getOrNull() }
                 ?: OnboardingFlow.start(reconfigure),
             understood = saved.getBoolean(KEY_UNDERSTOOD),
             accepted = saved.getBoolean(KEY_ACCEPTED),
             selectedWatchId = saved.getString(KEY_WATCH_ID).orEmpty(),
-            fields = WatchPairingFields(
-                address = saved.getString(KEY_ADDRESS).orEmpty(),
-                code = saved.getString(KEY_CODE).orEmpty(),
-                adbPort = if (saved.containsKey(KEY_ADB_PORT)) saved.getInt(KEY_ADB_PORT) else null,
-            ),
+            code = saved.getString(KEY_CODE).orEmpty(),
             doneWatchName = saved.getString(KEY_DONE_NAME).orEmpty(),
             sensorTitle = saved.getString(KEY_SENSOR_TITLE).orEmpty(),
             sensorSerial = saved.getString(KEY_SENSOR_SERIAL).orEmpty(),
         )
-    }
 
     private val actions =
         OnboardingActions(
@@ -161,9 +146,7 @@ class OnboardingActivity : ComponentActivity() {
                 goTo(OnboardingStep.PREPARE_WATCH)
             },
             onWatchPrepared = { goTo(OnboardingStep.READ_CODE) },
-            onScan = ::openCamera,
-            onAddressChange = { uiState = uiState.copy(fields = uiState.fields.copy(address = it)) },
-            onCodeChange = { uiState = uiState.copy(fields = uiState.fields.copy(code = it)) },
+            onCodeChange = { uiState = uiState.copy(code = WatchPairingValidator.cleanCode(it)) },
             onConfigure = ::configureWatch,
             onCancelConfigure = ::cancelConfigure,
             onWatchDone = ::afterWatch,
@@ -180,6 +163,7 @@ class OnboardingActivity : ComponentActivity() {
     private fun goTo(step: OnboardingStep) {
         uiState = uiState.copy(step = step, message = null)
         if (step == OnboardingStep.SEARCHING) startSearch() else stopSearch()
+        if (step == OnboardingStep.READ_CODE) startWatchDiscovery() else stopWatchDiscovery()
     }
 
     private fun goBack() {
@@ -202,53 +186,32 @@ class OnboardingActivity : ComponentActivity() {
         }
     }
 
-    private fun openCamera() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            launchCamera()
-        } else {
-            requestCamera.launch(Manifest.permission.CAMERA)
-        }
-    }
-
-    private fun launchCamera() {
-        val file = File(cacheDir, "wear_install_ocr_${System.currentTimeMillis()}.jpg")
-        val created = runCatching { file.parentFile?.mkdirs(); file.exists() || file.createNewFile() }.getOrDefault(false)
-        if (!created) {
-            showMessage("Impossible de préparer la photo. Réessayez.", error = true)
+    /** Android 17+ blocks the local network until "Appareils à proximité" is allowed. */
+    private fun startWatchDiscovery() {
+        if (Build.VERSION.SDK_INT >= ANDROID_17 &&
+            ContextCompat.checkSelfPermission(this, LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestLocalNetwork.launch(LOCAL_NETWORK)
             return
         }
-        photoFile = file
-        photoUri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file).also { takePicture.launch(it) }
+        uiState = uiState.copy(watchTarget = null, watchNotFound = false)
+        watchDiscovery.start()
+        notFoundJob?.cancel()
+        notFoundJob =
+            lifecycleScope.launch {
+                delay(NOT_FOUND_AFTER_MS)
+                if (uiState.watchTarget == null) uiState = uiState.copy(watchNotFound = true)
+            }
     }
 
-    /** Reads the codes on the device (ML Kit), then deletes our own photo whatever happens. */
-    private fun readCodesFromPhoto(uri: Uri, photo: File?) {
-        uiState = uiState.copy(readingPhoto = true, message = null)
-        lifecycleScope.launch {
-            val parsed =
-                withContext(Dispatchers.IO) {
-                    try {
-                        runCatching { WearInstallOcrParser.parse(WearInstallOcr.recognizeText(this@OnboardingActivity, uri)) }
-                    } finally {
-                        photo?.delete()
-                    }
-                }
-            uiState = uiState.copy(readingPhoto = false)
-            parsed.fold(
-                onSuccess = { codes ->
-                    val fields = WatchPairingValidator.fromOcr(uiState.fields, codes.ip, codes.pairPort, codes.pairCode, codes.adbPort)
-                    val complete = WatchPairingValidator.validate(fields) is PairingInput.Ready
-                    uiState = uiState.copy(fields = fields, codesDetected = complete)
-                    if (!complete) showMessage("Certains codes n’ont pas été lus. Reprenez la photo, bien nette.", error = true)
-                },
-                onFailure = { showMessage("Impossible de lire la photo. Réessayez.", error = true) },
-            )
-        }
+    private fun stopWatchDiscovery() {
+        notFoundJob?.cancel()
+        watchDiscovery.stop()
     }
 
     /** Pair, then install the embedded watch app; failures come back to the code screen. */
     private fun configureWatch() {
-        val input = WatchPairingValidator.validate(uiState.fields)
+        val input = WatchPairingValidator.validate(uiState.code, uiState.watchTarget)
         if (input is PairingInput.Invalid) {
             showMessage(input.message, error = true)
             return
@@ -300,6 +263,7 @@ class OnboardingActivity : ComponentActivity() {
             BLUETOOTH_PERMISSIONS.all { ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED }
 
     override fun onDestroy() {
+        stopWatchDiscovery()
         if (BuildConfig.DEBUG) sensorListener.stop()
         super.onDestroy()
     }
@@ -362,14 +326,14 @@ class OnboardingActivity : ComponentActivity() {
         private const val KEY_UNDERSTOOD = "understood"
         private const val KEY_ACCEPTED = "accepted"
         private const val KEY_WATCH_ID = "watch_id"
-        private const val KEY_ADDRESS = "address"
         private const val KEY_CODE = "code"
-        private const val KEY_ADB_PORT = "adb_port"
         private const val KEY_DONE_NAME = "done_name"
-        private const val KEY_PHOTO = "photo"
         private const val KEY_SENSOR_TITLE = "sensor_title"
         private const val KEY_SENSOR_SERIAL = "sensor_serial"
         private const val SEARCH_POLL_MS = 1_500L
+        private const val NOT_FOUND_AFTER_MS = 20_000L
+        private const val ANDROID_17 = 37
+        private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
         private val BLUETOOTH_PERMISSIONS =
             arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
 

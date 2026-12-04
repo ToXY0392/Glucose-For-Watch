@@ -1,6 +1,7 @@
 package com.glucoseforwatch.mobile.ui
 
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
+import com.glucoseforwatch.mobile.watch.WatchAdbTarget
 
 /** First-launch screens (validated mockup v114): welcome, watch, Bluetooth and sensor, Dexcom Share. */
 enum class OnboardingStep(val stepLabel: String?) {
@@ -53,9 +54,11 @@ data class OnboardingUiState(
     val accepted: Boolean = false,
     val watches: List<ConnectedWatchNode> = emptyList(),
     val selectedWatchId: String = "",
-    val fields: WatchPairingFields = WatchPairingFields(),
-    val readingPhoto: Boolean = false,
-    val codesDetected: Boolean = false,
+    val code: String = "",
+    /** The watch found on the Wi-Fi while it shows its pairing code; null while searching. */
+    val watchTarget: WatchAdbTarget? = null,
+    /** Nothing found after a while: the screen says what to check (the search goes on). */
+    val watchNotFound: Boolean = false,
     val message: String? = null,
     val messageIsError: Boolean = false,
     val doneWatchName: String = "",
@@ -66,13 +69,6 @@ data class OnboardingUiState(
         get() = understood && accepted
 }
 
-/** What the code screen holds: typed or read from the watch photo. Connection port is photo-only. */
-data class WatchPairingFields(
-    val address: String = "",
-    val code: String = "",
-    val adbPort: Int? = null,
-)
-
 /** Checked pairing input, ready for pair then install. */
 sealed interface PairingInput {
     data class Ready(val host: String, val pairPort: Int, val code: String, val adbPort: Int) : PairingInput
@@ -81,34 +77,18 @@ sealed interface PairingInput {
 }
 
 object WatchPairingValidator {
-    private val addressPattern = Regex("""^\s*(\d{1,3}(?:\.\d{1,3}){3})\s*:\s*(\d{1,5})\s*$""")
+    const val CODE_LENGTH = 6
 
-    fun validate(fields: WatchPairingFields): PairingInput {
-        val match = addressPattern.matchEntire(fields.address)
-        val port = match?.groupValues?.get(2)?.toIntOrNull()
-        if (match == null || port == null || port !in 1..65535) {
-            return PairingInput.Invalid("Saisissez l’adresse et le port affichés sur la montre, par exemple 192.168.1.42:37415.")
+    /** Typed text kept as the code: digits only, at most 6. */
+    fun cleanCode(typed: String): String = typed.filter { it.isDigit() }.take(CODE_LENGTH)
+
+    fun validate(code: String, target: WatchAdbTarget?): PairingInput {
+        if (target == null) {
+            return PairingInput.Invalid("Montre introuvable sur le Wi-Fi : sur la montre, touchez « Associer un nouvel appareil ».")
         }
-        val code = fields.code.filter { !it.isWhitespace() }
-        if (code.length != 6 || !code.all { it.isDigit() }) {
+        if (code.length != CODE_LENGTH || !code.all { it.isDigit() }) {
             return PairingInput.Invalid("Le code d’association compte 6 chiffres.")
         }
-        val adbPort = fields.adbPort
-            ?: return PairingInput.Invalid("Port de connexion non lu : reprenez la photo de l’écran de la montre.")
-        return PairingInput.Ready(host = match.groupValues[1], pairPort = port, code = code, adbPort = adbPort)
+        return PairingInput.Ready(host = target.host, pairPort = target.pairPort, code = code, adbPort = target.connectPort)
     }
-
-    /** Fields filled from the watch photo; null parts keep what was typed. */
-    fun fromOcr(
-        current: WatchPairingFields,
-        ip: String?,
-        pairPort: Int?,
-        pairCode: String?,
-        adbPort: Int?,
-    ): WatchPairingFields =
-        current.copy(
-            address = if (ip != null && pairPort != null) "$ip:$pairPort" else current.address,
-            code = pairCode ?: current.code,
-            adbPort = adbPort ?: current.adbPort,
-        )
 }

@@ -32,9 +32,8 @@ connected.
 3. **Set up the watch — prepare**: on the watch, enable developer options
    (tap *Build number* 7 times), then *ADB debugging* and *Wireless debugging*,
    then *Pair new device*.
-4. **Set up the watch — read the code**: tap the camera button and aim at the
-   watch screen; the address, port and pairing code fill in by themselves. Tap
-   **Set up**. The photo is deleted after reading.
+4. **Set up the watch — read the code**: the app finds the watch on the Wi-Fi;
+   type the 6-digit pairing code shown on the watch, then tap **Set up**.
 5. **Setting up the watch…**: pairing then installation of the watch app.
    On failure you go back to step 4 with a message.
 6. **Watch setup complete**: tap **Continue**.
