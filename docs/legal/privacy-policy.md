@@ -1,31 +1,66 @@
-# Privacy policy
+# Politique de confidentialité
 
-## Data processed
+_Version du 5 décembre 2026._
 
-- Dexcom Share credentials (stored locally, encrypted)
-- Glucose readings (cached locally on phone and watch)
-- Sync state metadata (timestamps, ack sequence IDs, battery status)
+## En bref
 
-## Principles
+- Vos données restent sur votre téléphone et votre montre.
+- L’Éditeur n’exploite aucun serveur et ne reçoit, ne voit et ne conserve aucune de vos données.
+- Aucune publicité, aucun outil de mesure d’audience, aucun pistage, aucune revente.
+- Seule exception, à votre demande : Dexcom Share, qui se connecte aux serveurs de Dexcom.
 
-- No intentional public sharing of health data
-- Minimize sensitive data in logs
-- Protect device access and backups
+## 1. Qui est responsable
 
-## Local storage
+L’application Glucose For Watch (l’« Application ») est éditée par [Nom de l’éditeur] (l’« Éditeur »), contact : [adresse e-mail de contact]. Les traitements décrits ici sont réalisés par l’Application, sur vos propres appareils ; l’Éditeur n’y a pas accès.
 
-- Phone: `EncryptedSharedPreferences` for Dexcom credentials
-- Watch: `SharedPreferences` for glucose cache
-- No cloud backend operated by this project (unless you configure an optional relay — not default)
+## 2. Données utilisées
 
-## Developer practices
+- **Lectures de glycémie** (valeur, tendance, heure) : reçues de votre capteur Dexcom en Bluetooth ou par Dexcom Share. Ce sont des données de santé.
+- **Capteur** : son nom Bluetooth et son numéro, pour le reconnaître.
+- **Montre** : son modèle, son nom, sa batterie, l’état de la connexion et la montre choisie.
+- **Identifiants Dexcom Share**, seulement si vous l’activez : chiffrés sur le téléphone.
+- **État de la synchronisation** : heures d’envoi, accusés de réception, erreurs.
+- **Configuration de la montre** : adresse de la montre sur le Wi-Fi local et code d’association, utilisés seulement pour installer l’appli sur la montre.
+- **Réglages** : unité de glycémie, envoi automatique, acceptation des conditions.
 
-- Never commit credentials or real glucose values to git
-- Do not publish screenshots containing real health data
-- Redact serial numbers and account identifiers in bug reports
+## 3. Pourquoi
 
-## Your responsibilities
+Ces données servent uniquement à faire fonctionner le service que vous demandez : afficher sur votre montre les lectures de votre capteur. Elles ne servent à aucune autre fin (pas de profil, pas de statistique, pas de publicité). Les données de santé ne sont utilisées que parce que vous choisissez d’installer et d’utiliser l’Application pour cela ; vous pouvez arrêter à tout moment en la désinstallant.
 
-- Secure your phone and watch with screen locks
-- Revoke Share access if you uninstall or stop using the app
-- Review Dexcom's own privacy policies for Share data handling
+## 4. Où elles vont
+
+- **Vers votre montre**, par la liaison Wear OS des services Google Play. Si la montre n’est pas à portée Bluetooth, Google peut faire passer ces échanges par ses serveurs, selon les règles de Google.
+- **Vers Dexcom**, seulement si vous activez Dexcom Share : vos identifiants sont envoyés aux serveurs de Dexcom (Dexcom, Inc., société américaine) pour récupérer vos lectures, selon la politique de confidentialité de Dexcom.
+- **Vers un cadran de montre d’un autre éditeur**, seulement si vous y affichez la complication Glucose For Watch : ce cadran reçoit alors la valeur affichée.
+
+Aucune donnée n’est envoyée à l’Éditeur ni à aucun autre destinataire.
+
+## 5. Autorisations demandées
+
+- **Appareils à proximité (Bluetooth)** : trouver votre capteur et recevoir ses lectures. Elle n’est pas utilisée pour vous localiser.
+- **Réseau local** : trouver la montre sur le Wi-Fi pendant sa configuration.
+- **Internet** : Dexcom Share, si vous l’activez.
+- **Notifications** : afficher l’envoi en cours et signaler un problème de connexion.
+- **Fonctionnement en arrière-plan et au démarrage** : continuer l’envoi vers la montre quand l’écran est éteint et après un redémarrage du téléphone.
+
+## 6. Durée de conservation
+
+Les données restent sur vos appareils tant que l’Application y est installée ; la dernière lecture est remplacée par la suivante. Les identifiants Dexcom Share sont effacés quand vous vous déconnectez. Désinstaller l’Application du téléphone et de la montre efface toutes ses données. La sauvegarde automatique d’Android est désactivée : elles ne sont pas copiées dans votre compte Google.
+
+## 7. Sécurité
+
+Les identifiants Dexcom Share sont chiffrés avec le coffre de clés d’Android. Les journaux techniques de l’Application ne contiennent aucune valeur de glycémie. La sécurité dépend aussi de vous : verrouillez votre téléphone et votre montre, et désactivez le débogage sans fil de la montre une fois sa configuration terminée.
+
+## 8. Vos droits
+
+Vous disposez des droits prévus par le Règlement général sur la protection des données (RGPD) et la loi Informatique et Libertés : accès, rectification, effacement, limitation, opposition et portabilité. Comme vos données restent sur vos appareils, vous les maîtrisez directement : vous pouvez les effacer à tout moment en désinstallant l’Application. Pour les données détenues par Dexcom, adressez-vous à Dexcom.
+
+Pour toute question, écrivez à l’Éditeur : [adresse e-mail de contact]. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).
+
+## 9. Mineurs
+
+Une personne mineure ne peut utiliser l’Application qu’avec l’accord et sous la surveillance d’un titulaire de l’autorité parentale.
+
+## 10. Modifications
+
+Cette politique peut évoluer, notamment si l’Application change. La nouvelle version est publiée dans l’Application avec sa date.

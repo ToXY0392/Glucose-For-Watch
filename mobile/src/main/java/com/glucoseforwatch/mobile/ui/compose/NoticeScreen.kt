@@ -3,7 +3,7 @@ package com.glucoseforwatch.mobile.ui.compose
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
-/** Notice d’utilisation: draft text of the validated mockup (v96), to be proofread before release. */
+/** Notice d’utilisation. */
 @Composable
 fun NoticeScreen(
     onBack: () -> Unit,
@@ -12,7 +12,7 @@ fun NoticeScreen(
     LegalPageScreen(
         title = "Notice d’utilisation",
         sections = SECTIONS,
-        footnote = "Brouillon — à faire relire avant publication.",
+        footnote = "Version du 5 décembre 2026.",
         onBack = onBack,
         modifier = modifier,
     )
@@ -44,6 +44,8 @@ private val SECTIONS =
                             "affichés sur la montre, puis touchez Configurer.",
                         "**Bluetooth** : autorisez la recherche, l’appli trouve le capteur en service.",
                         "**Dexcom Share** : facultatif, une deuxième source si le capteur est hors de portée.",
+                        "**Après la configuration** : désactivez le Débogage sans fil sur la montre. Réactivez-le " +
+                            "seulement pour reconfigurer la montre, toujours sur un Wi-Fi de confiance.",
                     ),
                 ),
             ),
@@ -70,6 +72,8 @@ private val SECTIONS =
                         "**Bluetooth désactivé** : touchez « Activer le Bluetooth » sur l’accueil.",
                         "**Montre non connectée** : vérifiez qu’elle est allumée, près du téléphone, Bluetooth activé.",
                         "**Valeur figée** : regardez l’heure de la dernière lecture et vérifiez dans l’appli Dexcom.",
+                        "**Avant toute décision de soin** : vérifiez toujours dans l’appli Dexcom (voir l’avertissement " +
+                            "médical).",
                     ),
                 ),
             ),
