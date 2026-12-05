@@ -89,17 +89,22 @@ abstract class PrepareWearApkAssetTask : DefaultTask() {
     }
 }
 
-val prepareWearApkForDebugAssets by tasks.registering(PrepareWearApkAssetTask::class) {
-    description = "Copie wear-debug.apk → assets packagés (clé wear/glucose-for-watch-wear.apk)."
-    group = "glucose for watch"
-    dependsOn(":wear:assembleDebug")
-    wearApk.set(rootProject.layout.projectDirectory.file("wear/build/outputs/apk/debug/wear-debug.apk"))
-}
+// The phone installs the watch app of the same build type during setup.
+val prepareWearApkAssets =
+    listOf("debug", "release").associateWith { buildType ->
+        tasks.register<PrepareWearApkAssetTask>("prepareWearApkFor${buildType.replaceFirstChar { it.uppercase() }}Assets") {
+            description = "Copie wear-$buildType.apk → assets packagés (clé wear/glucose-for-watch-wear.apk)."
+            group = "glucose for watch"
+            dependsOn(":wear:assemble${buildType.replaceFirstChar { it.uppercase() }}")
+            wearApk.set(rootProject.layout.projectDirectory.file("wear/build/outputs/apk/$buildType/wear-$buildType.apk"))
+        }
+    }
 
 androidComponents {
-    onVariants(selector().withBuildType("debug")) { variant ->
+    onVariants { variant ->
+        val prepareTask = prepareWearApkAssets[variant.buildType] ?: return@onVariants
         variant.sources.assets?.addGeneratedSourceDirectory(
-            prepareWearApkForDebugAssets,
+            prepareTask,
             PrepareWearApkAssetTask::outputDir,
         )
     }

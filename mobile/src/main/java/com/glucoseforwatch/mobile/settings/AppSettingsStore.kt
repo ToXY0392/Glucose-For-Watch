@@ -7,7 +7,6 @@ import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import com.glucoseforwatch.feature.dexcomshare.DexcomShareConfig
-import com.glucoseforwatch.mobile.BuildConfig
 import com.glucoseforwatch.mobile.ble.CompanionSensorStore
 
 /** Dexcom Share account settings and server region. */
@@ -60,7 +59,7 @@ class AppSettingsStore(context: Context) {
             KEY_ACTIVE_SYNC_ENABLED,
             defaultActiveSync(
                 shareConfigured = loadDexcomSettings().isConfigured(),
-                sensorFound = BuildConfig.DEBUG && CompanionSensorStore(appContext).load().sensorName != null,
+                sensorFound = CompanionSensorStore(appContext).load().sensorName != null,
             ),
         )
 

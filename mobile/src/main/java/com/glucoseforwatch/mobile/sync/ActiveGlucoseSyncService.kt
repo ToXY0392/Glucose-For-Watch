@@ -10,7 +10,6 @@ import androidx.core.app.ServiceCompat
 import com.glucoseforwatch.core.model.GlucoseReading
 import com.glucoseforwatch.feature.sync.GlucosePollScheduler
 import com.glucoseforwatch.feature.sync.SyncExecutionResult
-import com.glucoseforwatch.mobile.BuildConfig
 import com.glucoseforwatch.mobile.ble.G7CompanionListener
 import com.glucoseforwatch.mobile.notifications.NotificationHelper
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
@@ -31,8 +30,8 @@ import kotlinx.coroutines.withTimeout
 import kotlin.math.min
 
 /**
- * Foreground service polling the glucose source (Dexcom Share in release, the Bluetooth sensor in
- * debug) and pushing readings to the watch.
+ * Foreground service polling the glucose source (the Bluetooth sensor, Dexcom Share as optional
+ * fallback) and pushing readings to the watch.
  * Failed passes retry silently with exponential backoff before the failure
  * policy surfaces a notification.
  */
@@ -55,8 +54,8 @@ class ActiveGlucoseSyncService : Service() {
         if (!foregroundActive) {
             BackgroundSyncFallback.activate(this)
         }
-        // Debug reads the real sensor in companion mode: a new reading is pushed at once.
-        if (BuildConfig.DEBUG && foregroundActive) {
+        // Real sensor in companion mode: a new reading is pushed at once.
+        if (foregroundActive) {
             sensorListener =
                 G7CompanionListener(this) {
                     serviceScope.launch { runSyncPass(triggeredFromWatch = false, forcePushCurrentReading = false) }
@@ -105,7 +104,7 @@ class ActiveGlucoseSyncService : Service() {
         serviceJob.cancel()
         isRunning = false
         PhoneSyncStateStore(this).recordActiveServiceState("stopped")
-        if (AppSettingsStore(this).isActiveSyncEnabled() && hasGlucoseSource()) {
+        if (AppSettingsStore(this).isActiveSyncEnabled()) {
             PhoneAutoSyncScheduler.schedule(this, delayMs = FALLBACK_RESTART_MS)
         }
         super.onDestroy()
@@ -146,11 +145,6 @@ class ActiveGlucoseSyncService : Service() {
         forcePushCurrentReading: Boolean,
     ) {
         syncMutex.withLock {
-            if (!hasGlucoseSource()) {
-                stopActiveSync()
-                return
-            }
-
             reconnectDetector.onBeforeSyncPass {
                 flushPendingOnReconnect()
             }
@@ -258,10 +252,6 @@ class ActiveGlucoseSyncService : Service() {
             overdueIntervalMs = overdueIntervalMs,
         )
     }
-
-    /** Release reads Dexcom Share only; debug reads the Bluetooth sensor and needs no account. */
-    private fun hasGlucoseSource(): Boolean =
-        BuildConfig.DEBUG || AppSettingsStore(this).loadDexcomSettings().isConfigured()
 
     private fun isWatchInDegradedBatteryMode(): Boolean {
         val health = WatchSyncHealthRepository(this).load()

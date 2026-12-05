@@ -26,7 +26,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.glucoseforwatch.mobile.ble.CompanionSensorLink
 import com.glucoseforwatch.mobile.ble.SensorLink
-import com.glucoseforwatch.mobile.ble.SimulatedSensorLink
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 import com.glucoseforwatch.mobile.sync.ActiveGlucoseSyncController
 import com.glucoseforwatch.mobile.sync.PhoneAutoSyncScheduler
@@ -59,10 +58,8 @@ import kotlinx.coroutines.launch
 
 /** Bluetooth-first home: watch card (with manual send), sensor card, settings drawer. */
 class MainActivity : ComponentActivity() {
-    // Debug: real sensor in companion mode (readings saved by the sync service). Release keeps the simulation.
-    private val sensorLink: SensorLink by lazy {
-        if (BuildConfig.DEBUG) CompanionSensorLink.create(this) else SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED)
-    }
+    // Real sensor in companion mode (readings saved by the sync service).
+    private val sensorLink: SensorLink by lazy { CompanionSensorLink.create(this) }
     private val snackbarHostState = SnackbarHostState()
     private var homeState by mutableStateOf<BleHomeUiState?>(null)
     private var syncBusy by mutableStateOf(false)
@@ -181,13 +178,9 @@ class MainActivity : ComponentActivity() {
         refreshDrawer()
     }
 
-    /**
-     * Forgets the Share credentials only. Release still reads Share alone, so its sync stops too;
-     * debug reads the (simulated) sensor and keeps sending.
-     */
+    /** Forgets the Share credentials only: the Bluetooth sensor keeps sending. */
     private fun logoutDexcom() {
         AppSettingsStore(this).clearDexcomSettings()
-        if (!BuildConfig.DEBUG) ActiveGlucoseSyncController.stop(this)
         refreshDrawer()
     }
 
@@ -211,12 +204,6 @@ class MainActivity : ComponentActivity() {
         syncBusy = true
 
         try {
-            val settingsStore = AppSettingsStore(this)
-            if (!BuildConfig.DEBUG && !settingsStore.loadDexcomSettings().isConfigured()) {
-                snackbarHostState.showSnackbar(getString(R.string.manual_sync_dexcom_off))
-                return
-            }
-
             // One pass only: the engine is serialized with the foreground service loop.
             val result =
                 PhoneGlucoseSyncEngine(this).run(
@@ -243,11 +230,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun scheduleAutoSyncIfReady() {
-        val settingsStore = AppSettingsStore(this)
-        if (!BuildConfig.DEBUG && !settingsStore.loadDexcomSettings().isConfigured()) {
-            return
-        }
-        if (settingsStore.isActiveSyncEnabled()) {
+        if (AppSettingsStore(this).isActiveSyncEnabled()) {
             ActiveGlucoseSyncController.start(this)
         } else {
             PhoneAutoSyncScheduler.schedule(this, delayMs = 5_000L)
