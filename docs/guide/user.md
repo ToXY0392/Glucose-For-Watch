@@ -5,9 +5,10 @@ app does not display glucose: it shows whether the watch and the sensor are
 connected.
 
 > **Two builds, two sources (for now).**
-> - **Debug APK** (test build): new Bluetooth-first flow. The sensor link is
->   **simulated** (sensor `DXCMSIM`): it does not read a real sensor yet and
->   does not read Dexcom Share.
+> - **Debug APK** (test build, the one published in the releases): new
+>   Bluetooth-first flow. Reads a real **Dexcom G7** in companion mode (the
+>   official Dexcom app keeps the sensor on the same phone), with Dexcom Share
+>   as an optional fallback when an account is set.
 > - **Release APK**: reads **Dexcom Share**, with the Share connection screen at
 >   first launch.
 >
@@ -17,7 +18,8 @@ connected.
 ## Requirements
 
 - Android phone and a Wear OS watch already paired with it (Wear OS app).
-- A Dexcom **G6 or G7** — see [dexcom.md](dexcom.md).
+- Debug build: a Dexcom **G7** used by the official Dexcom app on the same phone.
+  Release build: a Dexcom **G6 or G7** — see [dexcom.md](dexcom.md).
 - Debug build: phone and watch on the same Wi-Fi network for the watch setup.
 - Release build: Dexcom Share enabled on your account and follower credentials
   (not the patient app login unless Share is configured), US or outside-US
@@ -36,7 +38,8 @@ connected.
    type the 6-digit pairing code shown on the watch, then tap **Set up**.
 5. **Setting up the watch…**: pairing then installation of the watch app.
    On failure you go back to step 4 with a message.
-6. **Watch setup complete**: tap **Continue**.
+6. **Watch setup complete**: tap **Continue**. Then turn off *Wireless
+   debugging* on the watch; set up only on a trusted Wi-Fi network.
 7. **Bluetooth permission** (Android 12+): allow nearby devices. Skipped if
    already granted. *Later* goes to the home screen.
 8. **Searching for the sensor…**, then 9. **Sensor found**.
