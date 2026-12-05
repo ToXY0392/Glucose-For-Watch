@@ -33,3 +33,6 @@
 }
 
 -keepattributes Signature,*Annotation*,InnerClasses,EnclosingMethod,RuntimeVisibleAnnotations
+
+# Sync result names are logged (`result=SuccessNewReading`) and read during device checks.
+-keepnames class com.glucoseforwatch.feature.sync.SyncExecutionResult$*
