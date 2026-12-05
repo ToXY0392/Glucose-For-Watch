@@ -4,28 +4,21 @@ Get your Dexcom glucose onto your Wear OS watch (tile, complication). The phone
 app does not display glucose: it shows whether the watch and the sensor are
 connected.
 
-> **Two builds, two sources (for now).**
-> - **Debug APK** (test build, the one published in the releases): new
->   Bluetooth-first flow. Reads a real **Dexcom G7** in companion mode (the
->   official Dexcom app keeps the sensor on the same phone), with Dexcom Share
->   as an optional fallback when an account is set.
-> - **Release APK**: reads **Dexcom Share**, with the Share connection screen at
->   first launch.
->
-> The home screen, settings drawer, watch tile and complication are the same in
-> both builds.
+The app reads a **Dexcom G7** over Bluetooth in companion mode (the official
+Dexcom app keeps the sensor on the same phone), with **Dexcom Share** as an
+optional fallback when an account is set.
 
 ## Requirements
 
 - Android phone and a Wear OS watch already paired with it (Wear OS app).
-- Debug build: a Dexcom **G7** used by the official Dexcom app on the same phone.
-  Release build: a Dexcom **G6 or G7** — see [dexcom.md](dexcom.md).
-- Debug build: phone and watch on the same Wi-Fi network for the watch setup.
-- Release build: Dexcom Share enabled on your account and follower credentials
-  (not the patient app login unless Share is configured), US or outside-US
-  region.
+- A Dexcom **G7** used by the official Dexcom app on the same phone — see
+  [dexcom.md](dexcom.md).
+- Phone and watch on the same Wi-Fi network, for the watch setup only.
+- Optional Dexcom Share fallback: Share enabled on your account and follower
+  credentials (not the patient app login unless Share is configured), US or
+  outside-US region.
 
-## First launch — debug build (Bluetooth first)
+## First launch
 
 1. **Welcome**: read the warning, tick *I understand* and accept the terms of use
    and privacy policy, then **Start**.
@@ -44,13 +37,6 @@ connected.
    already granted. *Later* goes to the home screen.
 8. **Searching for the sensor…**, then 9. **Sensor found**.
 10. **Dexcom Share (optional)**: *Connect my account* or *Skip*.
-
-## First launch — release build
-
-1. Open **Glucose For Watch**, accept the legal notices.
-2. Connect Dexcom Share (Dexcom sign-in details, US or outside-US region).
-3. Install `wear-debug.apk` on the watch (or use *Reconfigure the watch* in the
-   menu, see below).
 
 ## Daily use
 
@@ -99,7 +85,7 @@ logo.
 If the complication shows an old value while the tile is correct, remove and
 re-add it on the watch face.
 
-### Dexcom Share timing (release build)
+### Dexcom Share timing (optional fallback)
 
 - Dexcom publishes a reading every 5 min. The phone checks again when the next
   reading is due, then every 45 s until it arrives (every 120 s in
@@ -137,7 +123,7 @@ For Watch on the phone.
 - **Permission missing**: tap *Allow*.
 - **Sensor out of range**: bring the phone closer to the sensor.
 
-### Dexcom authentication errors (release build)
+### Dexcom authentication errors (Dexcom Share)
 
 Verify Share is enabled in the official Dexcom app, confirm US vs outside-US
 server, sign in again if your Dexcom account details changed.
@@ -147,10 +133,10 @@ again; Android clears the app's encrypted local settings on uninstall.
 
 ### Dexcom Share unavailable
 
-The release build retrieves readings from Dexcom Share. If Dexcom Share has an
-outage, Glucose For Watch cannot fetch fresh readings or forward new readings to
-the watch. Automatic retries resume when the service is reachable again; there
-is no app-side way to bypass a Dexcom service outage.
+Dexcom Share is only the fallback when the sensor is out of Bluetooth range. If
+Dexcom Share has an outage at that moment, Glucose For Watch cannot fetch fresh
+readings until the sensor is back in range or the service recovers; there is no
+app-side way to bypass a Dexcom service outage.
 
 Cached readings may still appear on the watch. Check their timestamp and stale
 indication; an old value is not a current reading. Check the official Dexcom
@@ -159,7 +145,7 @@ data.
 
 ## Support
 
-Report issues with phone/watch model, build (debug or release) and steps to
+Report issues with phone/watch model, app version and steps to
 reproduce. **Do not include real glucose values or credentials.**
 
 - [Medical disclaimer](../legal/medical-disclaimer.md)

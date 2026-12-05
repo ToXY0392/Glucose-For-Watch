@@ -103,7 +103,7 @@ sdk.dir=/chemin/vers/Android/sdk
 | ⌚ Montre | `wear/build/outputs/apk/debug/wear-debug.apk` |
 
 > [!NOTE]
-> La version **debug** est l’appli Bluetooth décrite ici. La version **release** lit encore uniquement Dexcom Share et n’a pas de configuration guidée de la montre.
+> Les versions debug et release sont la même appli. La version **release** (`:mobile:assembleRelease`, qui embarque l’APK montre release) est optimisée par R8 et non débogable.
 
 Autres commandes dans le [guide de configuration développeur](docs/dev/setup.md) (en anglais).
 
