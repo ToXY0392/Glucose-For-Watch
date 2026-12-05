@@ -5,8 +5,8 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 Set-Location $Root
 
-Write-Host "`n=== Export apercu app (6 etats home) ===" -ForegroundColor Cyan
-.\gradlew.bat :mobile:testDebugUnitTest --tests "com.glucoseforwatch.mobile.preview.AppPreviewExporterTest" 2>&1 | Out-Host
+Write-Host "`n=== Export apercus app (accueil, tiroir, premier lancement, pages A propos) ===" -ForegroundColor Cyan
+.\gradlew.bat :mobile:testDebugUnitTest --tests "com.glucoseforwatch.mobile.preview.*" 2>&1 | Out-Host
 
 py -3 (Join-Path $Root "scripts\qa\generate_preview_gallery.py")
 $gallery = Join-Path $Root "mobile\build\preview-gallery\index.html"

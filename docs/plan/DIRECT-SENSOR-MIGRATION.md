@@ -10,6 +10,18 @@ This document is a plan and audit, not a protocol specification or implementatio
 No direct G6/G7 support is claimed until it has been demonstrated on named sensor
 and watch combinations.
 
+> **Status update (2026-12-03): Bluetooth moved to the phone.** The owner decided
+> (2026-12-02) that the **phone** connects to the sensor over Bluetooth and relays
+> readings to the watch through the existing Data Layer, instead of the watch
+> collecting directly. Reasons: the sensor is already paired with the phone through
+> the Dexcom app, pairing keys are not transferable to the watch, the relay path
+> already exists, and watch battery is preserved. The first phone-side step (simulated
+> `SensorLink`, Bluetooth-first phone UI) is on branch `feat/bloc-ble-bluetooth-first`
+> (draft PR #157). The watch-first sections below remain as the audit and gate
+> reference; read "watch collector" as "phone collector" where the phone now owns
+> the Bluetooth link. Still unknown: whether the phone can connect to the sensor in
+> parallel with the Dexcom app.
+
 ## Product decisions
 
 1. Direct Bluetooth LE collection on Wear OS is the preferred source.
@@ -40,8 +52,8 @@ Audit performed against the repository source and developer documentation.
 | Watch receive path | `WearDataLayerListenerService` accepts `/glucose/latest`, saves `GlucoseCache`, ACKs delivery and refreshes the tile and complication. | Put both direct and fallback readings through a common watch-side validation/arbitration/store boundary. |
 | Shared reading model | `GlucoseReading` and `GlucoseSnapshot` contain value, trend, delta, measurement timestamp and stale flag; neither records source or receive time. | Add source/provenance and receive-time semantics before introducing two competing sources. |
 | Data Layer contract | `GlucoseDataLayerContract` defines glucose, refresh, ACK and watch-health paths; the glucose payload has no source field. | Add a versioned-compatible source envelope; continue accepting existing payloads as Share during migration. |
-| Freshness | Share marks data stale after 2 minutes; the watch cache independently marks readings older than 2 minutes stale; the complication has a 15-minute presentation cutoff. | Make source freshness, overall reading freshness and display cutoffs explicit and consistent. Do not reuse one threshold as a failover threshold without evidence. |
-| Polling and fallback | Phone sync normally polls every 45 seconds, or 120 seconds in degraded battery mode, with retry/backoff and WorkManager/alarm fallback. | Share fallback freshness and latency are bounded by this polling and Dexcom Share availability; they cannot be treated as an immediate sensor-level fallback. |
+| Freshness | One 15-minute rule (`GlucoseFreshness`) for Share fetch, watch cache, tile and complication. | Make source freshness, overall reading freshness and display cutoffs explicit and consistent. Do not reuse one threshold as a failover threshold without evidence. |
+| Polling and fallback | Phone sync waits for the next 5-minute reading, then polls every 45 seconds (120 seconds degraded) while it is overdue, with retry/backoff and WorkManager/alarm fallback. | Share fallback freshness and latency are bounded by this polling and Dexcom Share availability; they cannot be treated as an immediate sensor-level fallback. |
 | Watch deployment | Wear manifest declares `com.google.android.wearable.standalone=false`, and current setup assumes a paired Android phone. Wear module has no declared BLE scan/connect permissions or sensor collector. | Validate the standalone/background model and the app metadata before changing it. Add only platform permissions actually required by the chosen implementation. |
 | Watch display | The cache feeds the watch app, tile and complication; stale data is rendered differently. | Keep these surfaces on one selected watch snapshot so source changes cannot make surfaces disagree. Add visible source/connection status. |
 | User setup | Phone UX configures Dexcom Share and installs/configures the watch app. The watch hints that Dexcom Share is configured on the phone. | Add a guided, separately validated direct-sensor setup path and retain Share setup for fallback. |
@@ -389,3 +401,17 @@ explicitly consented, controlled test requires otherwise.
 Run **Phase 0 only**: establish the supported hardware boundary and produce the
 G6/G7 feasibility matrix. Do not change the production data path, remove Share,
 or add BLE protocol code before G0 is reviewed and passed.
+
+## Appendix: notes kept from the earlier Wear OS sync doc
+
+Points from the former `docs/technical-wear-os-sync.md` (old `docs` branch) that
+the plan above did not state explicitly:
+
+- **Bluetooth spike go / stop**: keep scans short, read no product data, store no
+  sensor data, log no secret. Go only if detection repeats, the **Dexcom app is not
+  disturbed**, battery stays stable, and results are recorded without patient data.
+- **Leaving the direct mode**: falling back to the Share path must be clean, and
+  abandoning the direct mode must **delete all of its data** (setup inputs, cached
+  readings, state).
+- **Hardware matrix, extra row**: two watches paired with the same phone; only the
+  target watch (`targetNodeId`) shows and acknowledges readings.

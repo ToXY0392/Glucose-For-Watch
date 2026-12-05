@@ -8,7 +8,9 @@ import android.os.IBinder
 import android.util.Log
 import androidx.core.app.ServiceCompat
 import com.glucoseforwatch.core.model.GlucoseReading
+import com.glucoseforwatch.feature.sync.GlucosePollScheduler
 import com.glucoseforwatch.feature.sync.SyncExecutionResult
+import com.glucoseforwatch.mobile.ble.G7CompanionListener
 import com.glucoseforwatch.mobile.notifications.NotificationHelper
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 import com.glucoseforwatch.mobile.watch.WatchSyncHealthRepository
@@ -28,7 +30,8 @@ import kotlinx.coroutines.withTimeout
 import kotlin.math.min
 
 /**
- * Foreground service polling Dexcom and pushing readings to the watch.
+ * Foreground service polling the glucose source (the Bluetooth sensor, Dexcom Share as optional
+ * fallback) and pushing readings to the watch.
  * Failed passes retry silently with exponential backoff before the failure
  * policy surfaces a notification.
  */
@@ -38,9 +41,11 @@ class ActiveGlucoseSyncService : Service() {
     private val syncMutex = Mutex()
     private var loopJob: Job? = null
     private var immediateSyncJob: Job? = null
+    private var repairJob: Job? = null
     private var foregroundActive = false
     private var consecutiveSyncFailures = 0
     private lateinit var reconnectDetector: WatchReconnectDetector
+    private var sensorListener: G7CompanionListener? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -48,6 +53,13 @@ class ActiveGlucoseSyncService : Service() {
         foregroundActive = promoteToForeground()
         if (!foregroundActive) {
             BackgroundSyncFallback.activate(this)
+        }
+        // Real sensor in companion mode: a new reading is pushed at once.
+        if (foregroundActive) {
+            sensorListener =
+                G7CompanionListener(this) {
+                    serviceScope.launch { runSyncPass(triggeredFromWatch = false, forcePushCurrentReading = false) }
+                }.also { it.start() }
         }
     }
 
@@ -85,24 +97,28 @@ class ActiveGlucoseSyncService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
+        sensorListener?.stop()
         loopJob?.cancel()
         immediateSyncJob?.cancel()
+        repairJob?.cancel()
         serviceJob.cancel()
         isRunning = false
         PhoneSyncStateStore(this).recordActiveServiceState("stopped")
-        if (
-            AppSettingsStore(this).isActiveSyncEnabled() &&
-            AppSettingsStore(this).loadDexcomSettings().isConfigured()
-        ) {
+        if (AppSettingsStore(this).isActiveSyncEnabled()) {
             PhoneAutoSyncScheduler.schedule(this, delayMs = FALLBACK_RESTART_MS)
         }
         super.onDestroy()
     }
 
+    /**
+     * Android 15+ caps dataSync services at 6 h per 24 h. Stop as required, but keep the user's
+     * active-sync choice: onDestroy schedules the alarm, which falls back to WorkManager while
+     * the system refuses a new foreground start.
+     */
     override fun onTimeout(startId: Int, fgsType: Int) {
         super.onTimeout(startId, fgsType)
-        Log.w(TAG, "fgs_timeout startId=$startId fgsType=$fgsType — stopping to avoid system crash")
-        stopActiveSync()
+        Log.w(TAG, "fgs_timeout startId=$startId fgsType=$fgsType stopping_keep_enabled")
+        stopActiveSync(keepEnabled = true)
     }
 
     private fun startLoop(): Boolean {
@@ -129,11 +145,6 @@ class ActiveGlucoseSyncService : Service() {
         forcePushCurrentReading: Boolean,
     ) {
         syncMutex.withLock {
-            if (!AppSettingsStore(this).loadDexcomSettings().isConfigured()) {
-                stopActiveSync()
-                return
-            }
-
             reconnectDetector.onBeforeSyncPass {
                 flushPendingOnReconnect()
             }
@@ -149,9 +160,15 @@ class ActiveGlucoseSyncService : Service() {
                 TAG,
                 "sync_pass_result triggeredFromWatch=$triggeredFromWatch forcePush=$forcePushCurrentReading result=${result::class.simpleName}",
             )
-            repairUnackedDelivery()
             PhoneSyncStateStore(this).recordActiveServiceState("running")
         }
+        scheduleUnackedRepair()
+    }
+
+    /** Re-push loop runs outside [syncMutex] so a watch refresh never waits behind its delays. */
+    private fun scheduleUnackedRepair() {
+        repairJob?.cancel()
+        repairJob = serviceScope.launch { repairUnackedDelivery() }
     }
 
     private suspend fun flushPendingOnReconnect() {
@@ -225,11 +242,15 @@ class ActiveGlucoseSyncService : Service() {
         }
 
         val health = WatchSyncHealthRepository(this).load()
-        val intervalMs = WatchBatteryPolicy.pollIntervalMs(health)
-        if (intervalMs == WatchBatteryPolicy.POLL_INTERVAL_DEGRADED_MS) {
+        val overdueIntervalMs = WatchBatteryPolicy.pollIntervalMs(health)
+        if (overdueIntervalMs == WatchBatteryPolicy.POLL_INTERVAL_DEGRADED_MS) {
             Log.i(TAG, "poll_interval_degraded intervalMs=$POLL_INTERVAL_DEGRADED_MS")
         }
-        return intervalMs
+        return GlucosePollScheduler.nextDelayMs(
+            nowEpochMs = System.currentTimeMillis(),
+            lastReadingTimestampEpochMs = PhoneSyncStateStore(this).load().lastFetchedReadingTimestampEpochMs,
+            overdueIntervalMs = overdueIntervalMs,
+        )
     }
 
     private fun isWatchInDegradedBatteryMode(): Boolean {
@@ -262,11 +283,15 @@ class ActiveGlucoseSyncService : Service() {
         }
     }
 
-    private fun stopActiveSync() {
-        AppSettingsStore(this).setActiveSyncEnabled(false)
+    private fun stopActiveSync(keepEnabled: Boolean = false) {
+        if (!keepEnabled) {
+            AppSettingsStore(this).setActiveSyncEnabled(false)
+        }
         PhoneSyncStateStore(this).recordActiveServiceState("stopped")
+        sensorListener?.stop()
         loopJob?.cancel()
         immediateSyncJob?.cancel()
+        repairJob?.cancel()
         if (foregroundActive) {
             stopForeground(STOP_FOREGROUND_REMOVE)
         }

@@ -1,8 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.library")
-    id("org.jetbrains.kotlin.android")
+    alias(libs.plugins.android.library)
 }
 
 android {
@@ -26,7 +25,7 @@ kotlin {
 }
 
 dependencies {
-    implementation("androidx.annotation:annotation:1.9.1")
+    implementation(libs.androidx.annotation)
 
-    testImplementation("junit:junit:4.13.2")
+    testImplementation(libs.junit)
 }

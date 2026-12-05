@@ -9,7 +9,9 @@ import com.glucoseforwatch.mobile.settings.AppSettingsStore
 class PhoneAutoSyncReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
-        if (!AppSettingsStore(context).loadDexcomSettings().isConfigured()) {
+        if (ActiveGlucoseSyncService.isRunning) {
+            // Service already polling: only re-arm the watchdog.
+            PhoneAutoSyncScheduler.schedule(context, delayMs = PhoneAutoSyncScheduler.WATCHDOG_INTERVAL_MS)
             return
         }
 

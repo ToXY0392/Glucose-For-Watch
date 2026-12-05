@@ -2,11 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Android 17+: find the watch on the Wi-Fi (wireless debugging) and install its app. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <!-- Android 12+: find the sensor already paired by the Dexcom app; never used for location. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
-    <uses-feature
-        android:name="android.hardware.camera"
-        android:required="false" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -55,35 +58,13 @@
             android:exported="false" />
 
         <activity
-            android:name=".ui.AboutActivity"
+            android:name=".ui.OnboardingActivity"
+            android:theme="@style/Theme.GlucoseForWatch.Phone.NoAnimation"
             android:exported="false" />
-
-        <activity
-            android:name=".ui.WatchSetupActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.WearInstallerActivity"
-            android:exported="false"
-            android:theme="@style/Theme.GlucoseForWatch.Phone.NoAnimation" />
 
         <activity
             android:name=".ui.NoticeActivity"
             android:exported="false" />
-
-        <activity
-            android:name=".ui.GlucoseUnitSettingsActivity"
-            android:exported="false" />
-
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
 
         <receiver
             android:name=".sync.PhoneAutoSyncReceiver"

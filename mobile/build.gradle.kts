@@ -1,10 +1,9 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.compose")
-    id("com.google.devtools.ksp")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 val gfwVersionCode = providers.gradleProperty("gfwVersionCode").get().toInt()
@@ -12,7 +11,10 @@ val gfwVersionName = providers.gradleProperty("gfwVersionName").get()
 
 android {
     namespace = "com.glucoseforwatch.mobile"
-    compileSdk = 37
+    compileSdk {
+        // 37.1: Compose 1.13 (compose-bom 2026.11.01) requires it in its AAR metadata.
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         //noinspection SpellCheckingInspection
@@ -56,6 +58,13 @@ android {
         unitTests.isIncludeAndroidResources = true
     }
 
+    packaging {
+        resources {
+            // BouncyCastle 1.86 (via kadb) ships the same license file in bcprov, bcpkix and bcutil.
+            excludes += "META-INF/LICENSE.md"
+        }
+    }
+
 }
 
 kotlin {
@@ -64,28 +73,40 @@ kotlin {
     }
 }
 
-val embeddedWearAssetOutputDir =
-    objects.directoryProperty().apply {
-        set(layout.buildDirectory.dir("embeddedWearApk/wear"))
-    }
+// AGP wires generated assets through a task @OutputDirectory property; a plain Copy task is never run.
+abstract class PrepareWearApkAssetTask : DefaultTask() {
+    @get:InputFile
+    abstract val wearApk: RegularFileProperty
 
-val prepareWearApkForDebugAssets by tasks.registering(Copy::class) {
-    description = "Copie wear-debug.apk → assets packagés (clé wear/glucose-for-watch-wear.apk)."
-    group = "glucose for watch"
-    dependsOn(":wear:assembleDebug")
-    from(rootProject.layout.projectDirectory.file("wear/build/outputs/apk/debug/wear-debug.apk"))
-    into(embeddedWearAssetOutputDir)
-    rename { "glucose-for-watch-wear.apk" }
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val target = outputDir.get().file("wear/glucose-for-watch-wear.apk").asFile
+        target.parentFile.mkdirs()
+        wearApk.get().asFile.copyTo(target, overwrite = true)
+    }
 }
 
-// AGP 9+ : assets générés — SourceSet API interdit les Provider ; Variant API relie la tâche au variant debug.
-androidComponents {
-    onVariants(selector().withBuildType("debug")) { variant ->
-        variant.sources.assets?.addGeneratedSourceDirectory(
-            prepareWearApkForDebugAssets,
-        ) {
-            embeddedWearAssetOutputDir
+// The phone installs the watch app of the same build type during setup.
+val prepareWearApkAssets =
+    listOf("debug", "release").associateWith { buildType ->
+        tasks.register<PrepareWearApkAssetTask>("prepareWearApkFor${buildType.replaceFirstChar { it.uppercase() }}Assets") {
+            description = "Copie wear-$buildType.apk → assets packagés (clé wear/glucose-for-watch-wear.apk)."
+            group = "glucose for watch"
+            dependsOn(":wear:assemble${buildType.replaceFirstChar { it.uppercase() }}")
+            wearApk.set(rootProject.layout.projectDirectory.file("wear/build/outputs/apk/$buildType/wear-$buildType.apk"))
         }
+    }
+
+androidComponents {
+    onVariants { variant ->
+        val prepareTask = prepareWearApkAssets[variant.buildType] ?: return@onVariants
+        variant.sources.assets?.addGeneratedSourceDirectory(
+            prepareTask,
+            PrepareWearApkAssetTask::outputDir,
+        )
     }
 }
 dependencies {
@@ -94,42 +115,32 @@ dependencies {
     implementation(project(":feature:sync"))
     implementation(project(":feature:dexcom-share"))
     implementation(project(":feature:watch-install"))
-    implementation("com.google.mlkit:text-recognition:16.0.1")
-    implementation("androidx.exifinterface:exifinterface:1.4.2")
-    implementation("com.flyfishxu:kadb:2.1.1")
-    implementation("androidx.core:core-ktx:1.18.0")
-    implementation("androidx.core:core-splashscreen:1.0.1")
-    implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.2.2")
-    implementation("com.google.android.material:material:1.13.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0")
-    implementation("androidx.activity:activity-ktx:1.10.1")
-    implementation("androidx.activity:activity-compose:1.10.1")
-    implementation("androidx.security:security-crypto:1.1.0")
-    implementation("com.google.android.gms:play-services-wearable:20.0.1")
-    implementation("androidx.wear:wear-remote-interactions:1.2.0")
-    implementation("androidx.work:work-runtime-ktx:2.11.2")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
-    implementation("com.squareup.okhttp3:okhttp:4.11.0")
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.security.crypto)
+    implementation(libs.play.services.wearable)
+    // play-services-wearable pulls fragment 1.1.0; registerForActivityResult needs >= 1.3.
+    implementation(libs.androidx.fragment)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.kotlinx.coroutines.play.services)
 
-    val composeBom = platform("androidx.compose:compose-bom:2025.04.01")
-    implementation(composeBom)
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.runtime:runtime-livedata")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    debugImplementation("androidx.compose.ui:ui-tooling")
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
 
-    val showkaseVersion = "1.0.5"
-    debugImplementation("com.airbnb.android:showkase:$showkaseVersion")
-    debugImplementation("com.airbnb.android:showkase-annotation:$showkaseVersion")
-    kspDebug("com.airbnb.android:showkase-processor:$showkaseVersion")
+    debugImplementation(libs.showkase)
+    debugImplementation(libs.showkase.annotation)
+    kspDebug(libs.showkase.processor)
 
     debugImplementation(project(":core:testing"))
 
     testImplementation(project(":core:testing"))
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("androidx.test:core:1.6.1")
-    testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation(libs.junit)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.robolectric)
 }

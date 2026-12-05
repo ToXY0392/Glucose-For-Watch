@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build a browsable HTML gallery from AppPreviewExporterTest PNGs (AUTO-2).
+Build a browsable HTML gallery from the mobile preview exporter PNGs (AUTO-2).
 
 Reads:  mobile/build/app-previews/*.png
 Writes: mobile/build/preview-gallery/index.html (+ copies PNGs alongside)
@@ -19,7 +19,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PREVIEW_SRC = ROOT / "mobile" / "build" / "app-previews"
 GALLERY_DIR = ROOT / "mobile" / "build" / "preview-gallery"
-DESIGN_REF = ROOT / "toxy-ux-kit" / "design-reference" / "index.html"
 
 TITLES: dict[str, str] = {
     "mobile-home-connected": "Connected · 120 mg/dL · watch ack OK",
@@ -45,7 +44,7 @@ def card_html(filename: str, label: str) -> str:
 def main() -> None:
     pngs = sorted(PREVIEW_SRC.glob("*.png"))
     if not pngs:
-        raise SystemExit(f"No PNG files in {PREVIEW_SRC} — run AppPreviewExporterTest first.")
+        raise SystemExit(f"No PNG files in {PREVIEW_SRC} — run scripts/qa/export_app_previews.sh first.")
 
     GALLERY_DIR.mkdir(parents=True, exist_ok=True)
     cards: list[str] = []
@@ -55,13 +54,6 @@ def main() -> None:
         cards.append(card_html(src.name, title_for(src.stem)))
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    design_link = (
-        '<p class="refs">ToXY token reference: '
-        '<a href="../../../toxy-ux-kit/design-reference/index.html">design-reference/index.html</a> '
-        "(run <code>py -3 toxy-ux-kit/tools/export-design-reference.py</code> locally)</p>"
-        if DESIGN_REF.is_file()
-        else ""
-    )
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -124,14 +116,13 @@ def main() -> None:
   <div class="wrap">
     <header>
       <h1>Mobile home — Robolectric preview gallery</h1>
-      <p>Generated from <code>AppPreviewExporterTest</code> (Compose <code>HomeScreen</code>).
+      <p>Generated from the <code>mobile.preview.*</code> exporter tests (Compose, Robolectric).
          Open offline after <code>export_app_previews.sh</code> or download the CI artifact.</p>
       <p class="meta">Generated {generated} · {len(pngs)} state(s)</p>
     </header>
     <div class="grid">
 {chr(10).join(cards)}
     </div>
-    {design_link}
     <footer>Auto-generated — do not edit. Source: scripts/qa/generate_preview_gallery.py</footer>
   </div>
 </body>

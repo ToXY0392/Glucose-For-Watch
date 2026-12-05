@@ -7,6 +7,7 @@ import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import com.glucoseforwatch.feature.dexcomshare.DexcomShareConfig
+import com.glucoseforwatch.mobile.ble.CompanionSensorStore
 
 /** Dexcom Share account settings and server region. */
 data class DexcomUserSettings(
@@ -24,7 +25,8 @@ data class DexcomUserSettings(
  * from many short-lived callers (services, receivers, UI).
  */
 class AppSettingsStore(context: Context) {
-    private val prefs: SharedPreferences = sharedPreferences(context.applicationContext)
+    private val appContext = context.applicationContext
+    private val prefs: SharedPreferences = sharedPreferences(appContext)
 
     fun loadDexcomSettings(): DexcomUserSettings {
         return DexcomUserSettings(
@@ -51,8 +53,15 @@ class AppSettingsStore(context: Context) {
             .apply()
     }
 
+    /** Until the user picks it in the drawer: on as soon as there is a source (Share account, or a sensor found in debug). */
     fun isActiveSyncEnabled(): Boolean =
-        prefs.getBoolean(KEY_ACTIVE_SYNC_ENABLED, loadDexcomSettings().isConfigured())
+        prefs.getBoolean(
+            KEY_ACTIVE_SYNC_ENABLED,
+            defaultActiveSync(
+                shareConfigured = loadDexcomSettings().isConfigured(),
+                sensorFound = CompanionSensorStore(appContext).load().sensorName != null,
+            ),
+        )
 
     fun setActiveSyncEnabled(enabled: Boolean) {
         prefs.edit()
@@ -71,6 +80,9 @@ class AppSettingsStore(context: Context) {
     }
 
     companion object {
+        /** Default of the automatic send switch: Share is optional, a found sensor is enough. */
+        fun defaultActiveSync(shareConfigured: Boolean, sensorFound: Boolean): Boolean = shareConfigured || sensorFound
+
         @Volatile
         private var cachedPrefs: SharedPreferences? = null
 

@@ -14,11 +14,7 @@ class PhoneBootReceiver : BroadcastReceiver() {
             Intent.ACTION_MY_PACKAGE_REPLACED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED -> {
-                val settingsStore = AppSettingsStore(context)
-                if (!settingsStore.loadDexcomSettings().isConfigured()) {
-                    return
-                }
-                if (settingsStore.isActiveSyncEnabled()) {
+                if (AppSettingsStore(context).isActiveSyncEnabled()) {
                     ActiveGlucoseSyncController.start(context)
                 } else {
                     PhoneAutoSyncScheduler.schedule(context)

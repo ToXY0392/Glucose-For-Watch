@@ -2,20 +2,15 @@ package com.glucoseforwatch.mobile.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import com.glucoseforwatch.mobile.ui.compose.MedicalWarningScreen
-import com.glucoseforwatch.mobile.ui.theme.GlucoseForWatchTheme
+import com.glucoseforwatch.mobile.ui.theme.setBleContent
 
-/** Displays the medical disclaimer. */
+/** Displays the medical disclaimer. Reading page in the saved Clair / Sombre mode. */
 class MedicalWarningActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            GlucoseForWatchTheme {
-                MedicalWarningScreen(onBackClick = { finish() })
-            }
+        setBleContent {
+            MedicalWarningScreen(onBackClick = { finish() })
         }
     }
 }

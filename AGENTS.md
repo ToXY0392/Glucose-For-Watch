@@ -47,7 +47,7 @@ Only `sandbox/mobile-app` and `sandbox/documentation` are long-lived. Use the co
 
 Cursor loads these `.mdc` files itself. Claude Code does not, so their content is summarised here:
 
-- **Single working copy (WSL + Android Studio):** one editable clone under WSL, opened by Android Studio through `\\wsl$`; `local.properties` stays out of git; LF line endings; avoid concurrent Gradle syncs.
+- **Single working copy (Windows):** one editable clone at `C:\Dev\Glucose-For-Watch`, opened directly by the IDEs and Android Studio (not through WSL), Gradle via `.\gradlew.bat`; `local.properties` stays out of git (Windows `sdk.dir`); LF line endings; avoid concurrent Gradle syncs.
 - **After `mobile/` or `wear/` changes:** compile and run module tests. Install on devices **only on explicit user request** (see hard constraints). Claude Code asks for confirmation through the hook in [.claude/settings.json](.claude/settings.json).
 - **Scopes:** before editing, check the branch and the paths you touch with `glucose-for-watch-sandbox-guard`; refuse out-of-scope edits; run `glucose-for-watch-repo-hygiene` before commit; PR to `develop/integration` with `glucose-for-watch-pr-gatekeeper`.
 
@@ -64,7 +64,6 @@ Source: [.claude/skills/](.claude/skills/) · plan and policy: [docs/plan/SKILLS
 | Before merge PR | `glucose-for-watch-pr-gatekeeper` |
 | Git / secrets hygiene before commit | `glucose-for-watch-repo-hygiene` |
 | Glucose colours (AGP medical layer) | `glucose-for-watch-agp-color-guard` |
-| ToXY chrome tokens | `glucose-for-watch-toxy-theme-maintainer` |
 | Sync debugging | `glucose-for-watch-sync-health-reviewer` |
 | Dependabot PRs | `glucose-for-watch-dependabot-triage` |
 
@@ -82,10 +81,9 @@ Source: [.claude/skills/](.claude/skills/) · plan and policy: [docs/plan/SKILLS
 | Area | Skill |
 |------|-------|
 | `mobile/` · long-lived `sandbox/mobile-app` | `glucose-for-watch-mobile-app-scope` |
-| docs + agent config · long-lived `sandbox/documentation` | `glucose-for-watch-documentation-scope` |
+| docs (incl. `docs/design/`) + agent config · long-lived `sandbox/documentation` | `glucose-for-watch-documentation-scope` |
 | `wear/` | `glucose-for-watch-wear-app-scope` |
 | `feature/sync`, datalayer contract, core model | `glucose-for-watch-sync-platform-scope` |
-| `toxy-ux-kit/`, `docs/design/` | `glucose-for-watch-ui-ux-kit-scope` |
 | `docs/qa/`, `scripts/qa/` | `glucose-for-watch-qa-hardware-scope` |
 
 ### Planning and maintenance (manual)

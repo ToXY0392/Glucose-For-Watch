@@ -1,0 +1,210 @@
+package com.glucoseforwatch.mobile.ui.compose
+
+import android.provider.Settings
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.glucoseforwatch.mobile.ui.theme.BlePalette
+
+/** Roboto medium 14/20 of the mockup buttons (Roboto is Android's default family). */
+private val ButtonLabelStyle =
+    TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        letterSpacing = 0.1.sp,
+    )
+
+/**
+ * Fixed green → warm white → yellow background with two soft halos, no motion.
+ * The gradient spans 125 % of the height (mockup: `background-size: 100% 125%`).
+ */
+@Composable
+internal fun BleBackground(modifier: Modifier = Modifier) {
+    val stops = BlePalette.BackgroundStops
+    val haloGreen = BlePalette.HaloGreen
+    val haloYellow = BlePalette.HaloYellow
+    Canvas(modifier = modifier.fillMaxSize()) {
+        drawRect(
+            brush =
+                Brush.verticalGradient(
+                    *stops.toTypedArray(),
+                    startY = 0f,
+                    endY = size.height * 1.25f,
+                ),
+        )
+        // Mockup frame is 390 px wide: halos sit at the same place relative to the width.
+        val unit = size.width / 390f
+        drawHalo(
+            color = haloGreen,
+            alpha = 0.6f,
+            center = Offset(60f * unit, 70f * unit),
+            radius = 190f * unit,
+        )
+        drawHalo(
+            color = haloYellow,
+            alpha = 0.6f,
+            center = Offset(size.width - 50f * unit, size.height - 60f * unit),
+            radius = 190f * unit,
+        )
+    }
+}
+
+/** White glass card: white 92 %, light white rim, soft shadow. */
+@Composable
+internal fun WhiteGlassCard(
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Box(
+        modifier =
+            modifier
+                .shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                .background(BlePalette.Glass, shape)
+                .border(1.dp, BlePalette.GlassStroke, shape),
+        content = content,
+    )
+}
+
+/** White pill action button with a 1.5 dp ink outline (validated v116), optional leading icon. */
+@Composable
+internal fun WhiteActionButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    @DrawableRes icon: Int? = null,
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier.heightIn(min = 44.dp),
+        shape = CircleShape,
+        colors =
+            ButtonDefaults.buttonColors(
+                containerColor = BlePalette.Surface,
+                contentColor = BlePalette.Ink,
+                disabledContainerColor = BlePalette.Surface,
+                disabledContentColor = BlePalette.Ink.copy(alpha = 0.38f),
+            ),
+        border = BorderStroke(1.5.dp, BlePalette.Ink),
+        contentPadding = PaddingValues(horizontal = 24.dp),
+    ) {
+        if (icon != null) {
+            Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.size(8.dp))
+        }
+        Text(text, style = ButtonLabelStyle)
+    }
+}
+
+/** Round 48 dp glass bubble holding an icon button (menu, back). */
+@Composable
+internal fun GlassIconBubble(
+    @DrawableRes icon: Int,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = BlePalette.Ink,
+) {
+    IconButton(
+        onClick = onClick,
+        modifier =
+            modifier
+                .size(48.dp)
+                .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                .background(BlePalette.Glass, CircleShape)
+                .border(1.dp, BlePalette.BubbleStroke, CircleShape),
+    ) {
+        Icon(painterResource(icon), contentDescription = contentDescription, tint = tint)
+    }
+}
+
+/** 72 dp white disc with a 1.5 dp green (connected) or red (not connected) outline. */
+@Composable
+internal fun StatusPastille(
+    @DrawableRes icon: Int,
+    connected: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier =
+            modifier
+                .size(72.dp)
+                .background(BlePalette.Surface, CircleShape)
+                .border(1.5.dp, if (connected) BlePalette.Connected else BlePalette.Disconnected, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(36.dp))
+    }
+}
+
+/** Shared easing of the motion: fast start, soft landing. */
+internal val GlassEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
+
+/**
+ * Motion is off in Studio previews, in snapshot exports ([enabled] = false) and when the
+ * user removed animations (Accessibility or Developer options: animator scale 0).
+ */
+@Composable
+internal fun rememberHomeMotion(enabled: Boolean): Boolean {
+    val inspection = LocalInspectionMode.current
+    val context = LocalContext.current
+    return remember(enabled, inspection, context) {
+        val animatorScale =
+            runCatching {
+                Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+            }.getOrDefault(1f)
+        enabled && !inspection && animatorScale > 0f
+    }
+}
+
+/** Soft blurred-looking disc: the color fades to transparent towards [radius]. */
+internal fun DrawScope.drawHalo(color: Color, alpha: Float, center: Offset, radius: Float) {
+    drawCircle(
+        brush =
+            Brush.radialGradient(
+                colors = listOf(color.copy(alpha = alpha), color.copy(alpha = alpha * 0.45f), color.copy(alpha = 0f)),
+                center = center,
+                radius = radius,
+            ),
+        radius = radius,
+        center = center,
+    )
+}

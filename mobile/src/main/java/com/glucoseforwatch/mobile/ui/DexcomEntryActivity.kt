@@ -37,7 +37,10 @@ import com.glucoseforwatch.mobile.sync.SyncErrorAdapter
 import com.glucoseforwatch.mobile.ui.compose.DexcomEntryScreen
 import com.glucoseforwatch.mobile.ui.compose.DexcomEntryUiState
 import com.glucoseforwatch.mobile.ui.compose.DexcomLegalDocumentType
+import com.glucoseforwatch.mobile.settings.DisplaySettingsStore
 import com.glucoseforwatch.mobile.ui.theme.GlucoseForWatchTheme
+import com.glucoseforwatch.mobile.ui.theme.bleSystemBarStyle
+import com.glucoseforwatch.mobile.ui.theme.isDark
 import kotlinx.coroutines.launch
 
 /** Dexcom Share connection, legal consent, and account management. */
@@ -63,9 +66,12 @@ class DexcomEntryActivity : ComponentActivity() {
 
         refreshState()
 
-        enableEdgeToEdge()
+        // Saved Clair / Sombre mode, like the other screens; bar icons match it.
+        val dark = DisplaySettingsStore(this).loadAppearanceMode().isDark()
+        val barStyle = bleSystemBarStyle(dark)
+        enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
         setContent {
-            GlucoseForWatchTheme {
+            GlucoseForWatchTheme(dark = dark) {
                 Scaffold(
                     snackbarHost = { SnackbarHost(snackbarHostState) },
                 ) { padding ->
@@ -161,10 +167,7 @@ class DexcomEntryActivity : ComponentActivity() {
                         server = settings.server,
                         applicationId = BuildConfig.DEXCOM_SHARE_APPLICATION_ID.trim(),
                     )
-                val okHttpClient = okhttp3.OkHttpClient.Builder()
-                    .addInterceptor(com.glucoseforwatch.mobile.auth.TokenAuthInterceptor(this@DexcomEntryActivity))
-                    .build()
-                val reading = DexcomShareClient(config, okHttpClient).latest()
+                val reading = DexcomShareClient(config).latest()
                 appSettingsStore.saveDexcomSettings(settings)
                 appSettingsStore.setActiveSyncEnabled(true)
                 launchStateStore.markDexcomEntryCompleted()
