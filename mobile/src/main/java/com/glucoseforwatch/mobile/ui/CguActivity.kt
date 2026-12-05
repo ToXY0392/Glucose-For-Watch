@@ -2,20 +2,15 @@ package com.glucoseforwatch.mobile.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import com.glucoseforwatch.mobile.ui.compose.CguScreen
-import com.glucoseforwatch.mobile.ui.theme.GlucoseForWatchTheme
+import com.glucoseforwatch.mobile.ui.theme.setBleContent
 
-/** Displays terms of use. */
+/** Displays terms of use. Reading page in the saved Clair / Sombre mode. */
 class CguActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            GlucoseForWatchTheme {
-                CguScreen(onBackClick = { finish() })
-            }
+        setBleContent {
+            CguScreen(onBackClick = { finish() })
         }
     }
 }

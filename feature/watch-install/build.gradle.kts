@@ -27,10 +27,6 @@ kotlin {
 
 dependencies {
     implementation(libs.kadb)
-    // Unbundled: model served by Google Play Services, not ~40 MB of native libs in the APK.
-    implementation(libs.play.services.mlkit.text.recognition)
-    implementation(libs.androidx.exifinterface)
-    implementation(libs.kotlinx.coroutines.play.services)
 
     testImplementation(libs.junit)
 }

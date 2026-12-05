@@ -32,6 +32,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.glucoseforwatch.mobile.R
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.Color
 
 internal val CompanionCardShape = RoundedCornerShape(28.dp)
 
@@ -125,6 +127,14 @@ internal fun SecondaryScreenBody(
     }
 }
 
+/** True under the dark twin of the phone theme (Sombre mode): the XML colors below are light only. */
+@Composable
+private fun isDarkScheme(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f
+
+@Composable
+private fun groupColor(): Color =
+    if (isDarkScheme()) MaterialTheme.colorScheme.surfaceContainer else colorResource(R.color.wg7_companion_group)
+
 @Composable
 internal fun CompanionGroupedCard(
     modifier: Modifier = Modifier,
@@ -135,7 +145,7 @@ internal fun CompanionGroupedCard(
         shape = CompanionCardShape,
         colors =
             CardDefaults.cardColors(
-                containerColor = colorResource(R.color.wg7_companion_group),
+                containerColor = groupColor(),
             ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
@@ -170,7 +180,7 @@ internal fun CompanionListItem(
         modifier = clickableModifier,
         colors =
             ListItemDefaults.colors(
-                containerColor = colorResource(R.color.wg7_companion_group),
+                containerColor = groupColor(),
             ),
         leadingContent = {
             androidx.compose.foundation.layout.Box(
@@ -178,7 +188,12 @@ internal fun CompanionListItem(
                     Modifier
                         .size(40.dp)
                         .background(
-                            color = colorResource(R.color.wg7_icon_tonal_fill),
+                            color =
+                                if (isDarkScheme()) {
+                                    MaterialTheme.colorScheme.surfaceVariant
+                                } else {
+                                    colorResource(R.color.wg7_icon_tonal_fill)
+                                },
                             shape = RoundedCornerShape(12.dp),
                         ),
                 contentAlignment = Alignment.Center,
@@ -186,7 +201,7 @@ internal fun CompanionListItem(
                 Icon(
                     painter = painterResource(icon),
                     contentDescription = null,
-                    tint = colorResource(R.color.wg7_icon_tint),
+                    tint = if (isDarkScheme()) MaterialTheme.colorScheme.onSurfaceVariant else colorResource(R.color.wg7_icon_tint),
                     modifier = Modifier.size(24.dp),
                 )
             }

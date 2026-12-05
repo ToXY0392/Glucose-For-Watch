@@ -14,8 +14,26 @@ class DisplaySettingsStore(context: Context) {
         prefs.edit().putString(KEY_GLUCOSE_DISPLAY_UNIT, unit.name).apply()
     }
 
+    fun loadAppearanceMode(): AppearanceMode = AppearanceMode.fromStorage(prefs.getString(KEY_APPEARANCE_MODE, null))
+
+    fun saveAppearanceMode(mode: AppearanceMode) {
+        prefs.edit().putString(KEY_APPEARANCE_MODE, mode.name).apply()
+    }
+
     companion object {
         private const val PREFS_NAME = "widget_g7_display_settings"
         private const val KEY_GLUCOSE_DISPLAY_UNIT = "glucose_display_unit"
+        private const val KEY_APPEARANCE_MODE = "appearance_mode"
+    }
+}
+
+/** Light / dark choice of the phone app; light by default (the phone theme is not followed). */
+enum class AppearanceMode {
+    LIGHT,
+    DARK,
+    ;
+
+    companion object {
+        fun fromStorage(value: String?): AppearanceMode = entries.firstOrNull { it.name == value } ?: LIGHT
     }
 }
