@@ -1,5 +1,5 @@
 # Session memory
-_Màj : 2026-12-03 · branche : feat/bloc-ble-bluetooth-first_
+_Màj : 2026-12-05 · branche : develop/integration_
 
 ## En cours
 - 2026-11-27 Accueil « Menthe & Citron » full motion implémenté sur `feat/bloc-f-home-glass-bento` (commit local, pas de PR, rien installé). **Dépassé** par la refonte du 2026-12-01 (pas encore codée).
@@ -142,18 +142,25 @@ _Màj : 2026-12-03 · branche : feat/bloc-ble-bluetooth-first_
 - 2026-11-27 Accueil : lecture > 15 min = gris « Donnée ancienne », repère masqué ; tendance NONE = pas de flèche. Animations coupées si échelle d'animation système = 0, en aperçu Studio et à l'export PNG (`motionEnabled = false`).
 
 ## Prochaines étapes
-_État au 2026-12-04 soir (Windows, `C:\Dev\Glucose-For-Watch`). Un point à la fois._
-**PAUSE 2026-12-04 soir** : tout est commité et poussé sur #157 (dernier e141f30 + commit mémoire). Test appareil réussi (voir « En cours »). Description de #157 réécrite (test appareil, limites). CI verte sur e141f30, `gradlew test` 252 tests verts, `verify_ci.sh` OK en bash (avec `python3` → `py -3`).
+_État au 2026-12-05 (Windows, `C:\Dev\Glucose-For-Watch`). Un point à la fois._
+**Fait le 2026-12-05** (fusions autorisées par l'utilisateur « si tout est vert ») :
+- #159 (fix qa : `hardware-smoke.ps1` lisible en PowerShell 5.1, appli montre 1.x acceptée) fusionnée. Smoke sur Pixel 8a + Pixel Watch 2 : 5 OK, 0 échec (S1, S3 ; le script n'a pas de S2).
+- **#157 (Bluetooth first) fusionnée** dans develop/integration (065502e) après mise à jour de la branche, CI verte. ⚠ debug de develop = capteur Bluetooth, ne lit plus Share ; release = Share.
+- #160 Kotlin intégré AGP 9 + nouveau DSL fusionnée (9ee638b) : plugin `org.jetbrains.kotlin.android` retiré des 8 modules, `builtInKotlin`/`newDsl` retirés ; blocs `kotlin { compilerOptions }` acceptés. 252 tests verts, release compile. Options `android.r8.*` non touchées.
+- #161 textes juridiques finaux fusionnée (dbeec81) : CGU (14 articles), confidentialité, avertissement médical, notice ; `docs/legal/terms-of-use.md` nouveau ; `docs/legal/*.md` = mêmes mots que l'appli (générés par `scratchpad/tools/legal_md.py`). Éditeur `[Nom de l’éditeur]`, contact `[adresse e-mail de contact]` : **placeholders volontaires** (adresse dédiée à créer par l'utilisateur ; ne jamais mettre le nom réel dans le dépôt). Relecture par une avocate, via l'utilisateur, avant toute diffusion ; aucune note à joindre.
+- **Dépôt GitHub passé en privé.** Conséquence : protections de branche (`main`) et rulesets plus appliquées (compte gratuit) → toujours passer par une PR quand même. Actions limitées à 2 000 min/mois.
+- Commits de ce dépôt : `git config user.email` = adresse noreply GitHub (config locale du dépôt). Fusions GitHub : squash/rebase inscrivent l'adresse par défaut du compte (perso) comme auteur ou committer tant que l'utilisateur n'a pas coché « Keep my email addresses private » (Settings › Emails) ; pour 1 commit, préférer `--rebase` (auteur = noreply).
+- Branches supprimées : feat/bloc-ble-bluetooth-first, qa/bloc-c-hardware-smoke-ps51, chore/bloc-agp9-builtin-kotlin, docs/bloc-legal-final-texts (`git branch -d` tant que la réf distante existe ; `-D` bloqué par le garde-fou).
 **Bilan 2026-12-05 (fait)** : logcat main visible seulement 22:27 → 01:07 (tampon 16 Mo plein, début de soirée perdu). Sur cette fenêtre : 33 lectures G7 seq 1504→1536 sans trou ni saut, toutes à 5 min, 33 acks montre (~0,5 s), 0 crash, 0 warning appli. Pour un test long : `adb logcat -G 64M` ou filtrer dans un fichier. **HI confirmé sur appareil** (hyper jusqu'à ~23 h, montre affichait « HI », toutes les lectures passées) → valeur > 400 ramenée à 400 fonctionne. Couverture de la soirée jugée bonne par l'utilisateur. 2 messages `state=0x02 inRange=false ageS=3409` à 23:37 = probable ancien HI renvoyé, ignorés sans perte. Journal passé à 64 Mo le 2026-12-05 (perdu au redémarrage).
 **Test de ce soir** : l'utilisateur sort avec téléphone + montre (appli debug, envoi auto activé). Mémoire de log du téléphone agrandie à 16 Mo (`adb logcat -G 16M`, perdu au redémarrage). **Au retour, l'utilisateur dira « bilan »** → lire `adb logcat -d` (tags `GFW.G7Companion`, `WG7.PhoneSyncEngine`, `WG7.PhoneWearRefresh`, FATAL) : nombre de lectures (`reading seq=`), `SuccessNewReading`, `watch_ack_received`, trous > 5 min, crashes.
-1. **PR #157 : gatekeeper = No-Go** (verdict seul, pas de fusion). Manque : (a) scénarios synchro S1–S3 sur appareil (K4, PR touche `mobile/sync`) ; (b) soak : décider relance 8 h sur ce build ou clôture C.7 (interrompu le 2026-12-04) — la sortie de ce soir compte comme test réel ; (c) scripts QA Windows (reporté par l'utilisateur, branche `qa/` à part) : `hardware-smoke.ps1` illisible en PowerShell 5.1 (tirets cadratins, UTF-8 sans BOM → remplacer par tirets simples), `stability-gate.ps1` : appel à `verify_ci.sh` en échec (cause à lire), `verify_ci.sh` : `python3` = alias Microsoft Store sous Windows.
-2. **Kotlin intégré AGP 9** (`builtInKotlin` + `newDsl`, retirer `org.jetbrains.kotlin.android` des 8 modules), puis options R8 avec test release sur appareil : après fusion de #157.
+1. **Scripts QA Windows restants** (branche `qa/`) : `stability-gate.ps1` : appel à `verify_ci.sh` en échec (cause à lire) ; `verify_ci.sh` : `python3` = alias Microsoft Store sous Windows. Soak C.7 : décider relance 8 h ou clôture (la sortie du 2026-12-04 soir compte comme test réel).
+2. **Options R8** (`android.r8.*`) avec test release sur appareil : installer la release remplace l'appli debug Bluetooth utilisée au quotidien (release = Share) → à planifier avec l'utilisateur.
 3. **`docs/guide/user.md` FAIT (2026-12-03, 7b77dda sur #157)** : mis sur #157 et pas sur une branche `docs/`, car le parcours décrit n'existe que dans #157. Debug (capteur simulé) et release (Share) décrits côte à côte ; ancre `#dexcom-share-unavailable` gardée (citée par dexcom.md). Mot de passe en anglais évité dans le texte (hook pre-commit). À relire par l'utilisateur.
 4. **Mode sombre FAIT** (Clair | Sombre, Clair par défaut, pas d'Auto, commits 4e78b0e, 22718f2).
 5. **Ménage par l'utilisateur** (garde-fou `git branch -D` interdit à l'agent) : `archive/docs-widget-g7`, `backup/main-before-push-recovery-20261007`, `backup/main-direct-sensor-plan-20261126`. Anciennes copies **supprimées le 2026-12-03** (rien d'unique, vérifié) : dossier WSL `.old-20261203` et contenu de la copie Windows (`settings.local.json` + références AGP 9 recopiés avant) ; reste le dossier Windows vide, verrouillé par un processus.
 6. Avant release, sur appareil : réglages Dexcom rechargés après mise à jour et reboot (#137) ; OCR montre après téléchargement du modèle Play Services ; logs `poll` sur 1 h ; arrêt FGS 6 h Android 15 puis reprise alarme/WorkManager ; ombres des cartes (invisibles en Robolectric). (OCR montre supprimé le 2026-12-04 : plus à tester.)
 8. Commentaire obsolète `WearEmbeddedApkRepository.kt:37` (parle du FileProvider supprimé) ; module `feature/watch-install` sans aucun test.
-7. Textes légaux in-app = brouillons « à faire relire » avant de les reporter dans `docs/legal/`.
+7. Textes légaux : finaux (#161), en attente du retour de l'avocate ; remplacer `[Nom de l’éditeur]` / `[adresse e-mail de contact]` seulement sur instruction de l'utilisateur (jamais le nom réel sur GitHub).
 
 ## Pièges connus
 - WSL depuis Windows : Git Bash réécrit les chemins `/home/...` (`MSYS` path conversion) ; PowerShell + `wsl.exe -- bash -c '…'` casse les guillemets → écrire un script et le lancer par `wsl.exe -d Ubuntu -- bash /mnt/c/.../script.sh`.
@@ -161,7 +168,7 @@ _État au 2026-12-04 soir (Windows, `C:\Dev\Glucose-For-Watch`). Un point à la 
 - Publication d'artifact refusée par le mode auto (« Unsanctioned Communication ») si une image montre une donnée de santé (ex. rythme cardiaque sur un cadran) : masquer la donnée, puis republier.
 - Publication d'artifact « blocked by a Read permission rule » avec le chemin court `C:/Users/UTILIS~1/...` : utiliser le chemin long `C:/Users/Utilisateur/AppData/Local/Temp/...` (lire l'artefact entier avant de republier).
 - Voir les rendus : Claude in Chrome (activé via `/chrome`) pour le canvas claude.ai ; `AppPreviewExporterTest` (Robolectric → `mobile/build/app-previews/*.png`) pour l'appli réelle, sans appareil.
-- `main` protégée : PR obligatoire, push direct refusé. Ce qui est fusionné sur `main` doit revenir sur `develop/integration` (back-merge), sinon dérive.
+- `main` : protection plus appliquée depuis le passage en privé (2026-12-05, compte gratuit) → ne jamais pousser directement, toujours une PR. Ce qui est fusionné sur `main` doit revenir sur `develop/integration` (back-merge), sinon dérive.
 - `core.autocrlf=true` : `.gitattributes` force LF pour `.claude/**` — un SKILL.md en CRLF n'est pas lu par Claude Code (`--lint` le signale).
 - PowerShell 5.1 + `git commit -m` / `gh --body` avec guillemets internes : arguments cassés → passer par `-F` / `--body-file` (fichier UTF-8 **sans BOM**, sinon BOM dans le titre du commit).
 - `installGlucoseForWatchDebug` casse avec le cache de configuration (`rootProject` lu dans `doLast`) → lancer avec `--no-configuration-cache` (correctif du `build.gradle.kts` racine non fait). `adb` hors PATH Windows : `$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe`.
