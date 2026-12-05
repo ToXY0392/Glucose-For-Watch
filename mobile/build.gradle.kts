@@ -31,6 +31,19 @@ android {
         buildConfigField("String", "DEXCOM_SHARE_APPLICATION_ID", "\"$dexcomShareApplicationId\"")
     }
 
+    signingConfigs {
+        // Project release key, kept outside the repository (see docs/dev/setup.md). Without it
+        // (CI, other machines) release builds fall back to the debug key.
+        providers.gradleProperty("gfwReleaseStoreFile").orNull?.let { keystore ->
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = providers.gradleProperty("gfwReleaseStorePassword").get()
+                keyAlias = providers.gradleProperty("gfwReleaseKeyAlias").get()
+                keyPassword = providers.gradleProperty("gfwReleaseKeyPassword").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -39,8 +52,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Local ProGuard/Doze validation only — no production keystore yet.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 

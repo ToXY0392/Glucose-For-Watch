@@ -65,9 +65,34 @@ List devices: `adb devices -l`.
 
 ### PC sideload (current distribution scope)
 
-The project supports personal sideloading only; it is not a Play Store release. The latest published version is v0.6.0. Version 1.0.0 is not published yet. The license permits personal installation of official APKs published by the copyright holder on this GitHub repository; it does not permit third-party redistribution.
+The project supports personal sideloading only; it is not a Play Store release. The license permits personal installation of official APKs published by the copyright holder on this GitHub repository; it does not permit third-party redistribution.
 
-Official APKs use the Android debug signing key. Android updates require the same signing certificate as the installed app. Keep the owner's debug keystore backed up privately and do not commit or publish the keystore itself. If a future APK uses a different key, Android will reject it as an update; uninstalling first removes local app data.
+#### Release signing key
+
+Release builds of `mobile` and `wear` are signed with the project release key when these Gradle properties are set; otherwise (CI, other machines) they fall back to the debug key. Phone and watch must be signed with the same key for the Wear Data Layer.
+
+Generate the key once, **outside the repository** (Windows, Android Studio JBR):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.android-keys"
+& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
+  -keystore "$env:USERPROFILE\.android-keys\glucose-for-watch-release.jks" -storetype PKCS12 `
+  -alias glucoseforwatch -keyalg RSA -keysize 4096 -validity 10000 `
+  -dname "CN=Glucose For Watch, O=Glucose For Watch"
+```
+
+`keytool` asks twice for the keystore secret you choose. Then add to your **personal** `%USERPROFILE%\.gradle\gradle.properties` (never to the repository's `gradle.properties`):
+
+```properties
+gfwReleaseStoreFile=C:/Users/<you>/.android-keys/glucose-for-watch-release.jks
+gfwReleaseStorePassword=<keystore secret>
+gfwReleaseKeyAlias=glucoseforwatch
+gfwReleaseKeyPassword=<keystore secret>
+```
+
+Back up the `.jks` file and its secret somewhere safe (outside this PC). If they are lost, no future APK can update the installed app: users must uninstall it, which erases its local data. Never commit or publish the keystore or its secret.
+
+Android updates require the same signing certificate as the installed app. Switching from a debug-signed APK to a release-key APK requires uninstalling first, which removes local app data.
 
 ```powershell
 # Optional: remove legacy package IDs
