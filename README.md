@@ -103,7 +103,7 @@ sdk.dir=/path/to/Android/sdk
 | ⌚ Watch | `wear/build/outputs/apk/debug/wear-debug.apk` |
 
 > [!NOTE]
-> The **debug** build is the Bluetooth-first app described here. The **release** build still reads Dexcom Share only and has no guided watch setup.
+> Debug and release builds are the same app. The **release** build (`:mobile:assembleRelease`, which embeds the release watch APK) is optimized with R8 and not debuggable.
 
 More commands in the [developer setup guide](docs/dev/setup.md).
 
