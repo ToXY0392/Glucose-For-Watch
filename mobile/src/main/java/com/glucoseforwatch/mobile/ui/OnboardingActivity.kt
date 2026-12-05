@@ -17,12 +17,10 @@ import androidx.lifecycle.lifecycleScope
 import com.glucoseforwatch.feature.watchinstall.WearDirectAdbInstaller
 import com.glucoseforwatch.feature.watchinstall.WearEmbeddedApkRepository
 import com.glucoseforwatch.mobile.MainActivity
-import com.glucoseforwatch.mobile.BuildConfig
 import com.glucoseforwatch.mobile.ble.CompanionSensorLink
 import com.glucoseforwatch.mobile.ble.G7CompanionListener
 import com.glucoseforwatch.mobile.ble.SensorLink
 import com.glucoseforwatch.mobile.ble.SensorLinkState
-import com.glucoseforwatch.mobile.ble.SimulatedSensorLink
 import com.glucoseforwatch.mobile.settings.LaunchStateStore
 import com.glucoseforwatch.mobile.settings.LegalConsentStore
 import com.glucoseforwatch.mobile.ui.compose.OnboardingActions
@@ -50,10 +48,8 @@ class OnboardingActivity : ComponentActivity() {
     private var configureJob: Job? = null
     private var searchJob: Job? = null
 
-    // Debug: real sensor in companion mode (same as the home). Release keeps the simulation.
-    private val sensorLink: SensorLink by lazy {
-        if (BuildConfig.DEBUG) CompanionSensorLink.create(this) else SimulatedSensorLink(SimulatedSensorLink.Scenario.CONNECTED)
-    }
+    // Real sensor in companion mode (same as the home).
+    private val sensorLink: SensorLink by lazy { CompanionSensorLink.create(this) }
 
     /** Listens while the search screen is shown: the sensor appears when the Dexcom app connects (≤ 5 min). */
     private val sensorListener by lazy { G7CompanionListener(this) {} }
@@ -264,19 +260,19 @@ class OnboardingActivity : ComponentActivity() {
 
     override fun onDestroy() {
         stopWatchDiscovery()
-        if (BuildConfig.DEBUG) sensorListener.stop()
+        sensorListener.stop()
         super.onDestroy()
     }
 
     private fun stopSearch() {
         searchJob?.cancel()
-        if (BuildConfig.DEBUG) sensorListener.stop()
+        sensorListener.stop()
     }
 
     /** Waits until the sensor link names a sensor, then shows it. */
     private fun startSearch() {
         searchJob?.cancel()
-        if (BuildConfig.DEBUG) sensorListener.start()
+        sensorListener.start()
         searchJob =
             lifecycleScope.launch {
                 while (true) {
@@ -292,7 +288,7 @@ class OnboardingActivity : ComponentActivity() {
                         sensorTitle = BleHomeStateMapper.sensorTitle(name),
                         sensorSerial = name,
                     )
-                    if (BuildConfig.DEBUG) sensorListener.stop()
+                    sensorListener.stop()
                     break
                 }
             }

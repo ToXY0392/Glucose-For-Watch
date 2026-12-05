@@ -9,19 +9,16 @@ import com.glucoseforwatch.mobile.ble.CompanionSensorLink
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 
 /**
- * Creates the [PhoneGlucoseSource]: in debug, real Bluetooth sensor (companion mode) with Dexcom Share
- * as fallback when an account is set; otherwise Dexcom Share.
+ * Creates the [PhoneGlucoseSource]: real Bluetooth sensor (companion mode), with Dexcom Share
+ * as fallback when an account is set.
  */
 object PhoneGlucoseSourceFactory {
     const val SHARE_SOURCE_NAME = "dexcom-share"
 
     fun create(context: Context): PhoneGlucoseSource {
-        if (BuildConfig.DEBUG) {
-            val sensor = SensorLinkGlucoseSource(CompanionSensorLink.create(context))
-            val share = runCatching { createShare(context) }.getOrNull() ?: return sensor
-            return FallbackGlucoseSource(sensor, share)
-        }
-        return createShare(context)
+        val sensor = SensorLinkGlucoseSource(CompanionSensorLink.create(context))
+        val share = runCatching { createShare(context) }.getOrNull() ?: return sensor
+        return FallbackGlucoseSource(sensor, share)
     }
 
     private fun createShare(context: Context): PhoneGlucoseSource {

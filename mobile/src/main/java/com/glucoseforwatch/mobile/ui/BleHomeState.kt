@@ -4,7 +4,6 @@ import android.content.Context
 import com.glucoseforwatch.core.model.GlucoseFreshness
 import com.glucoseforwatch.core.model.GlucoseReading
 import com.glucoseforwatch.feature.sync.SyncStatusRepository
-import com.glucoseforwatch.mobile.BuildConfig
 import com.glucoseforwatch.mobile.ble.SensorLink
 import com.glucoseforwatch.mobile.ble.SensorLinkState
 import com.glucoseforwatch.mobile.data.PhoneGlucoseSourceFactory
@@ -135,7 +134,7 @@ object BleHomeStateLoader {
             watchPushPending = pushPending,
             nowEpochMs = System.currentTimeMillis(),
             shareReadingTimestampEpochMs = syncStatus.lastReadingTimestampEpochMs
-                .takeIf { BuildConfig.DEBUG && syncStatus.lastSourceName == PhoneGlucoseSourceFactory.SHARE_SOURCE_NAME && it > 0L },
+                .takeIf { syncStatus.lastSourceName == PhoneGlucoseSourceFactory.SHARE_SOURCE_NAME && it > 0L },
         )
     }
 }
