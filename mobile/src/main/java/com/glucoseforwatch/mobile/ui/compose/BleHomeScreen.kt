@@ -20,6 +20,12 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,6 +47,7 @@ import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
 import com.glucoseforwatch.mobile.ui.theme.DarkBleColors
 import com.glucoseforwatch.mobile.ui.theme.LocalBleColors
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /** Battery level under which the watch battery turns red (validated mockup). */
@@ -66,15 +73,18 @@ fun BleHomeScreen(
     motionEnabled: Boolean = true,
     watchCardOpenAtStart: Boolean = false,
 ) {
+    val motion = rememberHomeMotion(motionEnabled)
     Box(Modifier.fillMaxSize()) {
         BleBackground()
+        // Hidden under the drawer: the home stops its loops (rings, beat) so only the drawer animates.
+        MotionScope(motion && !drawerVisible) {
         Scaffold(
             containerColor = Color.Transparent,
             snackbarHost = { SnackbarHost(snackbarHostState) },
         ) { padding ->
             Column(Modifier.fillMaxSize().padding(padding)) {
                 Box(
-                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
+                    modifier = Modifier.fillMaxWidth().enter(0, Entrance.DROP).padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     GlassIconBubble(
@@ -84,7 +94,7 @@ fun BleHomeScreen(
                         tint = BlePalette.InkSecondary,
                         modifier = Modifier.align(Alignment.CenterStart),
                     )
-                    Text("Glucose For Watch", style = TextStyle(fontSize = 22.sp, lineHeight = 28.sp), color = BlePalette.Ink)
+                    Wordmark(22.sp)
                 }
                 if (state == null) {
                     Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -103,9 +113,10 @@ fun BleHomeScreen(
                     text = "Glucose For Watch · version $versionName",
                     style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center),
                     color = BlePalette.InkSecondary,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp),
+                    modifier = Modifier.fillMaxWidth().enter(500).padding(top = 8.dp, bottom = 24.dp),
                 )
             }
+        }
         }
         SettingsDrawer(
             visible = drawerVisible,
@@ -120,6 +131,7 @@ fun BleHomeScreen(
 @Composable
 private fun ColumnScope.WatchCard(state: BleHomeUiState, syncEnabled: Boolean, onSyncClick: () -> Unit) {
     DeviceCard(
+        delayMs = 120,
         icon = if (state.watchOk) R.drawable.ic_watch_24 else R.drawable.ic_watch_off_24,
         ok = state.watchOk,
         label = "Montre",
@@ -128,20 +140,14 @@ private fun ColumnScope.WatchCard(state: BleHomeUiState, syncEnabled: Boolean, o
         status = state.watchStatus,
     ) {
         state.watchBatteryPercent?.let { BatteryChip(it) }
-        if (state.watchConnected) {
-            WhiteActionButton(
-                text = "Tester l’envoi",
-                onClick = onSyncClick,
-                enabled = syncEnabled,
-                icon = R.drawable.ic_send_24,
-            )
-        }
+        if (state.watchConnected) SyncButton(syncEnabled, onSyncClick)
     }
 }
 
 @Composable
 private fun ColumnScope.SensorCard(state: BleHomeUiState, onSensorActionClick: (BleSensorAction) -> Unit) {
     DeviceCard(
+        delayMs = 240,
         icon = when (state.sensorIcon) {
             BleSensorIcon.SENSOR -> R.drawable.ic_sensors_24
             BleSensorIcon.SENSOR_OFF -> R.drawable.ic_sensors_off_24
@@ -170,6 +176,7 @@ private fun ColumnScope.SensorCard(state: BleHomeUiState, onSensorActionClick: (
 /** Card stretched to its share of the height, content centered, state icon top-right. */
 @Composable
 private fun ColumnScope.DeviceCard(
+    delayMs: Int,
     @DrawableRes icon: Int,
     ok: Boolean,
     label: String,
@@ -178,20 +185,36 @@ private fun ColumnScope.DeviceCard(
     status: String,
     extra: @Composable ColumnScope.() -> Unit,
 ) {
-    WhiteGlassCard(Modifier.weight(1f).fillMaxWidth()) {
-        Icon(
-            painter = painterResource(if (ok) R.drawable.ic_check_circle_24 else R.drawable.ic_error_24),
-            contentDescription = if (ok) "OK" else "Problème",
-            tint = BlePalette.Ink,
-            modifier = Modifier.align(Alignment.TopEnd).padding(20.dp).size(24.dp),
-        )
+    WhiteGlassCard(Modifier.weight(1f).fillMaxWidth().enter(delayMs)) {
+        // key: a state change pops the new icon in again.
+        key(ok) {
+            Icon(
+                painter = painterResource(if (ok) R.drawable.ic_check_circle_24 else R.drawable.ic_error_24),
+                contentDescription = if (ok) "OK" else "Problème",
+                tint = if (ok) BlePalette.Connected else BlePalette.Disconnected,
+                modifier =
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(20.dp)
+                        .enter(delayMs + 350, Entrance.POP)
+                        .then(if (ok) Modifier else Modifier.beat())
+                        .size(24.dp),
+            )
+        }
         Column(
             modifier = Modifier.fillMaxSize().padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            StatusPastille(icon = icon, connected = ok)
+            PulsingBox(
+                ringColor = if (ok) BlePalette.Connected else BlePalette.Disconnected,
+                periodMs = if (ok) 2_800 else 1_400,
+                size = 72.dp,
+            ) {
+                StatusPastille(icon = icon, connected = ok, modifier = Modifier.enter(delayMs + 200, Entrance.POP))
+            }
             Column(
+                modifier = Modifier.enter(delayMs + 300),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -210,9 +233,41 @@ private fun ColumnScope.DeviceCard(
                     color = BlePalette.InkSecondary,
                 )
             }
-            extra()
+            Column(
+                modifier = Modifier.enter(delayMs + 420),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                content = extra,
+            )
         }
     }
+}
+
+/** How long the green check stays on the Sync button after a sync. */
+private const val SYNC_DONE_MS = 1_600L
+
+/** « Sync »: the icon turns while the sync runs, then a green check for a moment. */
+@Composable
+private fun SyncButton(enabled: Boolean, onClick: () -> Unit) {
+    val busy = !enabled
+    var done by remember { mutableStateOf(false) }
+    var wasBusy by remember { mutableStateOf(busy) }
+    LaunchedEffect(busy) {
+        if (wasBusy && !busy) {
+            done = true
+            delay(SYNC_DONE_MS)
+            done = false
+        }
+        wasBusy = busy
+    }
+    WhiteActionButton(
+        text = "Sync",
+        onClick = onClick,
+        enabled = enabled,
+        icon = if (done) R.drawable.ic_check_circle_24 else R.drawable.ic_refresh_24,
+        iconTint = if (done) BlePalette.Connected else null,
+        iconModifier = Modifier.spinning(busy),
+    )
 }
 
 /** Dexcom Share stands in for the sensor (mockup seq 136): green cloud and the reading age. */

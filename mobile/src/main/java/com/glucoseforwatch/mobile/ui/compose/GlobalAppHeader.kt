@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.glucoseforwatch.mobile.R
 
 private val GlobalAppHeaderLogoSize = 48.dp
@@ -71,11 +72,7 @@ fun GlobalAppHeader(
                         .weight(1f, fill = false),
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+                Wordmark(22.sp)
                 Text(
                     text = stringResource(R.string.home_brand_tagline),
                     style =

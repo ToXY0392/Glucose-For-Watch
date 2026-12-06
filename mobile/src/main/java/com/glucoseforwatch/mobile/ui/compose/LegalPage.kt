@@ -92,7 +92,7 @@ fun LegalPageScreen(
 private val BodyStyle = TextStyle(fontSize = 14.sp, lineHeight = 21.sp)
 
 @Composable
-private fun SectionCard(section: LegalSection) {
+internal fun SectionCard(section: LegalSection) {
     WhiteGlassCard(Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp),

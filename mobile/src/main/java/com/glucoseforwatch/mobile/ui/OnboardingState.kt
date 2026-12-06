@@ -17,13 +17,20 @@ enum class OnboardingStep(val stepLabel: String?) {
     SHARE_ACCOUNT("Facultatif"),
 }
 
-/** Pure navigation of the first-launch flow. [reconfigure]: opened from the drawer, watch part only. */
+/**
+ * Pure navigation of the first-launch flow. [reconfigure]: opened from the drawer, watch part only.
+ * [changeSensor]: opened from the drawer Capteur card, sensor search only.
+ */
 object OnboardingFlow {
-    fun start(reconfigure: Boolean): OnboardingStep =
-        if (reconfigure) OnboardingStep.CHOOSE_WATCH else OnboardingStep.WELCOME
+    fun start(reconfigure: Boolean, changeSensor: Boolean = false): OnboardingStep =
+        when {
+            changeSensor -> OnboardingStep.SEARCHING
+            reconfigure -> OnboardingStep.CHOOSE_WATCH
+            else -> OnboardingStep.WELCOME
+        }
 
     /** Step shown by Retour, or null when Retour leaves the flow. */
-    fun back(step: OnboardingStep, reconfigure: Boolean): OnboardingStep? =
+    fun back(step: OnboardingStep, reconfigure: Boolean, changeSensor: Boolean = false): OnboardingStep? =
         when (step) {
             OnboardingStep.WELCOME -> null
             OnboardingStep.CHOOSE_WATCH -> if (reconfigure) null else OnboardingStep.WELCOME
@@ -33,7 +40,7 @@ object OnboardingFlow {
             OnboardingStep.CONFIGURING -> OnboardingStep.READ_CODE
             OnboardingStep.WATCH_DONE -> OnboardingStep.READ_CODE
             OnboardingStep.BLUETOOTH_PERMISSION -> OnboardingStep.WATCH_DONE
-            OnboardingStep.SEARCHING -> OnboardingStep.BLUETOOTH_PERMISSION
+            OnboardingStep.SEARCHING -> if (changeSensor) null else OnboardingStep.BLUETOOTH_PERMISSION
             OnboardingStep.SENSOR_FOUND -> OnboardingStep.SEARCHING
             OnboardingStep.SHARE_ACCOUNT -> OnboardingStep.SENSOR_FOUND
         }
@@ -52,6 +59,8 @@ data class OnboardingUiState(
     val step: OnboardingStep,
     val understood: Boolean = false,
     val accepted: Boolean = false,
+    /** Privacy policy read to the end and acknowledged (Welcome reader sheet). */
+    val privacyRead: Boolean = false,
     val watches: List<ConnectedWatchNode> = emptyList(),
     val selectedWatchId: String = "",
     val code: String = "",
@@ -66,7 +75,7 @@ data class OnboardingUiState(
     val sensorSerial: String = "",
 ) {
     val canStart: Boolean
-        get() = understood && accepted
+        get() = understood && accepted && privacyRead
 }
 
 /** Checked pairing input, ready for pair then install. */

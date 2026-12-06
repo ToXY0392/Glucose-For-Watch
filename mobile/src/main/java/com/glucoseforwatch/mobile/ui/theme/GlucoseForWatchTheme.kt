@@ -9,6 +9,7 @@ fun GlucoseForWatchTheme(dark: Boolean = false, content: @Composable () -> Unit)
     MaterialTheme(
         colorScheme = if (dark) ToxyPhoneDarkColorScheme else ToxyPhoneColorScheme,
         typography = GfwTypography,
-        content = content,
-    )
+    ) {
+        NoTouchHighlight(content)
+    }
 }

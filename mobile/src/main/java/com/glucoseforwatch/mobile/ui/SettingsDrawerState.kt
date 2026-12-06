@@ -3,6 +3,7 @@ package com.glucoseforwatch.mobile.ui
 import android.content.Context
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
 import com.glucoseforwatch.mobile.battery.BatteryOptimizationHelper
+import com.glucoseforwatch.mobile.ble.CompanionSensorStore
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.settings.DisplaySettingsStore
@@ -11,7 +12,7 @@ import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Settings drawer (validated mockup v100 + dark seq 122): Montre, Unité, Apparence, Arrière-plan, Dexcom Share, À propos. */
+/** Settings drawer (validated mockup v100 + dark seq 122, seq 277 order): Capteur, Montre, Unité, Arrière-plan, Apparence, Dexcom Share, À propos. */
 data class SettingsDrawerUiState(
     val watches: List<ConnectedWatchNode>,
     val selectedWatchId: String,
@@ -23,7 +24,12 @@ data class SettingsDrawerUiState(
     val batteryUnrestricted: Boolean,
     val dexcomConnected: Boolean,
     val dexcomUsername: String,
+    /** Sensor in use (companion mode), null before the Dexcom app connected to one. */
+    val sensorName: String? = null,
 ) {
+    val sensorSummary: String
+        get() = sensorName?.let { "${BleHomeStateMapper.sensorTitle(it)} · N° $it" } ?: "Aucun capteur"
+
     val unitLabel: String
         get() = if (unit == GlucoseDisplayUnit.MMOL_L) "mmol/L" else "mg/dL"
 
@@ -47,6 +53,7 @@ data class SettingsDrawerUiState(
             batteryUnrestricted: Boolean,
             dexcomUsername: String,
             dexcomConfigured: Boolean,
+            sensorName: String? = null,
         ) = SettingsDrawerUiState(
             watches = watches,
             selectedWatchId = selectedWatchId,
@@ -58,6 +65,7 @@ data class SettingsDrawerUiState(
             batteryUnrestricted = batteryUnrestricted,
             dexcomConnected = dexcomConfigured,
             dexcomUsername = if (dexcomConfigured) dexcomUsername else "",
+            sensorName = sensorName,
         )
     }
 }
@@ -79,6 +87,7 @@ object SettingsDrawerStateLoader {
             batteryUnrestricted = BatteryOptimizationHelper(appContext).loadStatus().isProtectedFromOptimization,
             dexcomUsername = dexcom.username,
             dexcomConfigured = dexcom.isConfigured(),
+            sensorName = CompanionSensorStore(appContext).load().sensorName,
         )
     }
 }

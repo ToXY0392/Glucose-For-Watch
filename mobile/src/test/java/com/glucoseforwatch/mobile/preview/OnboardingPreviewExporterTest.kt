@@ -36,8 +36,7 @@ class OnboardingPreviewExporterTest {
         onBack = {},
         onUnderstoodChange = {},
         onAcceptedChange = {},
-        onOpenTerms = {},
-        onOpenPrivacy = {},
+        onPrivacyReadChange = {},
         onStart = {},
         onSelectWatch = {},
         onWatchChosen = {},
@@ -55,7 +54,7 @@ class OnboardingPreviewExporterTest {
     )
 
     @Test
-    fun welcome() = export("onboarding-1-welcome", OnboardingUiState(OnboardingStep.WELCOME, understood = true, accepted = true))
+    fun welcome() = export("onboarding-1-welcome", OnboardingUiState(OnboardingStep.WELCOME, understood = true, accepted = true, privacyRead = true))
 
     @Test
     fun choose_watch() = export(
@@ -116,7 +115,7 @@ class OnboardingPreviewExporterTest {
         composeView.setContent {
             BleTheme(mode) {
                 MaterialTheme(colorScheme = if (mode == AppearanceMode.DARK) darkColorScheme() else lightColorScheme()) {
-                    OnboardingScreen(state = state, actions = noActions)
+                    OnboardingScreen(state = state, actions = noActions, motionEnabled = false)
                 }
             }
         }

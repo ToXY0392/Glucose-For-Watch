@@ -7,6 +7,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -110,11 +112,15 @@ internal fun WhiteActionButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     @DrawableRes icon: Int? = null,
+    iconTint: Color? = null,
+    iconModifier: Modifier = Modifier,
 ) {
+    val interaction = remember { MutableInteractionSource() }
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.heightIn(min = 44.dp),
+        interactionSource = interaction,
+        modifier = modifier.pressScale(interaction).heightIn(min = 44.dp),
         shape = CircleShape,
         colors =
             ButtonDefaults.buttonColors(
@@ -127,7 +133,12 @@ internal fun WhiteActionButton(
         contentPadding = PaddingValues(horizontal = 24.dp),
     ) {
         if (icon != null) {
-            Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = iconTint ?: LocalContentColor.current,
+                modifier = iconModifier.size(18.dp),
+            )
             Spacer(Modifier.size(8.dp))
         }
         Text(text, style = ButtonLabelStyle)
@@ -143,10 +154,13 @@ internal fun GlassIconBubble(
     modifier: Modifier = Modifier,
     tint: Color = BlePalette.Ink,
 ) {
+    val interaction = remember { MutableInteractionSource() }
     IconButton(
         onClick = onClick,
+        interactionSource = interaction,
         modifier =
             modifier
+                .pressScale(interaction)
                 .size(48.dp)
                 .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
                 .background(BlePalette.Glass, CircleShape)
