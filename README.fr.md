@@ -22,13 +22,7 @@ dans une tuile et dans les complications du cadran.
 
 <br>
 
-<img alt="Écran de bienvenue" src="docs/assets/screenshots/welcome.png" width="150">&nbsp;
-<img alt="Configuration de la montre : code d’association" src="docs/assets/screenshots/watch-setup.png" width="150">&nbsp;
-<img alt="Accueil : montre et capteur connectés" src="docs/assets/screenshots/home.png" width="150">&nbsp;
-<img alt="Accueil en mode sombre" src="docs/assets/screenshots/home-dark.png" width="150">&nbsp;
-<img alt="Tiroir des réglages" src="docs/assets/screenshots/settings.png" width="150">
-
-<sub>Bienvenue · Configuration de la montre · Accueil · Mode sombre · Réglages</sub>
+<img alt="Écrans de l’appli téléphone : bienvenue, configuration de la montre, accueil, réglages et mode sombre" src="docs/assets/screenshots/showcase-fr.png" width="100%">
 
 </div>
 
