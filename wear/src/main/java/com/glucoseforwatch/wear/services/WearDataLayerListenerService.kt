@@ -85,7 +85,8 @@ class WearDataLayerListenerService : WearableListenerService() {
                 val map = DataMapItem.fromDataItem(item).dataMap
                 if (!isForThisWatch(map.getString(GlucoseKeys.TARGET_NODE_ID).orEmpty())) continue
                 val status = map.getString(GlucoseKeys.REFRESH_STATUS).orEmpty()
-                val message = map.getString(GlucoseKeys.REFRESH_MESSAGE).orEmpty()
+                // Shown on the tile and kept in prefs: bounded, whatever the phone sends.
+                val message = map.getString(GlucoseKeys.REFRESH_MESSAGE).orEmpty().take(MAX_STATUS_TEXT_LENGTH)
                 when (status) {
                     GlucoseKeys.REFRESH_IN_PROGRESS -> {
                         cache.markRefreshPending(message)
@@ -187,6 +188,9 @@ class WearDataLayerListenerService : WearableListenerService() {
 
     companion object {
         private const val TAG = "WG7.WearDataLayer"
+
+        /** Real status texts are a few words; anything longer is cut. */
+        private const val MAX_STATUS_TEXT_LENGTH = 200
 
         @Volatile
         private var cachedLocalNodeId: String? = null
