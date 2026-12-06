@@ -49,13 +49,10 @@ L’appli téléphone n’affiche pas la glycémie : elle montre si la montre et
 
 ## Fonctionnement
 
-```mermaid
-flowchart LR
-    S["🩸 Dexcom G7<br/>(Bluetooth)"] -->|"mode compagnon,<br/>environ toutes les 5 min"| P["📱 Appli téléphone<br/>moteur de synchro"]
-    D["☁️ Dexcom Share<br/>(facultatif)"] -.->|"secours"| P
-    P -->|"/glucose/latest"| W["⌚ Appli Wear OS<br/>tuile · complications"]
-    W -.->|"/glucose/watch/ack"| P
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-fr-dark.svg">
+  <img alt="Le Dexcom G7 envoie ses lectures en Bluetooth à l’appli téléphone, qui les envoie à la montre Wear OS et reçoit un accusé de réception ; Dexcom Share sert de secours facultatif." src="docs/assets/brand/how-it-works-fr-light.svg" width="100%">
+</picture>
 
 Plus de détails dans le [guide d’architecture](docs/dev/architecture.md) (en anglais).
 

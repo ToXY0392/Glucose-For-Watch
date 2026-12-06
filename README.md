@@ -49,13 +49,10 @@ The phone app does not show glucose: it shows whether the watch and the sensor a
 
 ## How it works
 
-```mermaid
-flowchart LR
-    S["🩸 Dexcom G7<br/>(Bluetooth)"] -->|"companion mode,<br/>about every 5 min"| P["📱 Phone app<br/>sync engine"]
-    D["☁️ Dexcom Share<br/>(optional)"] -.->|"fallback"| P
-    P -->|"/glucose/latest"| W["⌚ Wear OS app<br/>tile · complications"]
-    W -.->|"/glucose/watch/ack"| P
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-dark.svg">
+  <img alt="Dexcom G7 sends readings over Bluetooth to the phone app, which sends them to the Wear OS watch and gets a receipt back; Dexcom Share is an optional fallback." src="docs/assets/brand/how-it-works-light.svg" width="100%">
+</picture>
 
 More in the [architecture guide](docs/dev/architecture.md).
 
