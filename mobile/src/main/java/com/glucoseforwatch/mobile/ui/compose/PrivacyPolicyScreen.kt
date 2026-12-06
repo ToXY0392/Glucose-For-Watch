@@ -11,14 +11,14 @@ fun PrivacyPolicyScreen(
 ) {
     LegalPageScreen(
         title = "Politique de confidentialité",
-        sections = SECTIONS,
+        sections = PRIVACY_SECTIONS,
         footnote = "Version du 5 décembre 2026.",
         onBack = onBackClick,
         modifier = modifier,
     )
 }
 
-private val SECTIONS =
+internal val PRIVACY_SECTIONS =
     listOf(
         LegalSection(
             heading = "En bref",

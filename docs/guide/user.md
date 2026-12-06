@@ -18,10 +18,18 @@ optional fallback when an account is set.
   credentials (not the patient app login unless Share is configured), US or
   outside-US region.
 
+## Opening the app
+
+A short animated intro (logo, name) plays when the app starts, then fades into
+the home screen. Tap to skip it. Coming back to an app still open in the recent
+apps does not replay it; it plays again after the app was closed (swiped away).
+
 ## First launch
 
-1. **Welcome**: read the warning, tick *I understand* and accept the terms of use
-   and privacy policy, then **Start**.
+1. **Welcome**: read the warning and tap *I understand*. Open **Terms of use**
+   and **Privacy policy**: each opens full screen; scroll to the end, then tick
+   *I accept the terms of use* / *I have read the privacy policy*. **Start**
+   unlocks once all three are done.
 2. **Choose my watch**: tap the watch that will receive glucose. If it is not
    listed: watch on, near the phone, Bluetooth on.
 3. **Set up the watch — prepare**: on the watch, enable developer options
@@ -46,11 +54,12 @@ optional fallback when an account is set.
 |---------|---------|
 | ☰ (top left) | Settings drawer |
 | **Watch** card | Watch name, *Connected* / not connected, battery (green ≥ 20 %, red < 20 %) |
-| **Test sending** | Sends the latest reading to the watch now (hidden if the watch is not connected) |
+| **Sync** | Sends the latest reading to the watch now: the icon turns while sending, then a green check (hidden if the watch is not connected) |
 | **Sensor** card | *Dexcom G7* and sensor number, or what to fix: *Turn on Bluetooth*, *Allow* |
 | Bottom line | App version |
 
-Green icon outline = connected, red = needs attention.
+Green icon outline = connected, red = needs attention; the top-right icon is a
+green check or a red warning, and a soft ring pulses around the icon.
 
 ### Settings drawer (☰)
 
@@ -58,11 +67,22 @@ Each card opens and closes; all cards are closed each time the drawer opens.
 
 | Card | Content |
 |------|---------|
+| Sensor | Sensor in use (*Dexcom G7 · No.*), *Change sensor* |
 | Watch | Choose the watch, tile and complication, *Reconfigure the watch* |
 | Glucose unit | mg/dL or mmol/L (closes after choosing) |
 | Background | Automatic sending on/off, battery restriction state, battery settings |
+| Appearance | Light or dark |
 | Dexcom Share | Connected: username (sign-in details hidden), *Log out* · Not connected: *Connect* |
 | About | Medical warning, user notice, terms of use, privacy policy |
+
+### Changing sensor
+
+1. Pair the new sensor in the official Dexcom app first.
+2. ☰ → **Sensor** → **Change sensor**. The old sensor is forgotten for good
+   (even if it is still paired with the phone) and the app searches for the new
+   one; *Continue* returns to the home screen.
+3. The first readings arrive once the sensor has warmed up (about 30 min);
+   until then the watch keeps showing the last reading as stale.
 
 ### Watch tile
 
@@ -76,9 +96,9 @@ Values use **AGP medical colors**: green in range, red low, and yellow/orange
 high. A reading older than 15 min is shown as stale everywhere: dimmed on the
 tile, placeholder on the complication.
 
-The tile has no logo in its scrolling preview. The Wear app launcher icon uses
-the same logo as the phone app; the complication's picker icon also uses that
-logo.
+The tile has no logo in its scrolling preview. The Wear app launcher icon and
+the complication's picker icon still use the previous logo; the phone app uses
+the new G-signal logo.
 
 ### Complication
 
@@ -107,7 +127,7 @@ Keep **Automatic sending** on and the battery **unrestricted**
 
 1. Check the reading time on the watch, and the current value in the official
    Dexcom app.
-2. On the phone, check the **Watch** card: *Connected*? Tap **Test sending**.
+2. On the phone, check the **Watch** card: *Connected*? Tap **Sync**.
 3. Ensure Bluetooth is on and the watch is in range.
 4. For complications only: remove and re-add on the watch face.
 5. Last resort: ☰ → Watch → *Reconfigure the watch*.

@@ -1,6 +1,39 @@
 package com.glucoseforwatch.mobile.ui.compose
 
 import androidx.annotation.DrawableRes
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -34,8 +67,6 @@ import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
@@ -58,16 +89,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.glucoseforwatch.mobile.R
@@ -82,8 +109,7 @@ data class OnboardingActions(
     val onBack: () -> Unit,
     val onUnderstoodChange: (Boolean) -> Unit,
     val onAcceptedChange: (Boolean) -> Unit,
-    val onOpenTerms: () -> Unit,
-    val onOpenPrivacy: () -> Unit,
+    val onPrivacyReadChange: (Boolean) -> Unit,
     val onStart: () -> Unit,
     val onSelectWatch: (ConnectedWatchNode) -> Unit,
     val onWatchChosen: () -> Unit,
@@ -100,9 +126,20 @@ data class OnboardingActions(
     val onSkipDexcom: () -> Unit,
 )
 
-/** First-launch flow (validated mockup v114), one screen per [OnboardingStep]. */
+/**
+ * First-launch flow (validated mockup v114, full motion seq 277), one screen per [OnboardingStep].
+ * Each screen enters in a wave; [motionEnabled] = false for snapshot exports.
+ */
 @Composable
-fun OnboardingScreen(state: OnboardingUiState, actions: OnboardingActions) {
+fun OnboardingScreen(state: OnboardingUiState, actions: OnboardingActions, motionEnabled: Boolean = true) {
+    val motion = rememberHomeMotion(motionEnabled)
+    key(state.step) {
+        MotionScope(motion) { StepScreen(state, actions) }
+    }
+}
+
+@Composable
+private fun StepScreen(state: OnboardingUiState, actions: OnboardingActions) {
     when (state.step) {
         OnboardingStep.WELCOME -> WelcomeScreen(state, actions)
         OnboardingStep.CHOOSE_WATCH -> ChooseWatchScreen(state, actions)
@@ -117,46 +154,235 @@ fun OnboardingScreen(state: OnboardingUiState, actions: OnboardingActions) {
     }
 }
 
+/** Which legal text the Welcome reader sheet shows. */
+private enum class LegalDoc(
+    @param:DrawableRes val icon: Int,
+    val title: String,
+    val done: String,
+    val label: String,
+) {
+    TERMS(R.drawable.ic_gavel_24, "Conditions d’utilisation", "Acceptées", "J’accepte les conditions d’utilisation"),
+    PRIVACY(R.drawable.ic_policy_24, "Politique de confidentialité", "Lue", "J’ai pris connaissance de la politique de confidentialité"),
+}
+
 @Composable
 private fun WelcomeScreen(state: OnboardingUiState, actions: OnboardingActions) {
-    OnboardingPage(stepLabel = null, onBack = null, bottom = {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            CheckRow(checked = state.understood, onChange = actions.onUnderstoodChange) {
-                Text("J’ai compris", style = BodySmall, color = BlePalette.Ink)
+    var openDoc by rememberSaveable { mutableStateOf<LegalDoc?>(null) }
+    val docDone = { doc: LegalDoc -> if (doc == LegalDoc.TERMS) state.accepted else state.privacyRead }
+    Box(Modifier.fillMaxSize()) {
+        OnboardingPage(stepLabel = null, onBack = null, bottom = {
+            WideButton("Commencer", actions.onStart, enabled = state.canStart)
+        }) {
+            Wordmark(24.sp, Modifier.wave())
+            Title("Votre glycémie sur votre montre")
+            Body("L’appli récupère les lectures de votre capteur Dexcom en Bluetooth et les envoie à votre montre.")
+            WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
+                Column(
+                    Modifier.fillMaxWidth().padding(start = 16.dp, top = 18.dp, end = 16.dp, bottom = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Icon(painterResource(R.drawable.ic_health_and_safety_24), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(28.dp))
+                    Text(
+                        "Glucose For Watch ne remplace pas votre appli Dexcom. Ne prenez pas de décision de traitement à partir de la montre.",
+                        style = BodySmall.copy(textAlign = TextAlign.Center),
+                        color = BlePalette.InkSecondary,
+                    )
+                    CheckChip(checked = state.understood, onChange = actions.onUnderstoodChange, label = "J’ai compris")
+                }
             }
-            CheckRow(checked = state.accepted, onChange = actions.onAcceptedChange) {
-                val linkStyle = TextLinkStyles(SpanStyle(fontWeight = FontWeight.Medium, textDecoration = TextDecoration.Underline))
-                Text(
-                    buildAnnotatedString {
-                        append("J’accepte les ")
-                        withLink(LinkAnnotation.Clickable("terms", linkStyle) { actions.onOpenTerms() }) {
-                            append("conditions d’utilisation")
-                        }
-                        append(" et la ")
-                        withLink(LinkAnnotation.Clickable("privacy", linkStyle) { actions.onOpenPrivacy() }) {
-                            append("politique de confidentialité")
-                        }
-                    },
-                    style = BodySmall,
-                    color = BlePalette.Ink,
-                )
-            }
-            WideButton("Commencer", actions.onStart, enabled = state.canStart, modifier = Modifier.padding(top = 12.dp))
-        }
-    }) {
-        HeroDisc(R.drawable.ic_watch_24)
-        Title("Votre glycémie sur votre montre")
-        Body("L’appli récupère les lectures de votre capteur Dexcom en Bluetooth et les envoie à votre montre.")
-        WhiteGlassCard(Modifier.fillMaxWidth()) {
-            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(painterResource(R.drawable.ic_health_and_safety_24), contentDescription = null, tint = BlePalette.Ink)
-                Text(
-                    "Glucose For Watch ne remplace pas votre appli Dexcom. Ne prenez pas de décision de traitement à partir de la montre.",
-                    style = BodySmall,
-                    color = BlePalette.InkSecondary,
-                )
+            WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
+                Column(Modifier.fillMaxWidth()) {
+                    LegalDoc.entries.forEachIndexed { index, doc ->
+                        if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(BlePalette.Ink.copy(alpha = 0.08f)))
+                        DocRow(doc, done = docDone(doc)) { openDoc = doc }
+                    }
+                }
             }
         }
+        LegalReaderSheet(
+            doc = openDoc,
+            done = openDoc?.let(docDone) ?: false,
+            onDone = { doc, value ->
+                if (doc == LegalDoc.TERMS) actions.onAcceptedChange(value) else actions.onPrivacyReadChange(value)
+            },
+            onClose = { openDoc = null },
+        )
+    }
+}
+
+/** « J’ai compris » pill: empty ring, then a green check that pops in. */
+@Composable
+private fun CheckChip(checked: Boolean, onChange: (Boolean) -> Unit, label: String, enabled: Boolean = true) {
+    Row(
+        modifier =
+            Modifier
+                .heightIn(min = 48.dp)
+                .alpha(if (enabled) 1f else 0.5f)
+                .background(BlePalette.Surface, CircleShape)
+                .border(1.dp, if (checked) BlePalette.Connected else BlePalette.Ink.copy(alpha = 0.15f), CircleShape)
+                .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onChange)
+                .padding(start = 12.dp, end = 18.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (checked) {
+            Icon(
+                painterResource(R.drawable.ic_check_circle_24),
+                contentDescription = null,
+                tint = BlePalette.Connected,
+                modifier = Modifier.size(22.dp).enter(0, Entrance.POP),
+            )
+        } else {
+            Box(Modifier.padding(2.dp).size(18.dp).border(2.dp, BlePalette.InkSecondary, CircleShape))
+        }
+        Text(label, style = BodySmall.copy(fontWeight = FontWeight.Medium), color = BlePalette.Ink)
+    }
+}
+
+/** One document row of the Welcome card: icon, title, « À lire jusqu’au bout » or done, green check. */
+@Composable
+private fun DocRow(doc: LegalDoc, done: Boolean, onOpen: () -> Unit) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 64.dp)
+                .clickable(role = Role.Button, onClick = onOpen)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(
+            Modifier.size(40.dp).background(BlePalette.Surface, CircleShape).border(1.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(doc.icon), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(22.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(doc.title, style = TextStyle(fontSize = 16.sp, lineHeight = 22.sp), color = BlePalette.Ink)
+            Text(if (done) doc.done else "À lire jusqu’au bout", style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp), color = BlePalette.InkSecondary)
+        }
+        if (done) {
+            Icon(
+                painterResource(R.drawable.ic_check_circle_24),
+                contentDescription = "Accepté",
+                tint = BlePalette.Connected,
+                modifier = Modifier.enter(0, Entrance.POP),
+            )
+        }
+    }
+}
+
+/**
+ * Full-screen reader that slides up over Welcome: reading progress bar (green at the end), the
+ * legal cards, then the acknowledgement, enabled once the text has been scrolled to the bottom.
+ * Checking it closes the sheet a moment later.
+ */
+@Composable
+private fun LegalReaderSheet(
+    doc: LegalDoc?,
+    done: Boolean,
+    onDone: (LegalDoc, Boolean) -> Unit,
+    onClose: () -> Unit,
+) {
+    // Keeps the last document on screen while the sheet slides away.
+    var shown by remember { mutableStateOf(doc) }
+    if (doc != null) shown = doc
+    AnimatedVisibility(
+        visible = doc != null,
+        enter = slideInVertically(tween(450, easing = GlassEasing)) { it },
+        exit = slideOutVertically(tween(350, easing = GlassEasing)) { it },
+    ) {
+        val current = shown ?: return@AnimatedVisibility
+        BackHandler(onBack = onClose)
+        val scroll = rememberScrollState()
+        val atEnd by remember { derivedStateOf { scroll.maxValue > 0 && scroll.value >= scroll.maxValue - 8 } }
+        val canAck = atEnd || done || scroll.maxValue == 0 && scroll.viewportSize > 0
+        val progress = if (canAck) 1f else if (scroll.maxValue > 0) scroll.value / scroll.maxValue.toFloat() else 0f
+        val shownProgress by animateFloatAsState(progress, tween(200), label = "read")
+        val scope = rememberCoroutineScope()
+        Box(Modifier.fillMaxSize()) {
+            BleBackground()
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+                    Text(
+                        current.title,
+                        style = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, textAlign = TextAlign.Center),
+                        color = BlePalette.Ink,
+                        modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp).semantics { heading() },
+                    )
+                    GlassIconBubble(R.drawable.ic_close_24, contentDescription = "Fermer", onClick = onClose, modifier = Modifier.align(Alignment.CenterEnd))
+                }
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    val bar = if (canAck) BlePalette.Connected else BlePalette.Ink
+                    val track = BlePalette.Ink.copy(alpha = 0.12f)
+                    Canvas(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(4.dp)
+                            .semantics { progressBarRangeInfo = ProgressBarRangeInfo(shownProgress, 0f..1f) },
+                    ) {
+                        val radius = CornerRadius(size.height / 2f)
+                        drawRoundRect(color = track, cornerRadius = radius)
+                        drawRoundRect(color = bar, size = Size(size.width * shownProgress, size.height), cornerRadius = radius)
+                    }
+                    Text("Version du 5 décembre 2026", style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
+                }
+                Column(
+                    modifier = Modifier.weight(1f).verticalScroll(scroll).padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    (if (current == LegalDoc.TERMS) CGU_SECTIONS else PRIVACY_SECTIONS).forEach { SectionCard(it) }
+                }
+                Column(
+                    Modifier.fillMaxWidth().padding(start = 24.dp, top = 12.dp, end = 24.dp, bottom = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (!canAck) ScrollHint()
+                    CheckChip(
+                        checked = done,
+                        enabled = canAck,
+                        label = current.label,
+                        onChange = { value ->
+                            onDone(current, value)
+                            if (value) {
+                                scope.launch {
+                                    delay(450)
+                                    onClose()
+                                }
+                            }
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** « Faites défiler » with a small bouncing down arrow. */
+@Composable
+private fun ScrollHint() {
+    val bounce =
+        if (LocalMotion.current) {
+            val t = rememberInfiniteTransition(label = "hint")
+            t.animateFloat(0f, 1f, infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "y").value
+        } else {
+            0f
+        }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Icon(
+            painterResource(R.drawable.ic_arrow_back_24),
+            contentDescription = null,
+            tint = BlePalette.InkSecondary,
+            modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = -90f; translationY = bounce * 3.dp.toPx() },
+        )
+        Text("Faites défiler", style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
     }
 }
 
@@ -167,11 +393,11 @@ private fun ChooseWatchScreen(state: OnboardingUiState, actions: OnboardingActio
         onBack = actions.onBack,
         bottom = { WideButton("Continuer", actions.onWatchChosen) },
     ) {
-        HeroDisc(R.drawable.ic_watch_24)
+        HeroDisc(R.drawable.ic_watch_24, alive = true)
         Title("Choisir ma montre")
         Body("Montres reliées à ce téléphone.", small = true)
         if (state.watches.isNotEmpty()) {
-            WhiteGlassCard(Modifier.fillMaxWidth()) {
+            WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
                 Column(Modifier.padding(vertical = 8.dp).selectableGroup()) {
                     state.watches.forEach { watch ->
                         val selected = watch.nodeId == state.selectedWatchId
@@ -211,11 +437,11 @@ private fun PrepareWatchScreen(actions: OnboardingActions) {
         onBack = actions.onBack,
         bottom = { WideButton("C’est fait", actions.onWatchPrepared) },
     ) {
-        HeroDisc(R.drawable.ic_watch_24)
+        HeroDisc(R.drawable.ic_watch_24, alive = true)
         Title("Configurer la montre")
         SubTitle("1. Préparer la montre")
         Body("À faire une seule fois, sur la montre.", small = true)
-        WhiteGlassCard(Modifier.fillMaxWidth()) {
+        WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(vertical = 8.dp)) {
                 NumberedStep(1, "Paramètres › Système › À propos › Versions : touchez ", "Numéro de build", " 7 fois")
                 NumberedStep(2, "Paramètres › ", "Options pour les développeurs", " : activez Débogage ADB et Débogage sans fil")
@@ -233,11 +459,11 @@ private fun ReadCodeScreen(state: OnboardingUiState, actions: OnboardingActions)
         onBack = actions.onBack,
         bottom = { WideButton("Configurer", actions.onConfigure) },
     ) {
-        HeroDisc(R.drawable.ic_watch_24)
+        HeroDisc(R.drawable.ic_watch_24, alive = true)
         Title("Configurer la montre")
         SubTitle("2. Taper le code de la montre")
         Body("Sur la montre, touchez « Associer un nouvel appareil », puis tapez ici le code à 6 chiffres affiché.", small = true)
-        WhiteGlassCard(Modifier.fillMaxWidth()) {
+        WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 WatchSearchLine(state)
                 Text(
@@ -245,7 +471,7 @@ private fun ReadCodeScreen(state: OnboardingUiState, actions: OnboardingActions)
                     style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
                     color = BlePalette.InkSecondary,
                 )
-                CodeBoxes(state.code, actions.onCodeChange)
+                CodeBoxes(state.code, actions.onCodeChange, error = state.message.takeIf { state.messageIsError })
             }
         }
         state.message?.let { Message(it, state.messageIsError) }
@@ -284,7 +510,7 @@ private fun WatchSearchLine(state: OnboardingUiState) {
 
 /** One field shown as 6 boxes: typing fills them left to right, the next box to fill is outlined. */
 @Composable
-private fun CodeBoxes(code: String, onChange: (String) -> Unit) {
+private fun CodeBoxes(code: String, onChange: (String) -> Unit, error: String? = null) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val field = rememberTextFieldState(code)
@@ -302,7 +528,7 @@ private fun CodeBoxes(code: String, onChange: (String) -> Unit) {
         lineLimits = TextFieldLineLimits.SingleLine,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         interactionSource = interaction,
-        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Code d’association, 6 chiffres" },
+        modifier = Modifier.fillMaxWidth().shake(error).semantics { contentDescription = "Code d’association, 6 chiffres" },
         decorator = TextFieldDecorator { innerTextField ->
             val digits = field.text
             // 44 dp boxes at most, narrower on small screens so all 6 always fit.
@@ -312,14 +538,21 @@ private fun CodeBoxes(code: String, onChange: (String) -> Unit) {
             ) {
                 repeat(WatchPairingValidator.CODE_LENGTH) { index ->
                     val active = focused && index == digits.length.coerceAtMost(WatchPairingValidator.CODE_LENGTH - 1)
+                    val outline =
+                        when {
+                            error != null -> BlePalette.Disconnected
+                            active -> BlePalette.Ink
+                            else -> BlePalette.Ink.copy(alpha = 0.15f)
+                        }
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier =
                             Modifier
                                 .weight(1f)
+                                .enter(300 + index * 60, Entrance.DROP)
                                 .height(56.dp)
                                 .background(BlePalette.Surface, RoundedCornerShape(12.dp))
-                                .border(1.5.dp, if (active) BlePalette.Ink else BlePalette.Ink.copy(alpha = 0.15f), RoundedCornerShape(12.dp)),
+                                .border(1.5.dp, outline, RoundedCornerShape(12.dp)),
                     ) {
                         Text(digits.getOrNull(index)?.toString().orEmpty(), style = TextStyle(fontSize = 24.sp, lineHeight = 32.sp), color = BlePalette.Ink)
                     }
@@ -338,16 +571,16 @@ private fun ConfiguringScreen(actions: OnboardingActions) {
         onBack = actions.onBack,
         bottom = { WideButton("Annuler", actions.onCancelConfigure) },
     ) {
-        Spinner()
+        WorkingDisc(R.drawable.ic_watch_24)
         Text(
             "Configuration de la montre…",
             style = TitleStyle,
             color = BlePalette.Ink,
             textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            modifier = Modifier.wave().semantics { liveRegion = LiveRegionMode.Polite },
         )
         Body("Cela prend en général moins d’une minute.")
-        WhiteGlassCard(Modifier.fillMaxWidth()) {
+        WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 TipRow(R.drawable.ic_watch_24, "Gardez la montre allumée, près du téléphone.")
                 TipRow(R.drawable.ic_wifi_24, "Restez sur le même Wi-Fi.")
@@ -364,10 +597,10 @@ private fun WatchDoneScreen(state: OnboardingUiState, actions: OnboardingActions
         onBack = actions.onBack,
         bottom = { WideButton("Continuer", actions.onWatchDone) },
     ) {
-        HeroDisc(R.drawable.ic_check_circle_24)
+        ValidatedBadge()
         Title("Configuration de votre montre terminée")
-        Text("Votre montre est prête.", style = BodyStyle, color = BlePalette.Ink, textAlign = TextAlign.Center)
-        WhiteGlassCard(Modifier.fillMaxWidth()) {
+        Text("Votre montre est prête.", style = BodyStyle, color = BlePalette.Ink, textAlign = TextAlign.Center, modifier = Modifier.wave())
+        WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -405,7 +638,7 @@ private fun BluetoothPermissionScreen(state: OnboardingUiState, actions: Onboard
         HeroDisc(R.drawable.ic_bluetooth_searching_24)
         Title("Autoriser la recherche du capteur")
         Body("Android va vous demander l’autorisation « Appareils à proximité ». Elle sert uniquement à :")
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.fillMaxWidth().wave(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             BulletRow(R.drawable.ic_sensors_24, "trouver le capteur déjà appairé par l’appli Dexcom")
             BulletRow(R.drawable.ic_watch_24, "envoyer ses lectures à votre montre")
         }
@@ -425,10 +658,10 @@ private fun SearchingScreen(actions: OnboardingActions) {
             "Recherche du capteur…",
             style = TitleStyle,
             color = BlePalette.Ink,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            modifier = Modifier.wave().semantics { liveRegion = LiveRegionMode.Polite },
         )
         Body("Cela peut prendre jusqu’à 5 minutes : le capteur apparaît quand l’appli Dexcom s’y connecte.")
-        WhiteGlassCard(Modifier.fillMaxWidth()) {
+        WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 TipRow(R.drawable.ic_smartphone_24, "Gardez le téléphone près du capteur.")
                 TipRow(R.drawable.ic_apps_24, "Laissez l’appli Dexcom installée et active.")
@@ -445,9 +678,9 @@ private fun SensorFoundScreen(state: OnboardingUiState, actions: OnboardingActio
         onBack = actions.onBack,
         bottom = { WideButton("Continuer", actions.onSensorContinue) },
     ) {
-        HeroDisc(R.drawable.ic_check_circle_24)
+        ValidatedBadge()
         Title("Capteur trouvé")
-        WhiteGlassCard(Modifier.fillMaxWidth()) {
+        WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Row(
                 modifier = Modifier.padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -508,7 +741,7 @@ private fun OnboardingPage(
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             if (stepLabel != null) {
                 Box(Modifier.fillMaxWidth().height(64.dp), contentAlignment = Alignment.Center) {
-                    Text(stepLabel, style = BodySmall, color = BlePalette.InkSecondary)
+                    Text(stepLabel, style = BodySmall, color = BlePalette.InkSecondary, modifier = Modifier.enter(0, Entrance.DROP))
                 }
             }
             Column(
@@ -525,11 +758,11 @@ private fun OnboardingPage(
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                     content = content,
                 )
-                Box(Modifier.padding(top = 24.dp)) { bottom() }
+                Box(Modifier.padding(top = 24.dp).wave()) { bottom() }
             }
             if (onBack != null) {
                 Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp), contentAlignment = Alignment.Center) {
-                    GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = "Retour", onClick = onBack)
+                    GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = "Retour", onClick = onBack, modifier = Modifier.wave())
                 }
             }
         }
@@ -541,18 +774,75 @@ private fun WideButton(text: String, onClick: () -> Unit, enabled: Boolean = tru
     WhiteActionButton(text = text, onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp))
 }
 
-/** 96 dp white disc with a thin grey ring (mockup hero icon). */
+/** 96 dp white disc with a thin grey ring (mockup hero icon). [alive]: the disc floats and the watch buzzes. */
 @Composable
-private fun HeroDisc(@DrawableRes icon: Int) {
+private fun HeroDisc(@DrawableRes icon: Int, alive: Boolean = false) {
     Box(
         modifier =
             Modifier
+                .wave(Entrance.POP)
+                .then(if (alive) Modifier.floating() else Modifier)
                 .size(96.dp)
                 .background(BlePalette.Surface, CircleShape)
                 .border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(48.dp))
+        Icon(
+            painterResource(icon),
+            contentDescription = null,
+            tint = BlePalette.Ink,
+            modifier = Modifier.size(48.dp).then(if (alive) Modifier.buzz() else Modifier),
+        )
+    }
+}
+
+/** Big green 12-lobed cookie with a white check, bouncing in (watch ready, sensor found). */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun ValidatedBadge() {
+    Box(
+        modifier =
+            Modifier
+                .wave(Entrance.POP)
+                .size(112.dp)
+                .background(BlePalette.Connected, MaterialShapes.Cookie12Sided.toShape()),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(R.drawable.ic_check_circle_24), contentDescription = null, tint = Color.White, modifier = Modifier.size(56.dp).enter(450, Entrance.POP))
+    }
+}
+
+/** White 96 dp disc and its icon, with a thin arc turning around it while the work runs. */
+@Composable
+private fun WorkingDisc(@DrawableRes icon: Int) {
+    val motion = LocalMotion.current
+    val angle =
+        if (motion) {
+            val t = rememberInfiniteTransition(label = "arc")
+            t.animateFloat(0f, 360f, infiniteRepeatable(tween(1400, easing = LinearEasing)), label = "angle").value
+        } else {
+            0f
+        }
+    val ink = BlePalette.Ink
+    Box(Modifier.wave(Entrance.POP).size(112.dp), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(112.dp)) {
+            val stroke = 2.dp.toPx()
+            drawArc(
+                color = ink,
+                startAngle = angle - 90f,
+                sweepAngle = 90f,
+                useCenter = false,
+                topLeft = Offset(stroke / 2f, stroke / 2f),
+                size = Size(size.width - stroke, size.height - stroke),
+                style = Stroke(width = stroke, cap = StrokeCap.Round),
+            )
+        }
+        Box(
+            Modifier.size(96.dp).background(BlePalette.Surface, CircleShape).border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(48.dp))
+        }
     }
 }
 
@@ -568,7 +858,7 @@ private fun SmallDisc(@DrawableRes icon: Int, ring: Color) {
 
 @Composable
 private fun Title(text: String) {
-    Text(text, style = TitleStyle, color = BlePalette.Ink, modifier = Modifier.semantics { heading() })
+    Text(text, style = TitleStyle, color = BlePalette.Ink, modifier = Modifier.wave().semantics { heading() })
 }
 
 @Composable
@@ -577,7 +867,7 @@ private fun SubTitle(text: String) {
         text,
         style = TextStyle(fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
         color = BlePalette.Ink,
-        modifier = Modifier.padding(top = 0.dp),
+        modifier = Modifier.wave(),
     )
 }
 
@@ -587,13 +877,14 @@ private fun Body(text: String, small: Boolean = false) {
         text,
         style = if (small) BodySmall.copy(textAlign = TextAlign.Center) else BodyStyle,
         color = BlePalette.InkSecondary,
+        modifier = Modifier.wave(),
     )
 }
 
 @Composable
 private fun IconNote(@DrawableRes icon: Int, text: String, centered: Boolean = false) {
     Row(
-        modifier = if (centered) Modifier else Modifier.fillMaxWidth(),
+        modifier = (if (centered) Modifier else Modifier.fillMaxWidth()).wave(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = if (centered) Alignment.CenterVertically else Alignment.Top,
     ) {
@@ -605,7 +896,7 @@ private fun IconNote(@DrawableRes icon: Int, text: String, centered: Boolean = f
 @Composable
 private fun NumberedStep(number: Int, before: String, bold: String, after: String) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().wave().padding(horizontal = 16.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
@@ -630,7 +921,7 @@ private fun NumberedStep(number: Int, before: String, bold: String, after: Strin
 
 @Composable
 private fun Spinner() {
-    Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.wave(Entrance.POP).size(96.dp), contentAlignment = Alignment.Center) {
         CircularProgressIndicator(
             color = BlePalette.Ink,
             trackColor = BlePalette.Surface.copy(alpha = BlePalette.Surface.alpha * 0.6f),
@@ -660,22 +951,6 @@ private fun TipRow(@DrawableRes icon: Int, text: String) {
     }
 }
 
-@Composable
-private fun CheckRow(checked: Boolean, onChange: (Boolean) -> Unit, label: @Composable () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Checkbox(
-            checked = checked,
-            onCheckedChange = null,
-            colors = CheckboxDefaults.colors(checkedColor = BlePalette.Ink, uncheckedColor = BlePalette.InkSecondary, checkmarkColor = BlePalette.SwitchThumb),
-        )
-        label()
-    }
-}
-
 /** Status line under the code card; errors use the red state color. */
 @Composable
 private fun Message(text: String, error: Boolean) {
@@ -683,6 +958,6 @@ private fun Message(text: String, error: Boolean) {
         text,
         style = BodySmall.copy(textAlign = TextAlign.Center),
         color = if (error) BlePalette.Disconnected else BlePalette.InkSecondary,
-        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        modifier = Modifier.enter(0).semantics { liveRegion = LiveRegionMode.Polite },
     )
 }

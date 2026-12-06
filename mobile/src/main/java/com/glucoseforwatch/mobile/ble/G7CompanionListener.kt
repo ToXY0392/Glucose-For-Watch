@@ -80,6 +80,10 @@ class G7CompanionListener(
             Log.i(TAG, "skip not_bonded name=$name")
             return
         }
+        if (store.isForgotten(name)) {
+            Log.i(TAG, "skip forgotten name=$name")
+            return
+        }
         Log.i(TAG, "sensor_link name=$name")
         store.saveSensorSeen(name)
         device.connectGatt(appContext, false, GattListener(name), BluetoothDevice.TRANSPORT_LE)

@@ -12,7 +12,17 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Modifier
+import com.glucoseforwatch.mobile.ui.compose.IntroScreen
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -25,6 +35,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.glucoseforwatch.mobile.ble.CompanionSensorLink
+import com.glucoseforwatch.mobile.ble.CompanionSensorStore
 import com.glucoseforwatch.mobile.ble.SensorLink
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 import com.glucoseforwatch.mobile.sync.ActiveGlucoseSyncController
@@ -49,6 +60,7 @@ import com.glucoseforwatch.mobile.ui.compose.SettingsDrawerActions
 import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.settings.DisplaySettingsStore
 import com.glucoseforwatch.mobile.ui.theme.BleTheme
+import com.glucoseforwatch.mobile.ui.theme.NoTouchHighlight
 import com.glucoseforwatch.mobile.ui.theme.bleSystemBarStyle
 import com.glucoseforwatch.mobile.ui.theme.isDark
 import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
@@ -67,12 +79,16 @@ class MainActivity : ComponentActivity() {
     private var drawerState by mutableStateOf<SettingsDrawerUiState?>(null)
     private var appearance by mutableStateOf(AppearanceMode.LIGHT)
 
+    /** Intro on top of the home (launch from the icon): it cross-fades into the home, same window. */
+    private var introVisible by mutableStateOf(false)
+
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* denied is OK */ }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         appearance = DisplaySettingsStore(this).loadAppearanceMode()
+        introVisible = savedInstanceState == null && intent.getBooleanExtra(EXTRA_PLAY_INTRO, false)
         // Edge-to-edge from the first frame; bar icons are set to the app mode just below.
         enableEdgeToEdge()
         setContent {
@@ -81,7 +97,10 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(dark) { applySystemBars(dark) }
             BleTheme(appearance) {
                 MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
-                    BleHomeScreen(
+                    NoTouchHighlight {
+                    Box(Modifier.fillMaxSize()) {
+                    // The home (and its entrance) starts as the intro begins to fade.
+                    if (!introVisible) BleHomeScreen(
                         state = homeState,
                         syncEnabled = !syncBusy,
                         versionName = BuildConfig.VERSION_NAME,
@@ -101,6 +120,16 @@ class MainActivity : ComponentActivity() {
                         drawerState = drawerState,
                         drawerActions = drawerActions,
                     )
+                    AnimatedVisibility(
+                        visible = introVisible,
+                        enter = EnterTransition.None,
+                        exit = fadeOut(tween(INTRO_CROSSFADE_MS, easing = LinearOutSlowInEasing)) +
+                            scaleOut(tween(INTRO_CROSSFADE_MS, easing = LinearOutSlowInEasing), targetScale = 1.04f),
+                    ) {
+                        IntroScreen(onDone = { introVisible = false }, fadeOut = false)
+                    }
+                    }
+                    }
                 }
             }
         }
@@ -134,6 +163,10 @@ class MainActivity : ComponentActivity() {
                 refreshHome()
             },
             onReconfigureWatch = { startActivity(OnboardingActivity.reconfigureIntent(this)) },
+            onChangeSensor = {
+                CompanionSensorStore(this).forgetCurrentSensor()
+                startActivity(OnboardingActivity.changeSensorIntent(this))
+            },
             onUnitSelected = { unit -> saveUnit(unit) },
             onAppearanceSelected = { mode -> saveAppearance(mode) },
             onAutoSendChange = { enabled -> setAutoSend(enabled) },
@@ -262,7 +295,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private companion object {
-        const val HOME_REFRESH_INTERVAL_MS = 30_000L
+    companion object {
+        private const val HOME_REFRESH_INTERVAL_MS = 30_000L
+
+        /** Intro → home cross-fade. */
+        private const val INTRO_CROSSFADE_MS = 700
+
+        /** Set by [SplashActivity]: play the intro over the home. */
+        const val EXTRA_PLAY_INTRO = "play_intro"
     }
 }

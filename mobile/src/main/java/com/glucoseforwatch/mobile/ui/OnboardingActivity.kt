@@ -44,6 +44,9 @@ class OnboardingActivity : ComponentActivity() {
     private val reconfigure: Boolean
         get() = intent.getBooleanExtra(EXTRA_RECONFIGURE, false)
 
+    private val changeSensor: Boolean
+        get() = intent.getBooleanExtra(EXTRA_CHANGE_SENSOR, false)
+
     private var uiState by mutableStateOf(OnboardingUiState(step = OnboardingStep.WELCOME))
     private var configureJob: Job? = null
     private var searchJob: Job? = null
@@ -83,7 +86,7 @@ class OnboardingActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        uiState = savedInstanceState?.let(::restore) ?: uiState.copy(step = OnboardingFlow.start(reconfigure))
+        uiState = savedInstanceState?.let(::restore) ?: uiState.copy(step = OnboardingFlow.start(reconfigure, changeSensor))
         if (uiState.step == OnboardingStep.CHOOSE_WATCH || uiState.selectedWatchId.isNotBlank()) loadWatches()
         if (uiState.step == OnboardingStep.SEARCHING) startSearch()
         if (uiState.step == OnboardingStep.READ_CODE) startWatchDiscovery()
@@ -100,6 +103,7 @@ class OnboardingActivity : ComponentActivity() {
         outState.putString(KEY_STEP, (if (state.step == OnboardingStep.CONFIGURING) OnboardingStep.READ_CODE else state.step).name)
         outState.putBoolean(KEY_UNDERSTOOD, state.understood)
         outState.putBoolean(KEY_ACCEPTED, state.accepted)
+        outState.putBoolean(KEY_PRIVACY_READ, state.privacyRead)
         outState.putString(KEY_WATCH_ID, state.selectedWatchId)
         outState.putString(KEY_CODE, state.code)
         outState.putString(KEY_DONE_NAME, state.doneWatchName)
@@ -111,9 +115,10 @@ class OnboardingActivity : ComponentActivity() {
     private fun restore(saved: Bundle): OnboardingUiState =
         OnboardingUiState(
             step = saved.getString(KEY_STEP)?.let { runCatching { OnboardingStep.valueOf(it) }.getOrNull() }
-                ?: OnboardingFlow.start(reconfigure),
+                ?: OnboardingFlow.start(reconfigure, changeSensor),
             understood = saved.getBoolean(KEY_UNDERSTOOD),
             accepted = saved.getBoolean(KEY_ACCEPTED),
+            privacyRead = saved.getBoolean(KEY_PRIVACY_READ),
             selectedWatchId = saved.getString(KEY_WATCH_ID).orEmpty(),
             code = saved.getString(KEY_CODE).orEmpty(),
             doneWatchName = saved.getString(KEY_DONE_NAME).orEmpty(),
@@ -126,8 +131,7 @@ class OnboardingActivity : ComponentActivity() {
             onBack = ::goBack,
             onUnderstoodChange = { uiState = uiState.copy(understood = it) },
             onAcceptedChange = { uiState = uiState.copy(accepted = it) },
-            onOpenTerms = { startActivity(Intent(this, CguActivity::class.java)) },
-            onOpenPrivacy = { startActivity(Intent(this, PrivacyPolicyActivity::class.java)) },
+            onPrivacyReadChange = { uiState = uiState.copy(privacyRead = it) },
             onStart = {
                 if (uiState.canStart) {
                     LegalConsentStore(this).markAcceptedCurrentVersion()
@@ -150,8 +154,8 @@ class OnboardingActivity : ComponentActivity() {
                 if (bluetoothAllowed()) goTo(OnboardingStep.SEARCHING) else requestBluetooth.launch(BLUETOOTH_PERMISSIONS)
             },
             onBluetoothLater = ::completeToHome,
-            onCancelSearch = ::completeToHome,
-            onSensorContinue = { goTo(OnboardingStep.SHARE_ACCOUNT) },
+            onCancelSearch = { if (changeSensor) finish() else completeToHome() },
+            onSensorContinue = { if (changeSensor) finish() else goTo(OnboardingStep.SHARE_ACCOUNT) },
             onConnectDexcom = ::completeToDexcom,
             onSkipDexcom = ::completeToHome,
         )
@@ -167,7 +171,7 @@ class OnboardingActivity : ComponentActivity() {
             cancelConfigure()
             return
         }
-        val previous = OnboardingFlow.back(uiState.step, reconfigure)
+        val previous = OnboardingFlow.back(uiState.step, reconfigure, changeSensor)
         if (previous == null) finish() else goTo(previous)
     }
 
@@ -321,6 +325,8 @@ class OnboardingActivity : ComponentActivity() {
         private const val KEY_STEP = "step"
         private const val KEY_UNDERSTOOD = "understood"
         private const val KEY_ACCEPTED = "accepted"
+        private const val KEY_PRIVACY_READ = "privacy_read"
+        private const val EXTRA_CHANGE_SENSOR = "change_sensor"
         private const val KEY_WATCH_ID = "watch_id"
         private const val KEY_CODE = "code"
         private const val KEY_DONE_NAME = "done_name"
@@ -336,5 +342,9 @@ class OnboardingActivity : ComponentActivity() {
         /** Watch part only, from the settings drawer. */
         fun reconfigureIntent(context: Context): Intent =
             Intent(context, OnboardingActivity::class.java).putExtra(EXTRA_RECONFIGURE, true)
+
+        /** Sensor search only, from the drawer Capteur card (the old sensor is already forgotten). */
+        fun changeSensorIntent(context: Context): Intent =
+            Intent(context, OnboardingActivity::class.java).putExtra(EXTRA_CHANGE_SENSOR, true)
     }
 }

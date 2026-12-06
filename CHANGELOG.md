@@ -13,6 +13,10 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Gestion du renouvellement des jetons Dexcom Share et migration chiffrée des identifiants.
 - Préparation de la compatibilité Android 17 (API 37) et améliorations des tuiles/complications Wear OS.
 - Guide de configuration et de compatibilité xDrip+.
+- Intro animée au démarrage (logo G vert → or qui se trace, contour qui fait le tour de la tuile), fondu vers l'accueil ; pas rejouée quand l'appli était seulement en arrière-plan.
+- Tiroir : carte **Capteur** avec « Changer de capteur » (l'ancien capteur est oublié définitivement, recherche du nouveau).
+- Bienvenue : conditions et politique de confidentialité lues en plein écran jusqu'au bout avant de les accepter.
+- Animations sobres sur l'accueil, le tiroir et le premier lancement (entrées en vague, anneaux synchronisés autour des pastilles, grand validé vert).
 
 ### Modifié
 
@@ -24,6 +28,10 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Le cadran d'accueil du téléphone utilise la palette AGP (5 bandes) comme toutes les autres surfaces glycémie.
 - OCR ML Kit en version Play Services : APK release téléphone de 50 Mo à 5,6 Mo.
 - Catalogue de versions Gradle, cache de build, lint Android en CI.
+- Nouveau logo « G-signal » (G d'un trait, dégradé vert → or) : icône d'appli téléphone vectorielle sur fond blanc, nom « Glucose For Watch » en couleur sur tous les écrans ; plus d'icône sur l'écran de démarrage Android 12+.
+- Tiroir dans l'ordre Capteur, Montre, Unité, Arrière-plan, Apparence, Dexcom Share, À propos.
+- Bouton « Tester l'envoi » renommé « Sync » (icône qui tourne pendant l'envoi, puis coche verte).
+- Plus de voile gris au toucher dans toute l'appli téléphone.
 - Nouvel accueil téléphone « Menthe & Citron » : tuiles de verre en Bento, fond menthe vers citron, police Plus Jakarta Sans, animations (entrée en cascade, chiffre qui défile, barre AGP 40–400, sync animée, retour visuel à l'appui).
 - La carte glycémie de l'accueil utilise le code couleur AGP standard (rouge, vert, jaune, orange) pour le chiffre et la barre 40–400, sur le même verre clair que les autres tuiles.
 

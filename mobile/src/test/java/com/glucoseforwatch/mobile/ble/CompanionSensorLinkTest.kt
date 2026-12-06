@@ -3,6 +3,7 @@ package com.glucoseforwatch.mobile.ble
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -27,6 +28,7 @@ class CompanionSensorLinkTest {
     fun setUp() {
         val context: Context = ApplicationProvider.getApplicationContext()
         context.getSharedPreferences("ble_companion_sensor", Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences("ble_companion_forgotten", Context.MODE_PRIVATE).edit().clear().commit()
         store = CompanionSensorStore(context)
     }
 
@@ -75,5 +77,26 @@ class CompanionSensorLinkTest {
         store.saveSensorSeen("DXCMAB")
 
         assertEquals(SensorLinkState.Found("DXCMAB"), link().state())
+    }
+
+    @Test
+    fun changing_sensor_forgets_the_old_one_and_waits_for_the_new_one() {
+        store.record("DXCMAB", message(), now)
+        store.forgetCurrentSensor()
+
+        assertTrue(store.isForgotten("DXCMAB"))
+        assertNull(store.load().sensorName)
+        assertNull(store.load().reading)
+
+        // The old sensor still bonded and talking: ignored.
+        store.saveSensorSeen("DXCMAB")
+        assertNull(store.record("DXCMAB", message(), now + 300_000L))
+        assertNull(store.load().sensorName)
+
+        // The new one is taken.
+        assertFalse(store.isForgotten("DXCMCD"))
+        store.record("DXCMCD", message(glucose = 140), now + 600_000L)
+        assertEquals("DXCMCD", store.load().sensorName)
+        assertEquals(140, store.load().reading?.valueMgDl)
     }
 }
