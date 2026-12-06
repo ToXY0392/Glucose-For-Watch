@@ -1,6 +1,6 @@
 # Architecture
 
-Glucose For Watch syncs Dexcom Share glucose from a phone to a Wear OS companion via the Wear Data Layer.
+Glucose For Watch receives Dexcom G7 readings on the phone over Bluetooth (companion mode, optional Dexcom Share fallback) and syncs them to a Wear OS companion via the Wear Data Layer.
 
 ![Sync architecture](../assets/glucose-for-watch-architecture.png)
 
@@ -27,7 +27,7 @@ APK on the watch; they are not two installable packages for the same device.
 
 ## Sync flow
 
-1. Phone reads latest glucose from **Dexcom Share**
+1. Phone gets the latest reading from the **Dexcom G7 over Bluetooth** (`G7CompanionListener`, companion mode); `FallbackGlucoseSource` uses **Dexcom Share** only when an account is configured and no fresh sensor reading exists
 2. `GlucoseSyncEngine` decides whether to push
 3. `WearSyncPublisher` writes `/glucose/latest` via Data Layer (`setUrgent()`)
 4. Watch `WearDataLayerListenerService` saves `GlucoseCache`, refreshes tile/complication
