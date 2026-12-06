@@ -22,13 +22,9 @@ in a tile and in watch-face complications.
 
 <br>
 
-<img alt="Welcome screen" src="docs/assets/screenshots/welcome.png" width="150">&nbsp;
-<img alt="Watch setup: pairing code" src="docs/assets/screenshots/watch-setup.png" width="150">&nbsp;
-<img alt="Home: watch and sensor connected" src="docs/assets/screenshots/home.png" width="150">&nbsp;
-<img alt="Home in dark mode" src="docs/assets/screenshots/home-dark.png" width="150">&nbsp;
-<img alt="Settings drawer" src="docs/assets/screenshots/settings.png" width="150">
+<img alt="Phone app screens: welcome, watch setup, home, settings and dark mode" src="docs/assets/screenshots/showcase.png" width="100%">
 
-<sub>Welcome · Watch setup · Home · Dark mode · Settings — the app interface is in French.</sub>
+<sub>The app interface is in French.</sub>
 
 </div>
 
