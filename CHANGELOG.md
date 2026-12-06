@@ -29,6 +29,7 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - OCR ML Kit en version Play Services : APK release téléphone de 50 Mo à 5,6 Mo.
 - Catalogue de versions Gradle, cache de build, lint Android en CI.
 - Nouveau logo « G-signal » (G d'un trait, dégradé vert → or) : icône d'appli téléphone vectorielle sur fond blanc, nom « Glucose For Watch » en couleur sur tous les écrans ; plus d'icône sur l'écran de démarrage Android 12+.
+- Appli montre : même logo G-signal pour l'icône de lancement et l'icône du sélecteur de complication.
 - Tiroir dans l'ordre Capteur, Montre, Unité, Arrière-plan, Apparence, Dexcom Share, À propos.
 - Bouton « Tester l'envoi » renommé « Sync » (icône qui tourne pendant l'envoi, puis coche verte).
 - Plus de voile gris au toucher dans toute l'appli téléphone.

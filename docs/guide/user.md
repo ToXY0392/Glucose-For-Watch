@@ -96,9 +96,9 @@ Values use **AGP medical colors**: green in range, red low, and yellow/orange
 high. A reading older than 15 min is shown as stale everywhere: dimmed on the
 tile, placeholder on the complication.
 
-The tile has no logo in its scrolling preview. The Wear app launcher icon and
-the complication's picker icon still use the previous logo; the phone app uses
-the new G-signal logo.
+The tile has no logo in its scrolling preview. The Wear app launcher icon uses
+the same G-signal logo as the phone app; the complication's picker icon shows
+the G alone.
 
 ### Complication
 

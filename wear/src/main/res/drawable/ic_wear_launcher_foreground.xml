@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- G-signal logo (validated mockup seq 277): single-stroke G, green to gold, in the adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M68.11,39.89 A19.92,19.92 0 1 0 73.92,54 L59.81,54"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="8.3">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="73.92"
+                android:endY="34.08"
+                android:startX="34.08"
+                android:startY="73.92"
+                android:type="linear">
+                <item android:color="#FF34A853" android:offset="0" />
+                <item android:color="#FFB39E00" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
