@@ -2,15 +2,22 @@ package com.glucoseforwatch.mobile.sync
 
 import android.content.Context
 import android.util.Log
+import com.glucoseforwatch.core.model.GlucoseFreshness
 import com.glucoseforwatch.core.model.GlucoseReading
 
 /** Pushes a queued reading directly to the watch (Dexcom fetch not required). */
 object PendingPushFlusher {
     private const val TAG = "WG7.PendingPushFlusher"
 
+    /** Sends the queued reading, unless it is stale by now: then it is dropped (a fresh pass sends the current one). */
     suspend fun flush(context: Context): Boolean {
         val queue = PendingPushQueue(context)
         val reading = queue.loadReading() ?: return false
+        if (GlucoseFreshness.isStale(reading.timestampEpochMs, System.currentTimeMillis())) {
+            queue.clear()
+            Log.i(TAG, "flush_dropped_stale readingTs=${reading.timestampEpochMs}")
+            return false
+        }
         return pushReading(context, reading, queue)
     }
 
