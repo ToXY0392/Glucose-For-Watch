@@ -14,6 +14,9 @@ on:
       - "docs/dev/architecture.md"
       - "docs/assets/glucose-for-watch-architecture.svg"
 
+permissions:
+  contents: read
+
 jobs:
   verify-diagram:
     name: Verify architecture PNG matches SVG
@@ -23,10 +26,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node for resvg CLI
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
 
@@ -44,7 +47,7 @@ jobs:
 
       - name: Upload regenerated PNG (commit it to fix the drift)
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: glucose-for-watch-architecture-png
           path: docs/assets/glucose-for-watch-architecture.png

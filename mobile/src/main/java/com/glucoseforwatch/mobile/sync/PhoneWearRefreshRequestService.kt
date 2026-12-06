@@ -74,7 +74,8 @@ class PhoneWearRefreshRequestService : WearableListenerService() {
                 isCharging = map.getBoolean(GlucoseKeys.WATCH_IS_CHARGING),
                 lowPowerMode = map.getBoolean(GlucoseKeys.WATCH_LOW_POWER),
                 syncLimited = map.getBoolean(GlucoseKeys.WATCH_SYNC_LIMITED),
-                message = map.getString(GlucoseKeys.WATCH_STATUS_MESSAGE).orEmpty(),
+                // Shown in the app and written to logcat: bounded, whatever the watch sends.
+                message = map.getString(GlucoseKeys.WATCH_STATUS_MESSAGE).orEmpty().take(MAX_STATUS_TEXT_LENGTH),
                 updatedAtEpochMs = map.getLong(GlucoseKeys.WATCH_STATUS_UPDATED_AT),
                 manufacturer = map.getString(GlucoseKeys.WATCH_MANUFACTURER).orEmpty(),
                 model = map.getString(GlucoseKeys.WATCH_MODEL).orEmpty(),
@@ -97,5 +98,8 @@ class PhoneWearRefreshRequestService : WearableListenerService() {
 
     companion object {
         private const val TAG = "WG7.PhoneWearRefresh"
+
+        /** Real status texts are a few words; anything longer is cut. */
+        private const val MAX_STATUS_TEXT_LENGTH = 200
     }
 }

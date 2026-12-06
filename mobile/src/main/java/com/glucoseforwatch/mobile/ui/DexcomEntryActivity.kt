@@ -2,6 +2,7 @@ package com.glucoseforwatch.mobile.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -57,6 +58,8 @@ class DexcomEntryActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Dexcom credentials on screen: no screenshot, screen recording or recents thumbnail.
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
 
         appSettingsStore = AppSettingsStore(this)
         launchStateStore = LaunchStateStore(this)

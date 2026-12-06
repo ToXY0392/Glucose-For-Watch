@@ -151,6 +151,39 @@ class GlucoseSyncEngineTest {
         assertEquals(1, pending.clearCount)
     }
 
+    @Test
+    fun older_reading_than_last_pushed_is_never_sent() = runBlocking {
+        val source = FakeSource(reading(timestampEpochMs = NOW - 10 * 60_000L))
+        val state = FakeSyncState(lastPushedReadingTimestampEpochMs = NOW - 5 * 60_000L)
+        val wear = FakeWearSync(pushResult = true)
+        val refresh = FakeRefreshStatus()
+        val pending = FakePendingPush(initiallyPending = true)
+
+        val result =
+            GlucoseSyncEngine(source, state, wear, refresh, pending, nowEpochMs = { NOW })
+                .run(triggeredFromWatch = true, forcePushCurrentReading = true)
+
+        assertTrue(result is SyncExecutionResult.SuccessNoNewReading)
+        assertEquals(WatchDeliveryStatus.NOT_APPLICABLE, result.watchDelivery)
+        assertEquals(0, wear.pushCalls)
+        assertEquals(0, pending.enqueueCount)
+        assertEquals(1, refresh.noNewReadingCount)
+    }
+
+    @Test
+    fun last_pushed_reading_in_future_does_not_block_current_one() = runBlocking {
+        val source = FakeSource(reading(timestampEpochMs = NOW))
+        val state = FakeSyncState(lastPushedReadingTimestampEpochMs = NOW + 2 * 60 * 60_000L)
+        val wear = FakeWearSync(pushResult = true)
+
+        val result =
+            GlucoseSyncEngine(source, state, wear, FakeRefreshStatus(), nowEpochMs = { NOW })
+                .run(triggeredFromWatch = false)
+
+        assertTrue(result is SyncExecutionResult.SuccessNewReading)
+        assertEquals(1, wear.pushCalls)
+    }
+
     private fun engine(
         wearSync: FakeWearSync,
         syncState: FakeSyncState,
@@ -250,4 +283,8 @@ class GlucoseSyncEngineTest {
         SyncTestFixtures.glucoseReading(
             timestampEpochMs = timestampEpochMs,
         )
+
+    private companion object {
+        const val NOW = 1_700_000_000_000L
+    }
 }

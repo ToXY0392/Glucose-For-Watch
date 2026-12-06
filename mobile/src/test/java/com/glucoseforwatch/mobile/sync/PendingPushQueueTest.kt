@@ -3,6 +3,7 @@ package com.glucoseforwatch.mobile.sync
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.glucoseforwatch.core.testing.SyncTestFixtures
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -63,5 +64,14 @@ class PendingPushQueueTest {
         queue.clear()
         assertFalse(queue.hasPending())
         assertNull(queue.loadReading())
+    }
+
+    @Test
+    fun stale_queued_reading_is_dropped_never_sent() = runBlocking {
+        // Queued long ago (e.g. watch away for hours): sending it now would only show an old value.
+        queue.enqueue(SyncTestFixtures.glucoseReading(timestampEpochMs = System.currentTimeMillis() - 60 * 60_000L, stale = false))
+
+        assertFalse(PendingPushFlusher.flush(context))
+        assertFalse(queue.hasPending())
     }
 }

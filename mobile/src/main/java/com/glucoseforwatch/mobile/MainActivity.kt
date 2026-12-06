@@ -39,6 +39,7 @@ import com.glucoseforwatch.mobile.ble.CompanionSensorStore
 import com.glucoseforwatch.mobile.ble.SensorLink
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 import com.glucoseforwatch.mobile.sync.ActiveGlucoseSyncController
+import com.glucoseforwatch.mobile.sync.PendingPushQueue
 import com.glucoseforwatch.mobile.sync.PhoneAutoSyncScheduler
 import com.glucoseforwatch.mobile.sync.PhoneGlucoseSyncEngine
 import com.glucoseforwatch.mobile.ui.BleHomeStateLoader
@@ -165,6 +166,8 @@ class MainActivity : ComponentActivity() {
             onReconfigureWatch = { startActivity(OnboardingActivity.reconfigureIntent(this)) },
             onChangeSensor = {
                 CompanionSensorStore(this).forgetCurrentSensor()
+                // A reading of the old sensor still waiting for the watch must not be sent after the change.
+                PendingPushQueue(this).clear()
                 startActivity(OnboardingActivity.changeSensorIntent(this))
             },
             onUnitSelected = { unit -> saveUnit(unit) },

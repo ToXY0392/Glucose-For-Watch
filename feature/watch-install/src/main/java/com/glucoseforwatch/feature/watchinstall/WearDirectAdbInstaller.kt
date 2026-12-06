@@ -13,5 +13,18 @@ object WearDirectAdbInstaller {
         Kadb.create(host, adbPort).use { kadb ->
             kadb.install(apkFile)
         }
+        disableWirelessDebugging(host, adbPort)
     }
+
+    /**
+     * Turns wireless debugging off on the watch once the app is in, so it does not stay open on the
+     * Wi-Fi. It drops the connection, hence its own connection, last; a failure only leaves it on.
+     */
+    private suspend fun disableWirelessDebugging(host: String, adbPort: Int) {
+        runCatching {
+            Kadb.create(host, adbPort).use { kadb -> kadb.shell(DISABLE_WIRELESS_DEBUGGING) }
+        }
+    }
+
+    private const val DISABLE_WIRELESS_DEBUGGING = "settings put global adb_wifi_enabled 0"
 }

@@ -69,6 +69,16 @@ The project supports personal sideloading only; it is not a Play Store release. 
 
 Official APKs use the Android debug signing key. Android updates require the same signing certificate as the installed app. Keep the owner's debug keystore backed up privately and do not commit or publish the keystore itself. If a future APK uses a different key, Android will reject it as an update; uninstalling first removes local app data.
 
+Release signing with a real key is ready but off: when a git-ignored `keystore.properties` exists at the repository root, `:mobile` and `:wear` release builds use it; otherwise they keep the debug key (CI, other machines). Both apps share one `applicationId`, so they must use the same key. Switching an installed app to the new key requires uninstalling it on the phone and the watch first.
+
+```properties
+# keystore.properties (never committed; the keystore file stays outside the repository)
+storeFile=C:/path/outside/the/repo/glucose-for-watch-release.jks
+storePassword=<placeholder>
+keyAlias=glucose-for-watch
+keyPassword=<placeholder>
+```
+
 ```powershell
 # Optional: remove legacy package IDs
 .\scripts\qa\uninstall-legacy-apps.ps1

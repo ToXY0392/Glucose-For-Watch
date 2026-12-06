@@ -79,22 +79,12 @@ class DexcomShareClient(
         val newest = values.getJSONObject(0)
         val previous = values.optJSONObject(1)
 
-        val value = newest.readInt("Value", "value")
-            ?: throw DexcomShareException(DexcomShareErrorKind.UNKNOWN, "Valeur glucose Dexcom manquante.")
-        val trend = newest.readTrend()
-        val timestampMs = newest.readTimestampMs() ?: System.currentTimeMillis()
-        val delta = previous?.let {
-            val prevValue = it.readInt("Value", "value")
-            if (prevValue == null) 0 else value - prevValue
-        } ?: 0
-        val stale = GlucoseFreshness.isStale(timestampMs, System.currentTimeMillis())
-
-        GlucoseReading(
-            valueMgDl = value,
-            trend = trend,
-            deltaMgDl = delta,
-            timestampEpochMs = timestampMs,
-            stale = stale,
+        shareReading(
+            value = newest.readInt("Value", "value"),
+            previousValue = previous?.readInt("Value", "value"),
+            timestampMs = newest.readTimestampMs(),
+            trend = newest.readTrend(),
+            nowEpochMs = System.currentTimeMillis(),
         )
     }
 
@@ -248,6 +238,38 @@ private object DexcomShareSessionCache {
 
     private const val SESSION_TTL_MS = 30 * 60 * 1000L
 }
+
+/**
+ * Builds the reading from the raw Share fields. A missing date is an error (never "now", which would
+ * look fresh). Out-of-range values are kept at the 40 / 400 limits, shown LOW / HI like the sensor link.
+ */
+internal fun shareReading(
+    value: Int?,
+    previousValue: Int?,
+    timestampMs: Long?,
+    trend: String,
+    nowEpochMs: Long,
+): GlucoseReading {
+    if (value == null || value <= 0) {
+        throw DexcomShareException(DexcomShareErrorKind.UNKNOWN, "Valeur glucose Dexcom manquante.")
+    }
+    if (timestampMs == null) {
+        throw DexcomShareException(DexcomShareErrorKind.UNKNOWN, "Date de la mesure Dexcom manquante.")
+    }
+    val limited = value.coerceIn(MIN_MG_DL, MAX_MG_DL)
+    val delta =
+        if (previousValue == null || previousValue <= 0) 0 else limited - previousValue.coerceIn(MIN_MG_DL, MAX_MG_DL)
+    return GlucoseReading(
+        valueMgDl = limited,
+        trend = trend,
+        deltaMgDl = delta,
+        timestampEpochMs = timestampMs,
+        stale = GlucoseFreshness.isStale(timestampMs, nowEpochMs),
+    )
+}
+
+private const val MIN_MG_DL = 40
+private const val MAX_MG_DL = 400
 
 private fun DexcomShareConfig.cacheKey(): String =
     "${server.trim().uppercase()}|${username.trim().lowercase()}|${applicationId.trim()}"

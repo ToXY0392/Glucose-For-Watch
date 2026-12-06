@@ -190,7 +190,10 @@ data class WatchSyncHealthSnapshot(
 class GlucoseCache(context: Context) {
     private val prefs = context.getSharedPreferences("glucose_cache", Context.MODE_PRIVATE)
 
-    fun save(snapshot: GlucoseSnapshot, receivedAtEpochMs: Long = System.currentTimeMillis()) {
+    /** Keeps [snapshot] unless it is older than the cached reading; returns false when ignored. */
+    fun save(snapshot: GlucoseSnapshot, receivedAtEpochMs: Long = System.currentTimeMillis()): Boolean {
+        val cachedEpochMs = prefs.getLong(GlucoseKeys.TIMESTAMP_EPOCH_MS, 0L)
+        if (GlucoseFreshness.isOutdated(snapshot.timestampEpochMs, cachedEpochMs, receivedAtEpochMs)) return false
         val history = updatedHistory(snapshot)
         prefs.edit()
             .putInt(GlucoseKeys.VALUE_MG_DL, snapshot.valueMgDl)
@@ -202,6 +205,7 @@ class GlucoseCache(context: Context) {
             .putString(GlucoseKeys.HISTORY, history.joinToString(","))
             .putLong(KEY_LAST_PHONE_UPDATE_RECEIVED_AT, receivedAtEpochMs)
             .apply()
+        return true
     }
 
     fun load(): GlucoseSnapshot? {

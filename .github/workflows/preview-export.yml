@@ -13,6 +13,9 @@ on:
       - 'scripts/qa/generate_preview_gallery.py'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   export-mobile-previews:
     name: Export mobile home PNG gallery
@@ -21,7 +24,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use preinstalled JDK 17
         run: |
@@ -36,7 +39,7 @@ jobs:
         run: bash ./scripts/qa/export_app_previews.sh
 
       - name: Upload preview gallery artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mobile-home-preview-gallery
           path: |

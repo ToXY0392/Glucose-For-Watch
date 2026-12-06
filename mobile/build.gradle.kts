@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -9,8 +10,26 @@ plugins {
 val gfwVersionCode = providers.gradleProperty("gfwVersionCode").get().toInt()
 val gfwVersionName = providers.gradleProperty("gfwVersionName").get()
 
+// Release key from the root keystore.properties (git-ignored, owner's machine only). Without it,
+// release keeps the debug key as before (CI, other machines). Same key as :wear: one applicationId.
+val releaseKeystore =
+    rootProject.file("keystore.properties").takeIf { it.isFile }?.let { file ->
+        Properties().apply { file.inputStream().use { load(it) } }
+    }
+
 android {
     namespace = "com.glucoseforwatch.mobile"
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = rootProject.file(releaseKeystore.getProperty("storeFile"))
+                storePassword = releaseKeystore.getProperty("storePassword")
+                keyAlias = releaseKeystore.getProperty("keyAlias")
+                keyPassword = releaseKeystore.getProperty("keyPassword")
+            }
+        }
+    }
     compileSdk {
         // 37.1: Compose 1.13 (compose-bom 2026.11.01) requires it in its AAR metadata.
         version = release(37) { minorApiLevel = 1 }
@@ -39,8 +58,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Local ProGuard/Doze validation only — no production keystore yet.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 
