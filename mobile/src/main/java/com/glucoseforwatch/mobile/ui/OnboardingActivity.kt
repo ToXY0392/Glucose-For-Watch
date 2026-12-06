@@ -26,6 +26,7 @@ import com.glucoseforwatch.mobile.settings.LegalConsentStore
 import com.glucoseforwatch.mobile.ui.compose.OnboardingActions
 import com.glucoseforwatch.mobile.ui.compose.OnboardingScreen
 import com.glucoseforwatch.mobile.watch.WatchAdbDiscovery
+import com.glucoseforwatch.mobile.watch.WatchStatusVerifier
 import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -235,8 +236,16 @@ class OnboardingActivity : ComponentActivity() {
                 if (uiState.step != OnboardingStep.CONFIGURING) return@launch
                 result.fold(
                     onSuccess = {
+                        val confirmed = watchAppConfirmed(uiState.selectedWatchId)
+                        if (uiState.step != OnboardingStep.CONFIGURING) return@launch
                         val name = uiState.watches.firstOrNull { it.nodeId == uiState.selectedWatchId }?.displayName
-                        uiState = uiState.copy(step = OnboardingStep.WATCH_DONE, doneWatchName = name ?: "Votre montre", message = null)
+                        uiState =
+                            uiState.copy(
+                                step = OnboardingStep.WATCH_DONE,
+                                doneWatchName = name ?: "Votre montre",
+                                message = if (confirmed) null else NOT_CONFIRMED_MESSAGE,
+                                messageIsError = !confirmed,
+                            )
                     },
                     onFailure = { error ->
                         goTo(OnboardingStep.READ_CODE)
@@ -244,6 +253,19 @@ class OnboardingActivity : ComponentActivity() {
                     },
                 )
             }
+    }
+
+    /**
+     * The install went to a host found on the Wi-Fi: ask the watch chosen on screen 2 (by its Data Layer
+     * node) whether the app is now there. Up to ~20 s, since a freshly installed app may answer late.
+     */
+    private suspend fun watchAppConfirmed(nodeId: String): Boolean {
+        if (nodeId.isBlank()) return false
+        repeat(STATUS_ATTEMPTS) {
+            val status = runCatching { WatchStatusVerifier(this).requestStatus(nodeId) }.getOrNull()
+            if (status?.appInstalled == true) return true
+        }
+        return false
     }
 
     private fun cancelConfigure() {
@@ -334,6 +356,11 @@ class OnboardingActivity : ComponentActivity() {
         private const val KEY_SENSOR_SERIAL = "sensor_serial"
         private const val SEARCH_POLL_MS = 1_500L
         private const val NOT_FOUND_AFTER_MS = 20_000L
+
+        /** WatchStatusVerifier waits 4 s per request: 5 tries ≈ 20 s. */
+        private const val STATUS_ATTEMPTS = 5
+        private const val NOT_CONFIRMED_MESSAGE =
+            "Installée, mais la montre n’a pas encore répondu. Ouvrez l’appli sur la montre."
         private const val ANDROID_17 = 37
         private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
         private val BLUETOOTH_PERMISSIONS =

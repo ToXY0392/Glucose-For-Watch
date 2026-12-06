@@ -620,6 +620,7 @@ private fun WatchDoneScreen(state: OnboardingUiState, actions: OnboardingActions
             "Ajoutez la tuile ou la complication Glucose For Watch sur votre cadran pour voir la valeur d’un coup d’œil.",
             small = true,
         )
+        state.message?.let { Message(it, state.messageIsError) }
     }
 }
 
