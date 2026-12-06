@@ -11,14 +11,14 @@ fun CguScreen(
 ) {
     LegalPageScreen(
         title = "Conditions d’utilisation",
-        sections = SECTIONS,
+        sections = CGU_SECTIONS,
         footnote = "Version du 5 décembre 2026.",
         onBack = onBackClick,
         modifier = modifier,
     )
 }
 
-private val SECTIONS =
+internal val CGU_SECTIONS =
     listOf(
         LegalSection(
             heading = "1. Éditeur",

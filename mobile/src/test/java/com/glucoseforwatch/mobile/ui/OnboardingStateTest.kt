@@ -9,9 +9,16 @@ import org.junit.Test
 
 class OnboardingStateTest {
     @Test
-    fun first_launch_starts_on_welcome_reconfigure_on_watch_choice() {
+    fun first_launch_starts_on_welcome_reconfigure_on_watch_choice_sensor_change_on_search() {
         assertEquals(OnboardingStep.WELCOME, OnboardingFlow.start(reconfigure = false))
         assertEquals(OnboardingStep.CHOOSE_WATCH, OnboardingFlow.start(reconfigure = true))
+        assertEquals(OnboardingStep.SEARCHING, OnboardingFlow.start(reconfigure = false, changeSensor = true))
+    }
+
+    @Test
+    fun sensor_change_leaves_from_the_search() {
+        assertNull(OnboardingFlow.back(OnboardingStep.SEARCHING, reconfigure = false, changeSensor = true))
+        assertEquals(OnboardingStep.SEARCHING, OnboardingFlow.back(OnboardingStep.SENSOR_FOUND, reconfigure = false, changeSensor = true))
     }
 
     @Test
@@ -37,10 +44,11 @@ class OnboardingStateTest {
     }
 
     @Test
-    fun start_needs_both_boxes() {
-        assertFalse(OnboardingUiState(OnboardingStep.WELCOME, understood = true).canStart)
-        assertFalse(OnboardingUiState(OnboardingStep.WELCOME, accepted = true).canStart)
-        assertTrue(OnboardingUiState(OnboardingStep.WELCOME, understood = true, accepted = true).canStart)
+    fun start_needs_all_three() {
+        assertFalse(OnboardingUiState(OnboardingStep.WELCOME, understood = true, accepted = true).canStart)
+        assertFalse(OnboardingUiState(OnboardingStep.WELCOME, accepted = true, privacyRead = true).canStart)
+        assertFalse(OnboardingUiState(OnboardingStep.WELCOME, understood = true, privacyRead = true).canStart)
+        assertTrue(OnboardingUiState(OnboardingStep.WELCOME, understood = true, accepted = true, privacyRead = true).canStart)
     }
 
     private val target = WatchAdbTarget("adb-3A251RTJWWKFFD-DKGmGk", "192.168.1.107", 36841, 45775)

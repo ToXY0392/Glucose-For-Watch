@@ -166,12 +166,14 @@ class BleHomePreviewExporterTest {
         batteryUnrestricted = true,
         dexcomUsername = "utilisateur",
         dexcomConfigured = true,
+        sensorName = sensorName,
     )
 
     private val noActions = SettingsDrawerActions(
         onClose = {},
         onSelectWatch = {},
         onReconfigureWatch = {},
+        onChangeSensor = {},
         onUnitSelected = {},
         onAppearanceSelected = {},
         onAutoSendChange = {},

@@ -87,6 +87,8 @@ data class SettingsDrawerActions(
     val onClose: () -> Unit,
     val onSelectWatch: (ConnectedWatchNode) -> Unit,
     val onReconfigureWatch: () -> Unit,
+    /** « Changer de capteur »: forget the sensor in use, then search the new one. */
+    val onChangeSensor: () -> Unit,
     val onUnitSelected: (GlucoseDisplayUnit) -> Unit,
     val onAppearanceSelected: (AppearanceMode) -> Unit,
     val onAutoSendChange: (Boolean) -> Unit,
@@ -96,7 +98,7 @@ data class SettingsDrawerActions(
     val onOpenLegal: (LegalPage) -> Unit,
 )
 
-private enum class DrawerCard { WATCH, UNIT, APPEARANCE, BACKGROUND, DEXCOM, ABOUT }
+private enum class DrawerCard { SENSOR, WATCH, UNIT, BACKGROUND, APPEARANCE, DEXCOM, ABOUT }
 
 /** Unit and Apparence cards close this long after a choice, so the user sees the segment move. */
 private const val UNIT_CLOSE_DELAY_MS = 300L
@@ -156,6 +158,16 @@ fun SettingsDrawer(
                     AccordionCard(
                         index = 0,
                         motion = motion,
+                        icon = R.drawable.ic_sensors_24,
+                        title = "Capteur",
+                        summary = state.sensorSummary,
+                        summaryDot = if (state.sensorName != null) BlePalette.Connected else BlePalette.Disconnected,
+                        expanded = open[DrawerCard.SENSOR] == true,
+                        onToggle = { toggle(DrawerCard.SENSOR) },
+                    ) { SensorBody(actions) }
+                    AccordionCard(
+                        index = 1,
+                        motion = motion,
                         icon = R.drawable.ic_watch_24,
                         title = "Montre",
                         summary = state.watchSummary,
@@ -164,7 +176,7 @@ fun SettingsDrawer(
                         onToggle = { toggle(DrawerCard.WATCH) },
                     ) { WatchBody(state, actions) }
                     AccordionCard(
-                        index = 1,
+                        index = 2,
                         motion = motion,
                         icon = R.drawable.ic_straighten_24,
                         title = "Unité de glycémie",
@@ -181,7 +193,16 @@ fun SettingsDrawer(
                         }
                     }
                     AccordionCard(
-                        index = 2,
+                        index = 3,
+                        motion = motion,
+                        icon = R.drawable.ic_battery_full_24,
+                        title = "Arrière-plan",
+                        summary = state.backgroundSummary,
+                        expanded = open[DrawerCard.BACKGROUND] == true,
+                        onToggle = { toggle(DrawerCard.BACKGROUND) },
+                    ) { BackgroundBody(state, actions) }
+                    AccordionCard(
+                        index = 4,
                         motion = motion,
                         icon = R.drawable.ic_contrast_24,
                         title = "Apparence",
@@ -198,16 +219,7 @@ fun SettingsDrawer(
                         }
                     }
                     AccordionCard(
-                        index = 3,
-                        motion = motion,
-                        icon = R.drawable.ic_battery_full_24,
-                        title = "Arrière-plan",
-                        summary = state.backgroundSummary,
-                        expanded = open[DrawerCard.BACKGROUND] == true,
-                        onToggle = { toggle(DrawerCard.BACKGROUND) },
-                    ) { BackgroundBody(state, actions) }
-                    AccordionCard(
-                        index = 4,
+                        index = 5,
                         motion = motion,
                         icon = R.drawable.ic_cloud_24,
                         title = "Dexcom Share",
@@ -217,7 +229,7 @@ fun SettingsDrawer(
                         onToggle = { toggle(DrawerCard.DEXCOM) },
                     ) { DexcomBody(state, actions) }
                     AccordionCard(
-                        index = 5,
+                        index = 6,
                         motion = motion,
                         icon = R.drawable.ic_info_24,
                         title = "À propos",
@@ -264,7 +276,7 @@ private fun AccordionCard(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = 64.dp)
-                    .clickable(role = Role.Button, onClick = onToggle)
+                    .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onToggle)
                     .semantics { stateDescription = if (expanded) "Déplié" else "Replié" }
                     .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -356,7 +368,7 @@ private fun WatchBody(state: SettingsDrawerUiState, actions: SettingsDrawerActio
                     icon = R.drawable.ic_watch_24,
                     title = watch.displayName,
                     subtitle = "Reliée au téléphone",
-                    modifier = Modifier.selectable(selected = selected, role = Role.RadioButton) { actions.onSelectWatch(watch) },
+                    modifier = Modifier.selectable(selected = selected, interactionSource = null, indication = null, role = Role.RadioButton) { actions.onSelectWatch(watch) },
                 ) {
                     RadioButton(
                         selected = selected,
@@ -369,6 +381,24 @@ private fun WatchBody(state: SettingsDrawerUiState, actions: SettingsDrawerActio
     }
     SettingRow(R.drawable.ic_widgets_24, "Tuile et complication", "À ajouter depuis le cadran de la montre")
     CardButton("Reconfigurer la montre", actions.onReconfigureWatch)
+}
+
+/** Capteur card (mockup seq 276): how to switch to a new sensor. */
+@Composable
+private fun SensorBody(actions: SettingsDrawerActions) {
+    SettingRow(
+        R.drawable.ic_refresh_24,
+        "Nouveau capteur ?",
+        "Associez-le d’abord dans l’appli Dexcom, puis touchez « Changer de capteur ». " +
+            "Les premières valeurs arrivent après le démarrage du capteur (environ 30 min).",
+    )
+    CardButton("Changer de capteur", actions.onChangeSensor)
+    Text(
+        "L’ancien capteur sera oublié.",
+        style = SubtitleStyle,
+        color = BlePalette.InkSecondary,
+        modifier = Modifier.padding(top = 4.dp),
+    )
 }
 
 /** Two-segment unit picker; the chosen segment is raised. */
@@ -413,7 +443,7 @@ private fun RowScope.UnitSegment(label: String, selected: Boolean, onClick: () -
                 .weight(1f)
                 .height(34.dp)
                 .then(if (selected) Modifier.shadow(2.dp, shape).background(BlePalette.SegmentSelected, shape) else Modifier)
-                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
+                .selectable(selected = selected, interactionSource = null, indication = null, role = Role.RadioButton, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -558,7 +588,7 @@ private fun ReadOnlyField(label: String, value: String, masked: Boolean = false)
 @Composable
 private fun LegalLink(@DrawableRes icon: Int, text: String, onClick: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick).padding(vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick).padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {

@@ -5,7 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.IndicationNodeFactory
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -42,6 +49,13 @@ internal class BleColors(
     val segmentSelected: Color,
     val switchThumb: Color,
     val drawerVeil: Color,
+    /** G-signal logo (seq 277): tile, then the green → gold of its outline and stroke. */
+    val logoTile: Color,
+    val logoStart: Color,
+    val logoEnd: Color,
+    /** « For Watch » of the name, green → gold. */
+    val wordStart: Color,
+    val wordEnd: Color,
 )
 
 /** Light mockup, validated 2026-12-02 (v48 → v116). */
@@ -73,6 +87,11 @@ internal val LightBleColors =
         segmentSelected = Color.White,
         switchThumb = Color.White,
         drawerVeil = Color(0x61FFFFFF),
+        logoTile = Color.White,
+        logoStart = Color(0xFF34A853),
+        logoEnd = Color(0xFFB39E00),
+        wordStart = Color(0xFF1E7B3A),
+        wordEnd = Color(0xFF7A6A00),
     )
 
 /** Dark mockup, validated 2026-12-03 (seq 121 background, seq 122 full glass). */
@@ -94,6 +113,11 @@ internal val DarkBleColors =
         segmentSelected = Color(0x3DFFFFFF),
         switchThumb = Color(0xFF121412),
         drawerVeil = Color(0x730C0E0C),
+        logoTile = Color(0xFF1D1B20),
+        logoStart = Color(0xFF5BB974),
+        logoEnd = Color(0xFFF2D35B),
+        wordStart = Color(0xFF7FD08F),
+        wordEnd = Color(0xFFF2D35B),
     )
 
 internal val LocalBleColors = staticCompositionLocalOf { LightBleColors }
@@ -135,6 +159,17 @@ internal object BlePalette {
         @Composable @ReadOnlyComposable get() = LocalBleColors.current.connected
     val Disconnected: Color
         @Composable @ReadOnlyComposable get() = LocalBleColors.current.disconnected
+
+    val LogoTile: Color
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current.logoTile
+    val LogoGradientStart: Color
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current.logoStart
+    val LogoGradientEnd: Color
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current.logoEnd
+    val WordmarkStart: Color
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current.wordStart
+    val WordmarkEnd: Color
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current.wordEnd
 }
 
 /** True when the screen must be drawn dark for [mode]. */
@@ -155,9 +190,31 @@ internal fun ComponentActivity.setBleContent(content: @Composable () -> Unit) {
     enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
     setContent {
         BleTheme(mode) {
-            MaterialTheme(colorScheme = if (mode.isDark()) darkColorScheme() else lightColorScheme(), content = content)
+            MaterialTheme(colorScheme = if (mode.isDark()) darkColorScheme() else lightColorScheme()) {
+                NoTouchHighlight(content)
+            }
         }
     }
+}
+
+/** Touch gives no grey highlight anywhere (user choice 2026-12-06): no ripple, no indication. */
+private object NoIndication : IndicationNodeFactory {
+    override fun create(interactionSource: InteractionSource): DelegatableNode = object : Modifier.Node() {}
+
+    override fun equals(other: Any?): Boolean = other === this
+
+    override fun hashCode(): Int = 0
+}
+
+/** Place inside MaterialTheme (which sets its own ripple): removes the touch highlight below it. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun NoTouchHighlight(content: @Composable () -> Unit) {
+    CompositionLocalProvider(
+        LocalIndication provides NoIndication,
+        LocalRippleConfiguration provides null,
+        content = content,
+    )
 }
 
 /** Provides the light or dark mockup colors to [content]. */
