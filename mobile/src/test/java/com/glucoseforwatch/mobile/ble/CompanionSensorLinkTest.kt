@@ -71,6 +71,18 @@ class CompanionSensorLinkTest {
     }
 
     @Test
+    fun reading_dated_in_future_does_not_block_the_next_ones() {
+        // Phone clock was 2 h ahead, then corrected.
+        store.record("DXCMNV", message(glucose = 115), now + 2 * 60 * 60_000L)
+
+        val next = store.record("DXCMNV", message(glucose = 123), now)
+
+        assertEquals(123, next?.valueMgDl)
+        val connected = link().state() as SensorLinkState.Connected
+        assertEquals(123, connected.reading.valueMgDl)
+    }
+
+    @Test
     fun a_new_sensor_drops_the_old_reading() {
         store.record("DXCMNV", message(glucose = 115), now)
 

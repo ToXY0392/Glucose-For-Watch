@@ -61,12 +61,15 @@ class WearDataLayerListenerService : WearableListenerService() {
                 if (sourcePhoneNodeId.isNotBlank()) {
                     cache.recordLastPhoneNodeId(sourcePhoneNodeId)
                 }
-                cache.save(snapshot)
+                // An older reading than the cached one (out-of-order push) is acked but never shown.
+                val saved = cache.save(snapshot)
                 cache.clearRefreshStatus()
                 GlucoseSyncCoordinator.endSync()
                 sendAck(cache, healthMonitor, snapshot.timestampEpochMs, sequenceId)
-                requestTileUpdateImmediate()
-                notifyComplicationReading(snapshot, sequenceId)
+                if (saved) {
+                    requestTileUpdateImmediate()
+                    notifyComplicationReading(snapshot, sequenceId)
+                }
                 healthMonitor.updateAndReport()
                 continue
             }

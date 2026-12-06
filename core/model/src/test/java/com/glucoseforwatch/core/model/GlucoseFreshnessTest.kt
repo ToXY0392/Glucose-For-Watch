@@ -22,4 +22,32 @@ class GlucoseFreshnessTest {
     fun missingTimestamp_isStale() {
         assertTrue(GlucoseFreshness.isStale(0L, now))
     }
+
+    @Test
+    fun readingSlightlyAhead_isFresh() {
+        assertFalse(GlucoseFreshness.isStale(now + GlucoseFreshness.MAX_FUTURE_SKEW_MS, now))
+    }
+
+    @Test
+    fun readingFarInFuture_isStale() {
+        assertTrue(GlucoseFreshness.isStale(now + GlucoseFreshness.MAX_FUTURE_SKEW_MS + 1, now))
+        assertTrue(GlucoseFreshness.isStale(now + 30 * 60_000L, now))
+    }
+
+    @Test
+    fun olderThanKeptReading_isOutdated() {
+        assertTrue(GlucoseFreshness.isOutdated(now - 10 * 60_000L, previousEpochMs = now - 5 * 60_000L, nowEpochMs = now))
+        assertFalse(GlucoseFreshness.isOutdated(now - 5 * 60_000L, previousEpochMs = now - 5 * 60_000L, nowEpochMs = now))
+        assertFalse(GlucoseFreshness.isOutdated(now, previousEpochMs = now - 5 * 60_000L, nowEpochMs = now))
+    }
+
+    @Test
+    fun nothingKept_isNeverOutdated() {
+        assertFalse(GlucoseFreshness.isOutdated(now - 60 * 60_000L, previousEpochMs = 0L, nowEpochMs = now))
+    }
+
+    @Test
+    fun keptReadingInFuture_doesNotBlockOlderOnes() {
+        assertFalse(GlucoseFreshness.isOutdated(now, previousEpochMs = now + 2 * 60 * 60_000L, nowEpochMs = now))
+    }
 }
