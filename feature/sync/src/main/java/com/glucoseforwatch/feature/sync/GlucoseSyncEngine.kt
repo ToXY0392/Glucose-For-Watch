@@ -1,5 +1,6 @@
 package com.glucoseforwatch.feature.sync
 
+import com.glucoseforwatch.core.model.GlucoseFreshness
 import com.glucoseforwatch.core.model.GlucoseReading
 
 /** Fetches the latest reading from a configured glucose source (e.g. Dexcom Share). */
@@ -44,6 +45,7 @@ class GlucoseSyncEngine(
     private val wearSync: WearSyncPort,
     private val refreshStatus: RefreshStatusPort,
     private val pendingPush: PendingPushPort? = null,
+    private val nowEpochMs: () -> Long = System::currentTimeMillis,
 ) {
     /** Runs a full sync pass; returns whether the reading changed plus watch delivery outcome. */
     suspend fun run(
@@ -55,9 +57,16 @@ class GlucoseSyncEngine(
         val reading = source.latest()
         syncState.recordFetchedReading(reading.timestampEpochMs)
 
-        val hasNewReading = previous.lastPushedReadingTimestampEpochMs != reading.timestampEpochMs
+        // A source can fall back to an older reading (e.g. Share lagging behind Bluetooth): never send it.
+        val isOutdated =
+            GlucoseFreshness.isOutdated(
+                candidateEpochMs = reading.timestampEpochMs,
+                previousEpochMs = previous.lastPushedReadingTimestampEpochMs,
+                nowEpochMs = nowEpochMs(),
+            )
+        val hasNewReading = !isOutdated && previous.lastPushedReadingTimestampEpochMs != reading.timestampEpochMs
         val hasPendingPush = pendingPush?.hasPending() == true
-        val shouldPushToWatch = hasNewReading || forcePushCurrentReading || hasPendingPush
+        val shouldPushToWatch = !isOutdated && (hasNewReading || forcePushCurrentReading || hasPendingPush)
 
         var watchDelivery = WatchDeliveryStatus.NOT_APPLICABLE
 

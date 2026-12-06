@@ -1,6 +1,7 @@
 package com.glucoseforwatch.mobile.ble
 
 import android.content.Context
+import com.glucoseforwatch.core.model.GlucoseFreshness
 import com.glucoseforwatch.core.model.GlucoseReading
 
 /** What the companion listener last saw: the sensor in use and its latest reading (plain prefs, no secret). */
@@ -63,7 +64,13 @@ class CompanionSensorStore(context: Context) {
         saveSensorSeen(sensorName)
         val previous = load().reading
         val reading = message.toReading(receivedAtEpochMs, previous)
-        if (previous != null && reading.timestampEpochMs <= previous.timestampEpochMs + SAME_READING_MS) return null
+        // A stored reading dated in the future (phone clock set back since) must not block the next ones.
+        if (previous != null &&
+            !GlucoseFreshness.isInFuture(previous.timestampEpochMs, receivedAtEpochMs) &&
+            reading.timestampEpochMs <= previous.timestampEpochMs + SAME_READING_MS
+        ) {
+            return null
+        }
         prefs.edit()
             .putInt(KEY_VALUE, reading.valueMgDl)
             .putString(KEY_TREND, reading.trend)
