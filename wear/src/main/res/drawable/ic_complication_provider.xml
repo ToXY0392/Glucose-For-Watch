@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
-    android:antialias="true"
-    android:src="@drawable/ic_wear_launcher_foreground" />
+<!-- Complication picker icon: G-signal logo alone (green to gold), readable on the dark picker. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M67,33 A24,24 0 1 0 74,50 L57,50"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="10">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="74"
+                android:endY="26"
+                android:startX="26"
+                android:startY="74"
+                android:type="linear">
+                <item android:color="#FF34A853" android:offset="0" />
+                <item android:color="#FFB39E00" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
