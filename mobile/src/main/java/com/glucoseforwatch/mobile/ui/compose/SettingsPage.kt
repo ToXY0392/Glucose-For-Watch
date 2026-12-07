@@ -464,16 +464,8 @@ private fun LanguagePill(onSelect: (String) -> Unit) {
             modifier =
                 Modifier
                     .heightIn(min = 32.dp)
-                    // Same glass, rim, glow and shadow as the settings cards.
-                    .glow(shape, BlePalette.Glow)
-                    .then(
-                        if (BlePalette.Elevated) {
-                            Modifier.shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
-                        } else {
-                            Modifier
-                        },
-                    )
-                    // Lighter glass than the cards so the small pill does not read as a white block.
+                    // Card glass and rim, lighter and without glow or shadow.
+
                     .background(BlePalette.Glass.copy(alpha = BlePalette.Glass.alpha * PILL_GLASS_ALPHA), shape)
                     .border(1.5.dp, BlePalette.Rim, shape)
                     .clip(shape)
