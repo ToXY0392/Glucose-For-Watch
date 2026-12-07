@@ -14,7 +14,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Préparation de la compatibilité Android 17 (API 37) et améliorations des tuiles/complications Wear OS.
 - Guide de configuration et de compatibilité xDrip+.
 - Intro animée au démarrage (logo G vert → or qui se trace, contour qui fait le tour de la tuile), fondu vers l'accueil ; pas rejouée quand l'appli était seulement en arrière-plan.
-- Tiroir : carte **Capteur** avec « Changer de capteur » (l'ancien capteur est oublié définitivement, recherche du nouveau).
+- Tiroir : carte **Capteur** avec « Nouveau capteur » (l'ancien capteur est oublié définitivement, recherche du nouveau).
+- Tiroir : unité et apparence en cartes fixes à interrupteur (« Unité de glycémie : mg/dL ⇄ mmol/L », « Apparence : Clair ⇄ Sombre »).
 - Bienvenue : conditions et politique de confidentialité lues en plein écran jusqu'au bout avant de les accepter.
 - Animations sobres sur l'accueil, le tiroir et le premier lancement (entrées en vague, anneaux synchronisés autour des pastilles, grand validé vert).
 
