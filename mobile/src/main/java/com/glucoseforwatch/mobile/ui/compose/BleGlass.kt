@@ -107,7 +107,7 @@ internal fun BleBackground(modifier: Modifier = Modifier) {
  * through as stacked white layers.
  */
 internal fun Modifier.glow(shape: Shape, color: Color): Modifier =
-    drawWithCache {
+    if (color.alpha == 0f) this else drawWithCache {
         val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
         val paint =
             android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
@@ -132,7 +132,13 @@ internal fun WhiteGlassCard(
         modifier =
             modifier
                 .glow(shape, BlePalette.Glow)
-                .shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                .then(
+                    if (BlePalette.Elevated) {
+                        Modifier.shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                    } else {
+                        Modifier
+                    },
+                )
                 .background(BlePalette.Glass, shape)
                 .border(1.5.dp, BlePalette.Rim, shape),
         content = content,
@@ -211,7 +217,13 @@ internal fun GlassIconBubble(
             modifier
                 .pressScale(interaction)
                 .size(48.dp)
-                .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                .then(
+                    if (BlePalette.Elevated) {
+                        Modifier.shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                    } else {
+                        Modifier
+                    },
+                )
                 .background(BlePalette.Fill, CircleShape)
                 .border(1.dp, BlePalette.BubbleStroke, CircleShape),
     ) {
