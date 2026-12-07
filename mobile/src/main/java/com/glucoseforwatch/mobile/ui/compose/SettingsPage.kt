@@ -464,12 +464,22 @@ private fun LanguagePill(onSelect: (String) -> Unit) {
             modifier =
                 Modifier
                     .heightIn(min = 32.dp)
+                    // Same glass, rim, glow and shadow as the settings cards.
+                    .glow(shape, BlePalette.Glow)
+                    .then(
+                        if (BlePalette.Elevated) {
+                            Modifier.shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                        } else {
+                            Modifier
+                        },
+                    )
+                    .background(BlePalette.Glass, shape)
+                    .border(1.5.dp, BlePalette.Rim, shape)
                     .clip(shape)
-                    .border(1.5.dp, BlePalette.Icon, shape)
                     .clickable(role = Role.Button) { open = true }
                     .semantics { contentDescription = description }
+                    .padding(horizontal = 12.dp),
 
-                    .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
