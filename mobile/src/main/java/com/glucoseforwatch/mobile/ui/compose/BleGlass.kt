@@ -1,5 +1,6 @@
 package com.glucoseforwatch.mobile.ui.compose
 
+import android.graphics.BlurMaskFilter
 import android.provider.Settings
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.CubicBezierEasing
@@ -22,25 +23,35 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
@@ -90,8 +101,25 @@ internal fun BleBackground(modifier: Modifier = Modifier) {
     }
 }
 
-/** Light 12 dp glow around cards and buttons (mockup 2026-12-07: grey in light mode, white in dark mode). */
-internal fun Modifier.glow(shape: Shape, color: Color): Modifier = dropShadow(shape, Shadow(radius = 12.dp, color = color))
+/**
+ * Light 12 dp glow around cards and buttons (mockup 2026-12-07: grey in light mode, white in dark mode).
+ * Drawn **outside** the shape only: the dark-mode fills are translucent, so a glow under them showed
+ * through as stacked white layers.
+ */
+internal fun Modifier.glow(shape: Shape, color: Color): Modifier =
+    drawWithCache {
+        val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+        val paint =
+            android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                this.color = color.toArgb()
+                maskFilter = BlurMaskFilter(12.dp.toPx(), BlurMaskFilter.Blur.NORMAL)
+            }
+        onDrawBehind {
+            clipPath(path, ClipOp.Difference) {
+                drawIntoCanvas { it.nativeCanvas.drawPath(path.asAndroidPath(), paint) }
+            }
+        }
+    }
 
 /** White glass card: white 92 %, 1.5 dp white rim, light glow, soft shadow. */
 @Composable
@@ -127,37 +155,42 @@ internal fun WhiteActionButton(
     inCard: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        interactionSource = interaction,
-        modifier =
-            modifier
-                .pressScale(interaction)
-                .heightIn(min = 44.dp)
-                .then(if (inCard) Modifier else Modifier.glow(CircleShape, BlePalette.Glow))
-                .background(BlePalette.Fill, CircleShape),
-        shape = CircleShape,
-        colors =
-            ButtonDefaults.buttonColors(
-                containerColor = Color.Transparent,
-                contentColor = BlePalette.Icon,
-                disabledContainerColor = Color.Transparent,
-                disabledContentColor = BlePalette.Icon.copy(alpha = 0.38f),
-            ),
-        border = BorderStroke(1.5.dp, if (inCard) BlePalette.Icon else BlePalette.Rim),
-        contentPadding = PaddingValues(horizontal = 24.dp),
-    ) {
-        if (icon != null) {
-            Icon(
-                painterResource(icon),
-                contentDescription = null,
-                tint = iconTint ?: LocalContentColor.current,
-                modifier = iconModifier.size(18.dp),
-            )
-            Spacer(Modifier.size(8.dp))
+    // The fill is drawn on the button's own size: without the 48 dp touch padding of Material, it
+    // spilled out as a band around the visible pill (mockup 2026-12-07).
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+        Button(
+            onClick = onClick,
+            enabled = enabled,
+            interactionSource = interaction,
+            modifier =
+                modifier
+                    .pressScale(interaction)
+                    .heightIn(min = 48.dp)
+                    .then(if (inCard) Modifier else Modifier.glow(CircleShape, BlePalette.Glow))
+                    .background(BlePalette.Fill, CircleShape),
+            shape = CircleShape,
+            colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = BlePalette.Icon,
+                    disabledContainerColor = Color.Transparent,
+                    disabledContentColor = BlePalette.Icon.copy(alpha = 0.38f),
+                ),
+            border = BorderStroke(1.5.dp, if (inCard) BlePalette.Icon else BlePalette.Rim),
+            elevation = null,
+            contentPadding = PaddingValues(horizontal = 24.dp),
+        ) {
+            if (icon != null) {
+                Icon(
+                    painterResource(icon),
+                    contentDescription = null,
+                    tint = iconTint ?: LocalContentColor.current,
+                    modifier = iconModifier.size(18.dp),
+                )
+                Spacer(Modifier.size(8.dp))
+            }
+            Text(text, style = ButtonLabelStyle)
         }
-        Text(text, style = ButtonLabelStyle)
     }
 }
 
