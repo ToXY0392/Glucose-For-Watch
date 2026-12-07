@@ -118,7 +118,7 @@ class MainActivity : ComponentActivity() {
                         },
                         onSyncClick = { lifecycleScope.launch { runManualSync() } },
                         drawerVisible = drawerOpen,
-                        drawerState = drawerState,
+                        drawerState = drawerState?.copy(sensorConnected = homeState?.sensorOk == true),
                         drawerActions = drawerActions,
                     )
                     AnimatedVisibility(

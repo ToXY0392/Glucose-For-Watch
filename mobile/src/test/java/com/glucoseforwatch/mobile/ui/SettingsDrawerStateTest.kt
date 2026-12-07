@@ -41,6 +41,13 @@ class SettingsDrawerStateTest {
     }
 
     @Test
+    fun remembered_sensor_is_not_shown_connected() {
+        val remembered = state().copy(sensorName = "DXCM1A")
+        assertFalse(remembered.sensorConnected)
+        assertTrue(remembered.copy(sensorConnected = true).sensorConnected)
+    }
+
+    @Test
     fun unit_summary_follows_saved_unit() {
         assertEquals("mg/dL", state(unit = GlucoseDisplayUnit.MG_DL).unitLabel)
         assertEquals("mmol/L", state(unit = GlucoseDisplayUnit.MMOL_L).unitLabel)
