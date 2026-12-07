@@ -91,7 +91,7 @@ fun BleHomeScreen(
                         icon = R.drawable.ic_menu_24,
                         contentDescription = "Ouvrir le menu",
                         onClick = onMenuClick,
-                        tint = BlePalette.InkSecondary,
+                        tint = BlePalette.Icon,
                         modifier = Modifier.align(Alignment.CenterStart),
                     )
                     Wordmark(22.sp)
@@ -110,7 +110,7 @@ fun BleHomeScreen(
                     }
                 }
                 Text(
-                    text = "Glucose For Watch · version $versionName",
+                    text = brandText("Glucose For Watch · version $versionName"),
                     style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center),
                     color = BlePalette.InkSecondary,
                     modifier = Modifier.fillMaxWidth().enter(500).padding(top = 8.dp, bottom = 24.dp),
@@ -267,6 +267,7 @@ private fun SyncButton(enabled: Boolean, onClick: () -> Unit) {
         icon = if (done) R.drawable.ic_check_circle_24 else R.drawable.ic_refresh_24,
         iconTint = if (done) BlePalette.Connected else null,
         iconModifier = Modifier.spinning(busy),
+        inCard = true,
     )
 }
 

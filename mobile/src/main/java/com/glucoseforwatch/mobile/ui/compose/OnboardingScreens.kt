@@ -182,9 +182,9 @@ private fun WelcomeScreen(state: OnboardingUiState, actions: OnboardingActions) 
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Icon(painterResource(R.drawable.ic_health_and_safety_24), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(28.dp))
+                    Icon(painterResource(R.drawable.ic_health_and_safety_24), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(28.dp))
                     Text(
-                        "Glucose For Watch ne remplace pas votre appli Dexcom. Ne prenez pas de décision de traitement à partir de la montre.",
+                        brandText("Glucose For Watch ne remplace pas votre appli Dexcom. Ne prenez pas de décision de traitement à partir de la montre."),
                         style = BodySmall.copy(textAlign = TextAlign.Center),
                         color = BlePalette.InkSecondary,
                     )
@@ -254,10 +254,10 @@ private fun DocRow(doc: LegalDoc, done: Boolean, onOpen: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Box(
-            Modifier.size(40.dp).background(BlePalette.Surface, CircleShape).border(1.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
+            Modifier.size(40.dp).background(BlePalette.Fill, CircleShape).border(1.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(doc.icon), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(22.dp))
+            Icon(painterResource(doc.icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(22.dp))
         }
         Column(Modifier.weight(1f)) {
             Text(doc.title, style = TextStyle(fontSize = 16.sp, lineHeight = 22.sp), color = BlePalette.Ink)
@@ -379,7 +379,7 @@ private fun ScrollHint() {
         Icon(
             painterResource(R.drawable.ic_arrow_back_24),
             contentDescription = null,
-            tint = BlePalette.InkSecondary,
+            tint = BlePalette.Icon,
             modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = -90f; translationY = bounce * 3.dp.toPx() },
         )
         Text("Faites défiler", style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
@@ -775,7 +775,7 @@ private fun WideButton(text: String, onClick: () -> Unit, enabled: Boolean = tru
     WhiteActionButton(text = text, onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp))
 }
 
-/** 96 dp white disc with a thin grey ring (mockup hero icon). [alive]: the disc floats and the watch buzzes. */
+/** 96 dp disc with a white rim and glow (mockup 2026-12-07). [alive]: the disc floats and the watch buzzes. */
 @Composable
 private fun HeroDisc(@DrawableRes icon: Int, alive: Boolean = false) {
     Box(
@@ -784,14 +784,15 @@ private fun HeroDisc(@DrawableRes icon: Int, alive: Boolean = false) {
                 .wave(Entrance.POP)
                 .then(if (alive) Modifier.floating() else Modifier)
                 .size(96.dp)
-                .background(BlePalette.Surface, CircleShape)
-                .border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
+                .glow(CircleShape, BlePalette.Glow)
+                .background(BlePalette.Fill, CircleShape)
+                .border(1.5.dp, BlePalette.Rim, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painterResource(icon),
             contentDescription = null,
-            tint = BlePalette.Ink,
+            tint = BlePalette.Icon,
             modifier = Modifier.size(48.dp).then(if (alive) Modifier.buzz() else Modifier),
         )
     }
@@ -824,7 +825,7 @@ private fun WorkingDisc(@DrawableRes icon: Int) {
         } else {
             0f
         }
-    val ink = BlePalette.Ink
+    val ink = BlePalette.Icon
     Box(Modifier.wave(Entrance.POP).size(112.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(112.dp)) {
             val stroke = 2.dp.toPx()
@@ -839,10 +840,14 @@ private fun WorkingDisc(@DrawableRes icon: Int) {
             )
         }
         Box(
-            Modifier.size(96.dp).background(BlePalette.Surface, CircleShape).border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
+            Modifier
+                .size(96.dp)
+                .glow(CircleShape, BlePalette.Glow)
+                .background(BlePalette.Fill, CircleShape)
+                .border(1.5.dp, BlePalette.Rim, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(48.dp))
+            Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(48.dp))
         }
     }
 }
@@ -850,10 +855,10 @@ private fun WorkingDisc(@DrawableRes icon: Int) {
 @Composable
 private fun SmallDisc(@DrawableRes icon: Int, ring: Color) {
     Box(
-        modifier = Modifier.size(48.dp).background(BlePalette.Surface, CircleShape).border(1.5.dp, ring, CircleShape),
+        modifier = Modifier.size(48.dp).background(BlePalette.Fill, CircleShape).border(1.5.dp, ring, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink)
+        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon)
     }
 }
 
@@ -875,7 +880,7 @@ private fun SubTitle(text: String) {
 @Composable
 private fun Body(text: String, small: Boolean = false) {
     Text(
-        text,
+        brandText(text),
         style = if (small) BodySmall.copy(textAlign = TextAlign.Center) else BodyStyle,
         color = BlePalette.InkSecondary,
         modifier = Modifier.wave(),
@@ -889,7 +894,7 @@ private fun IconNote(@DrawableRes icon: Int, text: String, centered: Boolean = f
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = if (centered) Alignment.CenterVertically else Alignment.Top,
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.InkSecondary, modifier = Modifier.size(20.dp))
+        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(20.dp))
         Text(text, style = BodySmall, color = BlePalette.InkSecondary)
     }
 }
@@ -935,7 +940,7 @@ private fun Spinner() {
 @Composable
 private fun BulletRow(@DrawableRes icon: Int, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink)
+        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon)
         Text(text, style = TextStyle(fontSize = 16.sp, lineHeight = 24.sp), color = BlePalette.Ink)
     }
 }
@@ -947,7 +952,7 @@ private fun TipRow(@DrawableRes icon: Int, text: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink)
+        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon)
         Text(text, style = BodySmall, color = BlePalette.Ink)
     }
 }

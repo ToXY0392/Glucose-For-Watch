@@ -286,11 +286,11 @@ private fun AccordionCard(
                 modifier =
                     Modifier
                         .size(40.dp)
-                        .background(BlePalette.Surface, CircleShape)
+                        .background(BlePalette.Fill, CircleShape)
                         .border(1.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(22.dp))
+                Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(22.dp))
             }
             Column(Modifier.weight(1f)) {
                 Text(title, style = TextStyle(fontSize = 16.sp, lineHeight = 22.sp), color = BlePalette.Ink)
@@ -306,7 +306,7 @@ private fun AccordionCard(
             Icon(
                 painterResource(R.drawable.ic_expand_more_24),
                 contentDescription = null,
-                tint = BlePalette.Ink,
+                tint = BlePalette.Icon,
                 modifier = Modifier.rotate(chevron),
             )
         }
@@ -486,7 +486,7 @@ private fun BackgroundBody(state: SettingsDrawerUiState, actions: SettingsDrawer
         Icon(
             painterResource(if (state.batteryUnrestricted) R.drawable.ic_check_circle_24 else R.drawable.ic_error_24),
             contentDescription = if (state.batteryUnrestricted) "Réglage correct" else "À corriger",
-            tint = BlePalette.Ink,
+            tint = BlePalette.Icon,
         )
     }
     SettingRow(R.drawable.ic_notifications_24, "Notification permanente", "Obligatoire tant que l’envoi automatique tourne.")
@@ -547,7 +547,7 @@ private fun SettingRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink)
+        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon)
         Column(Modifier.weight(1f)) {
             Text(title, style = RowTitleStyle, color = BlePalette.Ink)
             Text(subtitle, style = SubtitleStyle, color = BlePalette.InkSecondary)
@@ -592,8 +592,8 @@ private fun LegalLink(@DrawableRes icon: Int, text: String, onClick: () -> Unit)
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink)
+        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon)
         Text(text, style = RowTitleStyle, color = BlePalette.Ink, modifier = Modifier.weight(1f))
-        Icon(painterResource(R.drawable.ic_chevron_right_24), contentDescription = null, tint = BlePalette.InkSecondary)
+        Icon(painterResource(R.drawable.ic_chevron_right_24), contentDescription = null, tint = BlePalette.Icon)
     }
 }
