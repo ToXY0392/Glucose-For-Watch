@@ -108,13 +108,13 @@ internal fun SectionCard(section: LegalSection) {
             }
             section.blocks.forEach { block ->
                 when (block) {
-                    is LegalBlock.Paragraph -> Text(withBold(block.text), style = BodyStyle, color = BlePalette.Ink)
+                    is LegalBlock.Paragraph -> Text(withBrandGradient(withBold(block.text)), style = BodyStyle, color = BlePalette.Ink)
                     is LegalBlock.Bullets ->
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             block.items.forEach { item ->
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Text("•", style = BodyStyle, color = BlePalette.Ink)
-                                    Text(withBold(item), style = BodyStyle, color = BlePalette.Ink)
+                                    Text(withBrandGradient(withBold(item)), style = BodyStyle, color = BlePalette.Ink)
                                 }
                             }
                         }
