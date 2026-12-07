@@ -250,7 +250,7 @@ internal fun SettingsScaffold(
                         Column(
                             Modifier.fillMaxWidth().padding(start = 56.dp, top = 10.dp, end = 56.dp, bottom = 6.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(14.dp),
                         ) {
                             HeaderTitle(title)
                             headerAction()
@@ -473,7 +473,8 @@ private fun LanguagePill(onSelect: (String) -> Unit) {
                             Modifier
                         },
                     )
-                    .background(BlePalette.Glass, shape)
+                    // Lighter glass than the cards so the small pill does not read as a white block.
+                    .background(BlePalette.Glass.copy(alpha = BlePalette.Glass.alpha * PILL_GLASS_ALPHA), shape)
                     .border(1.5.dp, BlePalette.Rim, shape)
                     .clip(shape)
                     .clickable(role = Role.Button) { open = true }
@@ -519,7 +520,11 @@ private fun LanguagePill(onSelect: (String) -> Unit) {
 /** Flag emoji of a language tag: France for French, United Kingdom for English. */
 private fun flagOf(tag: String): String = if (tag == "en") "\uD83C\uDDEC\uD83C\uDDE7" else "\uD83C\uDDEB\uD83C\uDDF7"
 
+/** Share of the card glass opacity kept on the language pill. */
+private const val PILL_GLASS_ALPHA = 0.55f
+
 /** Mockup frame the settings pages were drawn for. */
+
 
 
 private val MOCKUP_WIDTH = 390.dp
