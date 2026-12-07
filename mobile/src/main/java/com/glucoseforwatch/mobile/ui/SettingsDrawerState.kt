@@ -12,11 +12,12 @@ import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Settings drawer (validated mockup v100 + dark seq 122, seq 277 order): Capteur, Montre, Unité, Arrière-plan, Apparence, Dexcom Share, À propos. */
+/** Réglages page (mockup 2026-12-07): Capteur, Montre, Arrière-plan, Affichage, Dexcom Share, À propos. */
 data class SettingsDrawerUiState(
     val watches: List<ConnectedWatchNode>,
     val selectedWatchId: String,
-    val watchSummary: String,
+    /** Name of the watch that receives the readings, or « Aucune montre ». */
+    val watchTitle: String,
     val watchConnected: Boolean,
     val unit: GlucoseDisplayUnit,
     val appearance: AppearanceMode,
@@ -29,8 +30,14 @@ data class SettingsDrawerUiState(
     /** Same state as the home sensor card: true only while readings arrive (not when only remembered). */
     val sensorConnected: Boolean = false,
 ) {
-    val sensorSummary: String
-        get() = sensorName?.let { "${BleHomeStateMapper.sensorTitle(it)} · N° $it" } ?: "Aucun capteur"
+    val sensorTitle: String
+        get() = sensorName?.let { BleHomeStateMapper.sensorTitle(it) } ?: "Aucun capteur"
+
+    val sensorStatus: String
+        get() = listOfNotNull(sensorName?.let { "N° $it" }, if (sensorConnected) "Connecté" else "Non connecté").joinToString(" · ")
+
+    val watchStatus: String
+        get() = if (watchConnected) "Connectée" else "Non connectée"
 
     val unitLabel: String
         get() = if (unit == GlucoseDisplayUnit.MMOL_L) "mmol/L" else "mg/dL"
@@ -38,8 +45,11 @@ data class SettingsDrawerUiState(
     val appearanceLabel: String
         get() = appearance.label
 
-    val backgroundSummary: String
-        get() = if (autoSendEnabled) "Envoi automatique activé" else "Envoi automatique désactivé"
+    val autoSendLabel: String
+        get() = if (autoSendEnabled) "Activé" else "Désactivé"
+
+    val batteryLabel: String
+        get() = if (batteryUnrestricted) "Sans restriction" else "Restreinte"
 
     val dexcomSummary: String
         get() = if (dexcomConnected) "Connecté" else "Non connecté"
@@ -59,7 +69,7 @@ data class SettingsDrawerUiState(
         ) = SettingsDrawerUiState(
             watches = watches,
             selectedWatchId = selectedWatchId,
-            watchSummary = if (watches.isEmpty()) "Non connectée" else "$selectedWatchName · Connectée",
+            watchTitle = if (watches.isEmpty()) "Aucune montre" else selectedWatchName,
             watchConnected = watches.isNotEmpty(),
             unit = unit,
             appearance = appearance,
@@ -72,7 +82,7 @@ data class SettingsDrawerUiState(
     }
 }
 
-/** Reads every drawer setting off the main thread. */
+/** Reads every setting of the page off the main thread. */
 object SettingsDrawerStateLoader {
     suspend fun load(context: Context): SettingsDrawerUiState = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext

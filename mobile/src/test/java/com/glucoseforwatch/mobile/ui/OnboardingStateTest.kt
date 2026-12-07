@@ -33,7 +33,8 @@ class OnboardingStateTest {
         assertEquals(OnboardingStep.WATCH_DONE, OnboardingFlow.back(OnboardingStep.BLUETOOTH_PERMISSION, reconfigure = false))
         assertEquals(OnboardingStep.BLUETOOTH_PERMISSION, OnboardingFlow.back(OnboardingStep.SEARCHING, reconfigure = false))
         assertEquals(OnboardingStep.SEARCHING, OnboardingFlow.back(OnboardingStep.SENSOR_FOUND, reconfigure = false))
-        assertEquals(OnboardingStep.SENSOR_FOUND, OnboardingFlow.back(OnboardingStep.SHARE_ACCOUNT, reconfigure = false))
+        assertEquals(OnboardingStep.SENSOR_FOUND, OnboardingFlow.back(OnboardingStep.BACKGROUND_SEND, reconfigure = false))
+        assertEquals(OnboardingStep.BACKGROUND_SEND, OnboardingFlow.back(OnboardingStep.SHARE_ACCOUNT, reconfigure = false))
     }
 
     @Test

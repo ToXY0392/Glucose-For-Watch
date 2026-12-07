@@ -3,7 +3,7 @@ package com.glucoseforwatch.mobile.ui
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import com.glucoseforwatch.mobile.watch.WatchAdbTarget
 
-/** First-launch screens (validated mockup v114): welcome, watch, Bluetooth and sensor, Dexcom Share. */
+/** First-launch screens (validated mockup v114 + 2026-12-07): welcome, watch, Bluetooth and sensor, background sending, Dexcom Share. */
 enum class OnboardingStep(val stepLabel: String?) {
     WELCOME(null),
     CHOOSE_WATCH("Étape 1 sur 3"),
@@ -14,6 +14,7 @@ enum class OnboardingStep(val stepLabel: String?) {
     BLUETOOTH_PERMISSION("Étape 2 sur 3"),
     SEARCHING("Étape 3 sur 3"),
     SENSOR_FOUND("Étape 3 sur 3"),
+    BACKGROUND_SEND(null),
     SHARE_ACCOUNT("Facultatif"),
 }
 
@@ -42,7 +43,8 @@ object OnboardingFlow {
             OnboardingStep.BLUETOOTH_PERMISSION -> OnboardingStep.WATCH_DONE
             OnboardingStep.SEARCHING -> if (changeSensor) null else OnboardingStep.BLUETOOTH_PERMISSION
             OnboardingStep.SENSOR_FOUND -> OnboardingStep.SEARCHING
-            OnboardingStep.SHARE_ACCOUNT -> OnboardingStep.SENSOR_FOUND
+            OnboardingStep.BACKGROUND_SEND -> OnboardingStep.SENSOR_FOUND
+            OnboardingStep.SHARE_ACCOUNT -> OnboardingStep.BACKGROUND_SEND
         }
 
     /** After the watch: drawer reconfigure ends there (null); else Bluetooth, skipped when already allowed. */
@@ -73,6 +75,9 @@ data class OnboardingUiState(
     val doneWatchName: String = "",
     val sensorTitle: String = "",
     val sensorSerial: String = "",
+    /** Background sending screen: saved auto-send setting and battery exemption. */
+    val autoSendEnabled: Boolean = true,
+    val batteryUnrestricted: Boolean = false,
 ) {
     val canStart: Boolean
         get() = understood && accepted && privacyRead

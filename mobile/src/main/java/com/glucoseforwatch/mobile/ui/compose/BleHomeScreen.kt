@@ -43,7 +43,6 @@ import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ui.BleHomeUiState
 import com.glucoseforwatch.mobile.ui.BleSensorAction
 import com.glucoseforwatch.mobile.ui.BleSensorIcon
-import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
 import com.glucoseforwatch.mobile.ui.theme.DarkBleColors
 import com.glucoseforwatch.mobile.ui.theme.LocalBleColors
@@ -54,30 +53,23 @@ import kotlin.math.roundToInt
 private const val LOW_BATTERY_PERCENT = 20
 
 /**
- * Bluetooth-first home (validated mockup v114): menu bubble and centered title, then the
- * watch card and the sensor card sharing the height, then the app version. No glucose value.
- * The menu bubble opens [SettingsDrawer] over it.
+ * Bluetooth-first home (validated mockup v114, gear 2026-12-07): centered title and the Réglages
+ * gear on the right, then the watch card and the sensor card sharing the height. No glucose value.
+ * The background is drawn by the activity, once, under every page.
  */
 @Composable
 fun BleHomeScreen(
     state: BleHomeUiState?,
     syncEnabled: Boolean,
-    versionName: String,
     snackbarHostState: SnackbarHostState,
-    onMenuClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     onSensorActionClick: (BleSensorAction) -> Unit,
     onSyncClick: () -> Unit,
-    drawerVisible: Boolean,
-    drawerState: SettingsDrawerUiState?,
-    drawerActions: SettingsDrawerActions,
     motionEnabled: Boolean = true,
-    watchCardOpenAtStart: Boolean = false,
 ) {
     val motion = rememberHomeMotion(motionEnabled)
     Box(Modifier.fillMaxSize()) {
-        BleBackground()
-        // Hidden under the drawer: the home stops its loops (rings, beat) so only the drawer animates.
-        MotionScope(motion && !drawerVisible) {
+        MotionScope(motion) {
         Scaffold(
             containerColor = Color.Transparent,
             snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -87,14 +79,14 @@ fun BleHomeScreen(
                     modifier = Modifier.fillMaxWidth().enter(0, Entrance.DROP).padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    GlassIconBubble(
-                        icon = R.drawable.ic_menu_24,
-                        contentDescription = "Ouvrir le menu",
-                        onClick = onMenuClick,
-                        tint = BlePalette.Icon,
-                        modifier = Modifier.align(Alignment.CenterStart),
-                    )
                     Wordmark(22.sp)
+                    GlassIconBubble(
+                        icon = R.drawable.ic_settings_24,
+                        contentDescription = "Réglages",
+                        onClick = onSettingsClick,
+                        tint = BlePalette.Icon,
+                        modifier = Modifier.align(Alignment.CenterEnd),
+                    )
                 }
                 if (state == null) {
                     Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -102,29 +94,16 @@ fun BleHomeScreen(
                     }
                 } else {
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 16.dp, vertical = 8.dp),
+                        modifier = Modifier.weight(1f).padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 24.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         WatchCard(state, syncEnabled, onSyncClick)
                         SensorCard(state, onSensorActionClick)
                     }
                 }
-                Text(
-                    text = brandText("Glucose For Watch · version $versionName"),
-                    style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.Center),
-                    color = BlePalette.InkSecondary,
-                    modifier = Modifier.fillMaxWidth().enter(500).padding(top = 8.dp, bottom = 24.dp),
-                )
             }
         }
         }
-        SettingsDrawer(
-            visible = drawerVisible,
-            state = drawerState,
-            actions = drawerActions,
-            motionEnabled = motionEnabled,
-            watchCardOpenAtStart = watchCardOpenAtStart,
-        )
     }
 }
 
