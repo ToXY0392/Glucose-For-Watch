@@ -27,11 +27,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
@@ -87,7 +90,10 @@ internal fun BleBackground(modifier: Modifier = Modifier) {
     }
 }
 
-/** White glass card: white 92 %, light white rim, soft shadow. */
+/** Light 12 dp glow around cards and buttons (mockup 2026-12-07: grey in light mode, white in dark mode). */
+internal fun Modifier.glow(shape: Shape, color: Color): Modifier = dropShadow(shape, Shadow(radius = 12.dp, color = color))
+
+/** White glass card: white 92 %, 1.5 dp white rim, light glow, soft shadow. */
 @Composable
 internal fun WhiteGlassCard(
     modifier: Modifier = Modifier,
@@ -97,14 +103,18 @@ internal fun WhiteGlassCard(
     Box(
         modifier =
             modifier
+                .glow(shape, BlePalette.Glow)
                 .shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
                 .background(BlePalette.Glass, shape)
-                .border(1.dp, BlePalette.GlassStroke, shape),
+                .border(1.5.dp, BlePalette.Rim, shape),
         content = content,
     )
 }
 
-/** White pill action button with a 1.5 dp ink outline (validated v116), optional leading icon. */
+/**
+ * Pill action button styled like the cards: white rim, glow, transparent fill, grey label (never black).
+ * [inCard]: a button inside a white card (Sync) gets a grey outline and no glow, else it would vanish.
+ */
 @Composable
 internal fun WhiteActionButton(
     text: String,
@@ -114,22 +124,28 @@ internal fun WhiteActionButton(
     @DrawableRes icon: Int? = null,
     iconTint: Color? = null,
     iconModifier: Modifier = Modifier,
+    inCard: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
     Button(
         onClick = onClick,
         enabled = enabled,
         interactionSource = interaction,
-        modifier = modifier.pressScale(interaction).heightIn(min = 44.dp),
+        modifier =
+            modifier
+                .pressScale(interaction)
+                .heightIn(min = 44.dp)
+                .then(if (inCard) Modifier else Modifier.glow(CircleShape, BlePalette.Glow))
+                .background(BlePalette.Fill, CircleShape),
         shape = CircleShape,
         colors =
             ButtonDefaults.buttonColors(
-                containerColor = BlePalette.Surface,
-                contentColor = BlePalette.Ink,
-                disabledContainerColor = BlePalette.Surface,
-                disabledContentColor = BlePalette.Ink.copy(alpha = 0.38f),
+                containerColor = Color.Transparent,
+                contentColor = BlePalette.Icon,
+                disabledContainerColor = Color.Transparent,
+                disabledContentColor = BlePalette.Icon.copy(alpha = 0.38f),
             ),
-        border = BorderStroke(1.5.dp, BlePalette.Ink),
+        border = BorderStroke(1.5.dp, if (inCard) BlePalette.Icon else BlePalette.Rim),
         contentPadding = PaddingValues(horizontal = 24.dp),
     ) {
         if (icon != null) {
@@ -152,7 +168,7 @@ internal fun GlassIconBubble(
     contentDescription: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = BlePalette.Ink,
+    tint: Color = BlePalette.Icon,
 ) {
     val interaction = remember { MutableInteractionSource() }
     IconButton(
@@ -163,7 +179,7 @@ internal fun GlassIconBubble(
                 .pressScale(interaction)
                 .size(48.dp)
                 .shadow(8.dp, CircleShape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
-                .background(BlePalette.Glass, CircleShape)
+                .background(BlePalette.Fill, CircleShape)
                 .border(1.dp, BlePalette.BubbleStroke, CircleShape),
     ) {
         Icon(painterResource(icon), contentDescription = contentDescription, tint = tint)
@@ -181,11 +197,11 @@ internal fun StatusPastille(
         modifier =
             modifier
                 .size(72.dp)
-                .background(BlePalette.Surface, CircleShape)
+                .background(BlePalette.Fill, CircleShape)
                 .border(1.5.dp, if (connected) BlePalette.Connected else BlePalette.Disconnected, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Ink, modifier = Modifier.size(36.dp))
+        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(36.dp))
     }
 }
 

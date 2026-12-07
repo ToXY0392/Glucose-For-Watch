@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -75,6 +76,25 @@ internal fun Wordmark(fontSize: TextUnit, modifier: Modifier = Modifier) {
         modifier = modifier,
     )
 }
+
+private const val BRAND_NAME = "Glucose For Watch"
+
+/** [text] with the wordmark gradient on each « For Watch » of « Glucose For Watch » (mockup 2026-12-07). */
+@Composable
+internal fun withBrandGradient(text: AnnotatedString): AnnotatedString {
+    val brush = Brush.linearGradient(listOf(BlePalette.WordmarkStart, BlePalette.WordmarkEnd))
+    return buildAnnotatedString {
+        append(text)
+        var start = text.text.indexOf(BRAND_NAME)
+        while (start >= 0) {
+            addStyle(SpanStyle(brush = brush), start + "Glucose ".length, start + BRAND_NAME.length)
+            start = text.text.indexOf(BRAND_NAME, start + BRAND_NAME.length)
+        }
+    }
+}
+
+@Composable
+internal fun brandText(text: String): AnnotatedString = withBrandGradient(AnnotatedString(text))
 
 /**
  * Intro (validated mockup seq 277): the tile pops, the G traces itself, the name and the tagline

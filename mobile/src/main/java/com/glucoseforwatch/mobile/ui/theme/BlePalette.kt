@@ -20,6 +20,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.settings.DisplaySettingsStore
@@ -56,6 +57,15 @@ internal class BleColors(
     /** « For Watch » of the name, green → gold. */
     val wordStart: Color,
     val wordEnd: Color,
+    /** Buttons and icons (mockup 2026-12-07): dark grey in light mode, never black; white in dark mode. */
+    val icon: Color,
+    /** White rim of cards, buttons and big icon discs. */
+    val rim: Color,
+    /** Light glow around cards and buttons. */
+    val glow: Color,
+    /** Transparent fill of buttons and icon discs (dark: white 16 % → 4 %, no blur; light: [surface]). */
+    val fillStart: Color,
+    val fillEnd: Color,
 )
 
 /** Light mockup, validated 2026-12-02 (v48 → v116). */
@@ -90,8 +100,13 @@ internal val LightBleColors =
         logoTile = Color.White,
         logoStart = Color(0xFF34A853),
         logoEnd = Color(0xFFB39E00),
-        wordStart = Color(0xFF1E7B3A),
-        wordEnd = Color(0xFF7A6A00),
+        wordStart = Color(0xFF1E8E3E),
+        wordEnd = Color(0xFFA68B00),
+        icon = Color(0xFF45494E),
+        rim = Color.White,
+        glow = Color(0x733C4043),
+        fillStart = Color(0xEBFFFFFF),
+        fillEnd = Color(0xEBFFFFFF),
     )
 
 /** Dark mockup, validated 2026-12-03 (seq 121 background, seq 122 full glass). */
@@ -118,6 +133,11 @@ internal val DarkBleColors =
         logoEnd = Color(0xFFF2D35B),
         wordStart = Color(0xFF7FD08F),
         wordEnd = Color(0xFFF2D35B),
+        icon = Color.White,
+        rim = Color.White,
+        glow = Color(0x1FFFFFFF),
+        fillStart = Color(0x29FFFFFF),
+        fillEnd = Color(0x0AFFFFFF),
     )
 
 internal val LocalBleColors = staticCompositionLocalOf { LightBleColors }
@@ -170,6 +190,18 @@ internal object BlePalette {
         @Composable @ReadOnlyComposable get() = LocalBleColors.current.wordStart
     val WordmarkEnd: Color
         @Composable @ReadOnlyComposable get() = LocalBleColors.current.wordEnd
+
+    val Icon: Color
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current.icon
+    val Rim: Color
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current.rim
+    val Glow: Color
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current.glow
+
+    /** Fill of buttons and icon discs: a diagonal white gradient in dark mode, plain white in light mode. */
+    val Fill: Brush
+        @Composable @ReadOnlyComposable get() =
+            LocalBleColors.current.let { Brush.linearGradient(listOf(it.fillStart, it.fillEnd)) }
 }
 
 /** True when the screen must be drawn dark for [mode]. */
