@@ -1,11 +1,14 @@
 package com.glucoseforwatch.mobile.ui
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,6 +20,9 @@ import androidx.lifecycle.lifecycleScope
 import com.glucoseforwatch.feature.watchinstall.WearDirectAdbInstaller
 import com.glucoseforwatch.feature.watchinstall.WearEmbeddedApkRepository
 import com.glucoseforwatch.mobile.MainActivity
+import com.glucoseforwatch.mobile.battery.BatteryOptimizationHelper
+import com.glucoseforwatch.mobile.settings.AppSettingsStore
+import com.glucoseforwatch.mobile.sync.ActiveGlucoseSyncController
 import com.glucoseforwatch.mobile.ble.CompanionSensorLink
 import com.glucoseforwatch.mobile.ble.G7CompanionListener
 import com.glucoseforwatch.mobile.ble.SensorLink
@@ -156,7 +162,14 @@ class OnboardingActivity : ComponentActivity() {
             },
             onBluetoothLater = ::completeToHome,
             onCancelSearch = { if (changeSensor) finish() else completeToHome() },
-            onSensorContinue = { if (changeSensor) finish() else goTo(OnboardingStep.SHARE_ACCOUNT) },
+            onSensorContinue = { if (changeSensor) finish() else goTo(OnboardingStep.BACKGROUND_SEND) },
+            onAutoSendChange = { enabled ->
+                AppSettingsStore(this).setActiveSyncEnabled(enabled)
+                if (enabled) ActiveGlucoseSyncController.start(this) else ActiveGlucoseSyncController.stop(this)
+                uiState = uiState.copy(autoSendEnabled = enabled)
+            },
+            onAllowBattery = ::requestBatteryExemption,
+            onBackgroundContinue = { goTo(OnboardingStep.SHARE_ACCOUNT) },
             onConnectDexcom = ::completeToDexcom,
             onSkipDexcom = ::completeToHome,
         )
@@ -165,6 +178,35 @@ class OnboardingActivity : ComponentActivity() {
         uiState = uiState.copy(step = step, message = null)
         if (step == OnboardingStep.SEARCHING) startSearch() else stopSearch()
         if (step == OnboardingStep.READ_CODE) startWatchDiscovery() else stopWatchDiscovery()
+        if (step == OnboardingStep.BACKGROUND_SEND) loadBackgroundSettings()
+    }
+
+    // Back from Android's battery dialog: show the new state.
+    override fun onResume() {
+        super.onResume()
+        if (uiState.step == OnboardingStep.BACKGROUND_SEND) loadBackgroundSettings()
+    }
+
+    private fun loadBackgroundSettings() {
+        lifecycleScope.launch {
+            val (autoSend, unrestricted) =
+                withContext(Dispatchers.IO) {
+                    AppSettingsStore(this@OnboardingActivity).isActiveSyncEnabled() to
+                        BatteryOptimizationHelper(this@OnboardingActivity).loadStatus().isProtectedFromOptimization
+                }
+            uiState = uiState.copy(autoSendEnabled = autoSend, batteryUnrestricted = unrestricted)
+        }
+    }
+
+    /** Android's « Autoriser » dialog for this app only; app info page if the phone has none. */
+    private fun requestBatteryExemption() {
+        try {
+            startActivity(BatteryOptimizationHelper(this).buildSettingsIntent())
+        } catch (_: ActivityNotFoundException) {
+            runCatching {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+        }
     }
 
     private fun goBack() {

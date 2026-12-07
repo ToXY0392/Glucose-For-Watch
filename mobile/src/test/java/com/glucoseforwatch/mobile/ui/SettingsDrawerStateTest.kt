@@ -32,11 +32,13 @@ class SettingsDrawerStateTest {
     @Test
     fun watch_summary_names_connected_watch() {
         val connected = state()
-        assertEquals("Pixel Watch 2 · Connectée", connected.watchSummary)
+        assertEquals("Pixel Watch 2", connected.watchTitle)
+        assertEquals("Connectée", connected.watchStatus)
         assertTrue(connected.watchConnected)
 
         val none = state(watches = emptyList())
-        assertEquals("Non connectée", none.watchSummary)
+        assertEquals("Aucune montre", none.watchTitle)
+        assertEquals("Non connectée", none.watchStatus)
         assertFalse(none.watchConnected)
     }
 
@@ -44,7 +46,15 @@ class SettingsDrawerStateTest {
     fun remembered_sensor_is_not_shown_connected() {
         val remembered = state().copy(sensorName = "DXCM1A")
         assertFalse(remembered.sensorConnected)
+        assertEquals("N° DXCM1A · Non connecté", remembered.sensorStatus)
         assertTrue(remembered.copy(sensorConnected = true).sensorConnected)
+        assertEquals("N° DXCM1A · Connecté", remembered.copy(sensorConnected = true).sensorStatus)
+    }
+
+    @Test
+    fun no_sensor_yet() {
+        assertEquals("Aucun capteur", state().sensorTitle)
+        assertEquals("Non connecté", state().sensorStatus)
     }
 
     @Test
@@ -60,9 +70,11 @@ class SettingsDrawerStateTest {
     }
 
     @Test
-    fun background_summary_follows_auto_send() {
-        assertEquals("Envoi automatique activé", state(autoSend = true).backgroundSummary)
-        assertEquals("Envoi automatique désactivé", state(autoSend = false).backgroundSummary)
+    fun background_labels_follow_settings() {
+        assertEquals("Activé", state(autoSend = true).autoSendLabel)
+        assertEquals("Désactivé", state(autoSend = false).autoSendLabel)
+        assertEquals("Sans restriction", state().batteryLabel)
+        assertEquals("Restreinte", state().copy(batteryUnrestricted = false).batteryLabel)
     }
 
     @Test

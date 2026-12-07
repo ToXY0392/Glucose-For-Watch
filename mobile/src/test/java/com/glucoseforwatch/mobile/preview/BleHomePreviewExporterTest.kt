@@ -27,7 +27,8 @@ import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.ui.BleHomeStateMapper
 import com.glucoseforwatch.mobile.ui.BleHomeUiState
 import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
-import com.glucoseforwatch.mobile.ui.compose.SettingsDrawerActions
+import com.glucoseforwatch.mobile.ui.compose.SettingsActions
+import com.glucoseforwatch.mobile.ui.compose.SettingsPage
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
 import com.glucoseforwatch.mobile.ui.compose.BleBackground
@@ -156,7 +157,7 @@ class BleHomePreviewExporterTest {
         }
     }
 
-    private val drawerState = SettingsDrawerUiState.of(
+    private val settingsState = SettingsDrawerUiState.of(
         watches = listOf(ConnectedWatchNode(nodeId = "node-1", displayName = "Pixel Watch 2")),
         selectedWatchId = "node-1",
         selectedWatchName = "Pixel Watch 2",
@@ -169,8 +170,8 @@ class BleHomePreviewExporterTest {
         sensorName = sensorName,
     )
 
-    private val noActions = SettingsDrawerActions(
-        onClose = {},
+    private val noActions = SettingsActions(
+        onBack = {},
         onSelectWatch = {},
         onReconfigureWatch = {},
         onChangeSensor = {},
@@ -180,19 +181,23 @@ class BleHomePreviewExporterTest {
         onOpenBatterySettings = {},
         onDexcomLogin = {},
         onDexcomLogout = {},
-        onOpenLegal = {},
+        onOpenAbout = {},
     )
 
     @Test
-    fun drawer() = export("ble-drawer", state(SensorLinkState.Connected(sensorName, reading(2))), drawer = true)
+    fun settings() = exportSettings("ble-settings", dark = false)
 
     @Test
-    fun drawer_watch_open() = export(
-        "ble-drawer-watch-open",
-        state(SensorLinkState.Connected(sensorName, reading(2))),
-        drawer = true,
-        watchCardOpen = true,
-    )
+    fun settings_dark() = exportSettings("ble-settings-dark", dark = true)
+
+    private fun exportSettings(fileStem: String, dark: Boolean) = render(fileStem) {
+        BleTheme(if (dark) AppearanceMode.DARK else AppearanceMode.LIGHT) {
+            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                BleBackground()
+                SettingsPage(state = settingsState.copy(sensorConnected = true), actions = noActions, motionEnabled = false)
+            }
+        }
+    }
 
     @Test
     fun receiving_dark() = export("ble-home-receiving-dark", state(SensorLinkState.Connected(sensorName, reading(2))), dark = true)
@@ -221,37 +226,22 @@ class BleHomePreviewExporterTest {
     @Test
     fun bluetooth_off_dark() = export("ble-home-bluetooth-off-dark", state(SensorLinkState.BluetoothOff), dark = true)
 
-    @Test
-    fun drawer_dark() = export(
-        "ble-drawer-watch-open-dark",
-        state(SensorLinkState.Connected(sensorName, reading(2))),
-        drawer = true,
-        watchCardOpen = true,
-        dark = true,
-    )
-
     private fun export(
         fileStem: String,
         state: BleHomeUiState,
-        drawer: Boolean = false,
-        watchCardOpen: Boolean = false,
         dark: Boolean = false,
     ) = render(fileStem) {
         BleTheme(if (dark) AppearanceMode.DARK else AppearanceMode.LIGHT) {
             MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                BleBackground()
                 BleHomeScreen(
                     state = state,
                     syncEnabled = true,
-                    versionName = "1.0.0",
                     snackbarHostState = SnackbarHostState(),
-                    onMenuClick = {},
+                    onSettingsClick = {},
                     onSensorActionClick = {},
                     onSyncClick = {},
-                    drawerVisible = drawer,
-                    drawerState = drawerState,
-                    drawerActions = noActions,
                     motionEnabled = false,
-                    watchCardOpenAtStart = watchCardOpen,
                 )
             }
         }
