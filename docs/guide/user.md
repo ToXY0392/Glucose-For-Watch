@@ -63,22 +63,22 @@ green check or a red warning, and a soft ring pulses around the icon.
 
 ### Settings drawer (☰)
 
-Each card opens and closes; all cards are closed each time the drawer opens.
+Each card opens and closes, except the two switch cards; all cards are closed each time the drawer opens.
 
 | Card | Content |
 |------|---------|
-| Sensor | Sensor in use (*Dexcom G7 · No.*), *Change sensor* |
+| Sensor | Sensor in use (*Dexcom G7 · No.*), *New sensor* |
 | Watch | Choose the watch, tile and complication, *Reconfigure the watch* |
-| Glucose unit | mg/dL or mmol/L (closes after choosing) |
 | Background | Automatic sending on/off, battery restriction state, battery settings |
-| Appearance | Light or dark |
+| Glucose unit | Switch between mg/dL and mmol/L |
+| Appearance | Switch between light and dark |
 | Dexcom Share | Connected: username (sign-in details hidden), *Log out* · Not connected: *Connect* |
 | About | Medical warning, user notice, terms of use, privacy policy |
 
 ### Changing sensor
 
 1. Pair the new sensor in the official Dexcom app first.
-2. ☰ → **Sensor** → **Change sensor**. The old sensor is forgotten for good
+2. ☰ → **Sensor** → **New sensor**. The old sensor is forgotten for good
    (even if it is still paired with the phone) and the app searches for the new
    one; *Continue* returns to the home screen.
 3. The first readings arrive once the sensor has warmed up (about 30 min);
