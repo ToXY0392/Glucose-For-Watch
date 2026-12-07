@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -20,12 +21,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -50,7 +51,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -73,11 +73,9 @@ import com.glucoseforwatch.core.model.GlucoseDisplayUnit
 import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
-import com.glucoseforwatch.mobile.ui.label
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 /** Reading pages reachable from the À propos card. */
 enum class LegalPage { MEDICAL_WARNING, NOTICE, TERMS, PRIVACY }
@@ -87,7 +85,7 @@ data class SettingsDrawerActions(
     val onClose: () -> Unit,
     val onSelectWatch: (ConnectedWatchNode) -> Unit,
     val onReconfigureWatch: () -> Unit,
-    /** « Changer de capteur »: forget the sensor in use, then search the new one. */
+    /** « Nouveau capteur »: forget the sensor in use, then search the new one. */
     val onChangeSensor: () -> Unit,
     val onUnitSelected: (GlucoseDisplayUnit) -> Unit,
     val onAppearanceSelected: (AppearanceMode) -> Unit,
@@ -98,10 +96,7 @@ data class SettingsDrawerActions(
     val onOpenLegal: (LegalPage) -> Unit,
 )
 
-private enum class DrawerCard { SENSOR, WATCH, UNIT, BACKGROUND, APPEARANCE, DEXCOM, ABOUT }
-
-/** Unit and Apparence cards close this long after a choice, so the user sees the segment move. */
-private const val UNIT_CLOSE_DELAY_MS = 300L
+private enum class DrawerCard { SENSOR, WATCH, BACKGROUND, DEXCOM, ABOUT }
 
 /**
  * Full-screen settings drawer sliding in from the left (validated mockup v100). Cards come in
@@ -125,7 +120,6 @@ fun SettingsDrawer(
     ) {
         // Recreated on each opening: every card starts folded.
         val open = remember { mutableStateMapOf<DrawerCard, Boolean>(DrawerCard.WATCH to watchCardOpenAtStart) }
-        val scope = rememberCoroutineScope()
         fun toggle(card: DrawerCard) {
             open[card] = open[card] != true
         }
@@ -178,46 +172,32 @@ fun SettingsDrawer(
                     AccordionCard(
                         index = 2,
                         motion = motion,
-                        icon = R.drawable.ic_straighten_24,
-                        title = "Unité de glycémie",
-                        summary = state.unitLabel,
-                        expanded = open[DrawerCard.UNIT] == true,
-                        onToggle = { toggle(DrawerCard.UNIT) },
-                    ) {
-                        UnitSelector(state.unit) { unit ->
-                            actions.onUnitSelected(unit)
-                            scope.launch {
-                                delay(UNIT_CLOSE_DELAY_MS)
-                                open[DrawerCard.UNIT] = false
-                            }
-                        }
-                    }
-                    AccordionCard(
-                        index = 3,
-                        motion = motion,
                         icon = R.drawable.ic_battery_full_24,
                         title = "Arrière-plan",
                         summary = state.backgroundSummary,
                         expanded = open[DrawerCard.BACKGROUND] == true,
                         onToggle = { toggle(DrawerCard.BACKGROUND) },
                     ) { BackgroundBody(state, actions) }
-                    AccordionCard(
+                    SwitchCard(
+                        index = 3,
+                        motion = motion,
+                        icon = R.drawable.ic_straighten_24,
+                        title = "Unité de glycémie :",
+                        offLabel = "mg/dL",
+                        onLabel = "mmol/L",
+                        checked = state.unit == GlucoseDisplayUnit.MMOL_L,
+                        onCheckedChange = { on -> actions.onUnitSelected(if (on) GlucoseDisplayUnit.MMOL_L else GlucoseDisplayUnit.MG_DL) },
+                    )
+                    SwitchCard(
                         index = 4,
                         motion = motion,
                         icon = R.drawable.ic_contrast_24,
-                        title = "Apparence",
-                        summary = state.appearanceLabel,
-                        expanded = open[DrawerCard.APPEARANCE] == true,
-                        onToggle = { toggle(DrawerCard.APPEARANCE) },
-                    ) {
-                        AppearanceSelector(state.appearance) { mode ->
-                            actions.onAppearanceSelected(mode)
-                            scope.launch {
-                                delay(UNIT_CLOSE_DELAY_MS)
-                                open[DrawerCard.APPEARANCE] = false
-                            }
-                        }
-                    }
+                        title = "Apparence :",
+                        offLabel = "Clair",
+                        onLabel = "Sombre",
+                        checked = state.appearance == AppearanceMode.DARK,
+                        onCheckedChange = { on -> actions.onAppearanceSelected(if (on) AppearanceMode.DARK else AppearanceMode.LIGHT) },
+                    )
                     AccordionCard(
                         index = 5,
                         motion = motion,
@@ -334,6 +314,86 @@ private fun AccordionCard(
     }
 }
 
+/** Fixed card (no body): « title  offLabel [switch] onLabel »; the chosen side is in full ink. */
+@Composable
+private fun SwitchCard(
+    index: Int,
+    motion: Boolean,
+    @DrawableRes icon: Int,
+    title: String,
+    offLabel: String,
+    onLabel: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .cardIn(index, motion)
+                .then(
+                    if (BlePalette.Elevated) {
+                        Modifier.shadow(10.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                    } else {
+                        Modifier
+                    },
+                )
+                .background(BlePalette.Glass, shape)
+                .border(1.dp, BlePalette.BubbleStroke, shape)
+                .toggleable(value = checked, interactionSource = null, indication = null, role = Role.Switch, onValueChange = onCheckedChange)
+                .heightIn(min = 64.dp)
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .size(40.dp)
+                    .background(BlePalette.Fill, CircleShape)
+                    .border(1.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(22.dp))
+        }
+        Text(title, style = TextStyle(fontSize = 16.sp, lineHeight = 22.sp), color = BlePalette.Ink, modifier = Modifier.weight(1f))
+        SwitchSideLabel(offLabel, chosen = !checked)
+        SlidingDot(checked, motion)
+        SwitchSideLabel(onLabel, chosen = checked)
+    }
+}
+
+/** Two-way switch: the track never changes, only the same dot slides from one side to the other. */
+@Composable
+private fun SlidingDot(checked: Boolean, motion: Boolean) {
+    val shift by animateDpAsState(
+        targetValue = if (checked) 20.dp else 0.dp,
+        animationSpec = tween(if (motion) 200 else 0, easing = GlassEasing),
+        label = "dot",
+    )
+    Box(
+        modifier =
+            Modifier
+                .size(width = 52.dp, height = 32.dp)
+                .background(BlePalette.Surface, CircleShape)
+                .border(2.dp, BlePalette.InkSecondary, CircleShape)
+                .padding(start = 4.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Box(Modifier.offset(x = shift).size(20.dp).background(BlePalette.InkSecondary, CircleShape))
+    }
+}
+
+@Composable
+private fun SwitchSideLabel(text: String, chosen: Boolean) {
+    Text(
+        text,
+        style = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = if (chosen) FontWeight.Medium else FontWeight.Normal),
+        color = if (chosen) BlePalette.Ink else BlePalette.InkSecondary,
+    )
+}
+
 /** Entrance of a drawer card: from the left, 60 ms after the previous one. */
 @Composable
 private fun Modifier.cardIn(index: Int, motion: Boolean): Modifier {
@@ -389,75 +449,10 @@ private fun WatchBody(state: SettingsDrawerUiState, actions: SettingsDrawerActio
     CardButton("Reconfigurer la montre", actions.onReconfigureWatch)
 }
 
-/** Capteur card (mockup seq 276): how to switch to a new sensor. */
+/** Capteur card: a single « Nouveau capteur » button (forgets the sensor in use, then searches). */
 @Composable
 private fun SensorBody(actions: SettingsDrawerActions) {
-    SettingRow(
-        R.drawable.ic_refresh_24,
-        "Nouveau capteur ?",
-        "Associez-le d’abord dans l’appli Dexcom, puis touchez « Changer de capteur ». " +
-            "Les premières valeurs arrivent après le démarrage du capteur (environ 30 min).",
-    )
-    CardButton("Changer de capteur", actions.onChangeSensor)
-    Text(
-        "L’ancien capteur sera oublié.",
-        style = SubtitleStyle,
-        color = BlePalette.InkSecondary,
-        modifier = Modifier.padding(top = 4.dp),
-    )
-}
-
-/** Two-segment unit picker; the chosen segment is raised. */
-@Composable
-private fun UnitSelector(selected: GlucoseDisplayUnit, onSelect: (GlucoseDisplayUnit) -> Unit) {
-    SegmentRow {
-        UnitSegment("mg/dL", selected == GlucoseDisplayUnit.MG_DL) { onSelect(GlucoseDisplayUnit.MG_DL) }
-        UnitSegment("mmol/L", selected == GlucoseDisplayUnit.MMOL_L) { onSelect(GlucoseDisplayUnit.MMOL_L) }
-    }
-}
-
-/** Clair | Sombre picker, same look as the unit picker. */
-@Composable
-private fun AppearanceSelector(selected: AppearanceMode, onSelect: (AppearanceMode) -> Unit) {
-    SegmentRow {
-        AppearanceMode.entries.forEach { mode ->
-            UnitSegment(mode.label, selected == mode) { onSelect(mode) }
-        }
-    }
-}
-
-@Composable
-private fun SegmentRow(content: @Composable RowScope.() -> Unit) {
-    Row(
-        modifier =
-            Modifier
-                .padding(top = 12.dp)
-                .fillMaxWidth()
-                .background(BlePalette.Ink.copy(alpha = 0.08f), RoundedCornerShape(20.dp))
-                .padding(3.dp)
-                .selectableGroup(),
-        content = content,
-    )
-}
-
-@Composable
-private fun RowScope.UnitSegment(label: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(17.dp)
-    Box(
-        modifier =
-            Modifier
-                .weight(1f)
-                .height(34.dp)
-                .then(if (selected) Modifier.then(if (BlePalette.Elevated) Modifier.shadow(2.dp, shape) else Modifier).background(BlePalette.SegmentSelected, shape) else Modifier)
-                .selectable(selected = selected, interactionSource = null, indication = null, role = Role.RadioButton, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            label,
-            style = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium),
-            color = if (selected) BlePalette.Ink else BlePalette.InkSecondary,
-        )
-    }
+    CardButton("Nouveau capteur", actions.onChangeSensor)
 }
 
 @Composable
@@ -564,7 +559,7 @@ private fun SettingRow(
 
 @Composable
 private fun CardButton(text: String, onClick: () -> Unit) {
-    Box(Modifier.padding(top = 8.dp)) { WhiteActionButton(text = text, onClick = onClick) }
+    Box(Modifier.padding(top = 8.dp)) { WhiteActionButton(text = text, onClick = onClick, inCard = true) }
 }
 
 @Composable
