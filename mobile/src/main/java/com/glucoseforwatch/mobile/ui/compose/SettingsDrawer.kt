@@ -161,7 +161,7 @@ fun SettingsDrawer(
                         icon = R.drawable.ic_sensors_24,
                         title = "Capteur",
                         summary = state.sensorSummary,
-                        summaryDot = if (state.sensorName != null) BlePalette.Connected else BlePalette.Disconnected,
+                        summaryDot = if (state.sensorConnected) BlePalette.Connected else BlePalette.Disconnected,
                         expanded = open[DrawerCard.SENSOR] == true,
                         onToggle = { toggle(DrawerCard.SENSOR) },
                     ) { SensorBody(actions) }

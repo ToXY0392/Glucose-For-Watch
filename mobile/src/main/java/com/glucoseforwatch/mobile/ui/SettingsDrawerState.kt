@@ -26,6 +26,8 @@ data class SettingsDrawerUiState(
     val dexcomUsername: String,
     /** Sensor in use (companion mode), null before the Dexcom app connected to one. */
     val sensorName: String? = null,
+    /** Same state as the home sensor card: true only while readings arrive (not when only remembered). */
+    val sensorConnected: Boolean = false,
 ) {
     val sensorSummary: String
         get() = sensorName?.let { "${BleHomeStateMapper.sensorTitle(it)} · N° $it" } ?: "Aucun capteur"
