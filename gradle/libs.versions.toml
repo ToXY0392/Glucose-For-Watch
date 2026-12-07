@@ -7,7 +7,7 @@ ktlint-gradle = "14.2.0"
 coroutines = "1.11.0"
 activity = "1.13.0"
 lifecycle = "2.11.1"
-compose-bom = "2026.11.01"
+compose-bom = "2026.12.00"
 showkase = "1.0.5"
 wear-compose = "1.7.2"
 wear-tiles = "1.6.2"
@@ -23,7 +23,7 @@ androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-view
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 androidx-security-crypto = { module = "androidx.security:security-crypto", version = "1.1.0" }
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version = "2.12.0" }
-androidx-fragment = { module = "androidx.fragment:fragment", version = "1.3.6" }
+androidx-fragment = { module = "androidx.fragment:fragment", version = "1.9.1" }
 
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
