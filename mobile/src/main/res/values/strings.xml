@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Glucose For Watch</string>
+    <string name="app_name" translatable="false">Glucose For Watch</string>
     <string name="home_brand_tagline">Glycémie sur montre connectée</string>
     <string name="common_back">Retour</string>
     <string name="home_dexcom_disconnect_title">Déconnecter Dexcom</string>
