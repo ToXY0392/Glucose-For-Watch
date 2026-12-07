@@ -135,7 +135,8 @@ internal val DarkBleColors =
         wordEnd = Color(0xFFF2D35B),
         icon = Color.White,
         rim = Color.White,
-        glow = Color(0x1FFFFFFF),
+        // No glow and no drop shadow in dark mode: under the translucent fills they showed as layers.
+        glow = Color.Transparent,
         fillStart = Color(0x29FFFFFF),
         fillEnd = Color(0x0AFFFFFF),
     )
@@ -197,6 +198,10 @@ internal object BlePalette {
         @Composable @ReadOnlyComposable get() = LocalBleColors.current.rim
     val Glow: Color
         @Composable @ReadOnlyComposable get() = LocalBleColors.current.glow
+
+    /** Drop shadows under cards and bubbles: light mode only (see [BleColors.glow]). */
+    val Elevated: Boolean
+        @Composable @ReadOnlyComposable get() = LocalBleColors.current !== DarkBleColors
 
     /** Fill of buttons and icon discs: a diagonal white gradient in dark mode, plain white in light mode. */
     val Fill: Brush

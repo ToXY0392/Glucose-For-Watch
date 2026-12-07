@@ -267,7 +267,13 @@ private fun AccordionCard(
             Modifier
                 .fillMaxWidth()
                 .cardIn(index, motion)
-                .shadow(10.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                .then(
+                    if (BlePalette.Elevated) {
+                        Modifier.shadow(10.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                    } else {
+                        Modifier
+                    },
+                )
                 .background(BlePalette.Glass, shape)
                 .border(1.dp, BlePalette.BubbleStroke, shape),
     ) {
@@ -442,7 +448,7 @@ private fun RowScope.UnitSegment(label: String, selected: Boolean, onClick: () -
             Modifier
                 .weight(1f)
                 .height(34.dp)
-                .then(if (selected) Modifier.shadow(2.dp, shape).background(BlePalette.SegmentSelected, shape) else Modifier)
+                .then(if (selected) Modifier.then(if (BlePalette.Elevated) Modifier.shadow(2.dp, shape) else Modifier).background(BlePalette.SegmentSelected, shape) else Modifier)
                 .selectable(selected = selected, interactionSource = null, indication = null, role = Role.RadioButton, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
