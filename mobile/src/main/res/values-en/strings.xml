@@ -84,6 +84,8 @@
     <string name="home_watch_battery">Watch battery: %1$d%%</string>
 
     <string name="settings_title">Settings</string>
+    <string name="settings_language">Language: %1$s</string>
+
     <string name="settings_section_sensor">Sensor</string>
     <string name="settings_section_background">Background</string>
     <string name="settings_section_display">Display</string>

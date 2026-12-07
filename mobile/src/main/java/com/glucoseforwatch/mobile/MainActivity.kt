@@ -5,7 +5,11 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.app.LocaleManager
 import android.os.Build
+import android.os.LocaleList
+import androidx.annotation.RequiresApi
+
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -268,6 +272,7 @@ class MainActivity : ComponentActivity() {
             onDexcomLogin = { startActivity(Intent(this, DexcomEntryActivity::class.java)) },
             onDexcomLogout = { logoutDexcom() },
             onOpenAbout = { page = MainPage.ABOUT },
+            onLanguageSelected = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) ::setAppLanguage else null,
         )
 
     private fun refreshSettings() {
@@ -277,7 +282,14 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Same as the former unit screen: save, then push the current reading in the new unit. */
+    /** Per-app language (Android 13+); Android saves it and recreates the activity, the page is kept. */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun setAppLanguage(tag: String) {
+        getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags(tag)
+    }
+
     private fun saveUnit(unit: GlucoseDisplayUnit) {
+
         val store = DisplaySettingsStore(this)
         if (store.loadGlucoseDisplayUnit() == unit) return
         store.saveGlucoseDisplayUnit(unit)
