@@ -1,21 +1,23 @@
 package com.glucoseforwatch.mobile.ui
 
+import androidx.annotation.StringRes
+import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import com.glucoseforwatch.mobile.watch.WatchAdbTarget
 
 /** First-launch screens (validated mockup v114 + 2026-12-07): welcome, watch, Bluetooth and sensor, background sending, Dexcom Share. */
-enum class OnboardingStep(val stepLabel: String?) {
+enum class OnboardingStep(@StringRes val stepLabel: Int?) {
     WELCOME(null),
-    CHOOSE_WATCH("Étape 1 sur 3"),
-    PREPARE_WATCH("Étape 1 sur 3"),
-    READ_CODE("Étape 1 sur 3"),
-    CONFIGURING("Étape 1 sur 3"),
-    WATCH_DONE("Étape 1 sur 3"),
-    BLUETOOTH_PERMISSION("Étape 2 sur 3"),
-    SEARCHING("Étape 3 sur 3"),
-    SENSOR_FOUND("Étape 3 sur 3"),
+    CHOOSE_WATCH(R.string.onboarding_step_1),
+    PREPARE_WATCH(R.string.onboarding_step_1),
+    READ_CODE(R.string.onboarding_step_1),
+    CONFIGURING(R.string.onboarding_step_1),
+    WATCH_DONE(R.string.onboarding_step_1),
+    BLUETOOTH_PERMISSION(R.string.onboarding_step_2),
+    SEARCHING(R.string.onboarding_step_3),
+    SENSOR_FOUND(R.string.onboarding_step_3),
     BACKGROUND_SEND(null),
-    SHARE_ACCOUNT("Facultatif"),
+    SHARE_ACCOUNT(R.string.onboarding_optional),
 }
 
 /**
@@ -87,7 +89,7 @@ data class OnboardingUiState(
 sealed interface PairingInput {
     data class Ready(val host: String, val pairPort: Int, val code: String, val adbPort: Int) : PairingInput
 
-    data class Invalid(val message: String) : PairingInput
+    data class Invalid(@StringRes val message: Int) : PairingInput
 }
 
 object WatchPairingValidator {
@@ -98,10 +100,11 @@ object WatchPairingValidator {
 
     fun validate(code: String, target: WatchAdbTarget?): PairingInput {
         if (target == null) {
-            return PairingInput.Invalid("Montre introuvable sur le Wi-Fi : sur la montre, touchez « Associer un nouvel appareil ».")
+            return PairingInput.Invalid(R.string.pairing_watch_not_found)
         }
         if (code.length != CODE_LENGTH || !code.all { it.isDigit() }) {
-            return PairingInput.Invalid("Le code d’association compte 6 chiffres.")
+            return PairingInput.Invalid(R.string.pairing_code_length)
+
         }
         return PairingInput.Ready(host = target.host, pairPort = target.pairPort, code = code, adbPort = target.connectPort)
     }

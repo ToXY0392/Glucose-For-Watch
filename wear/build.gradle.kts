@@ -50,7 +50,13 @@ android {
         }
     }
 
+    // Per-app language (Wear OS 4+): French by default, English.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     buildFeatures {
+
         // Generate BuildConfig to allow BuildConfig.DEBUG guards in wear module
         buildConfig = true
         compose = true

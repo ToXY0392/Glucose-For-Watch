@@ -45,7 +45,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -60,7 +62,7 @@ import com.glucoseforwatch.core.model.GlucoseDisplayUnit
 import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.settings.AppearanceMode
 import com.glucoseforwatch.mobile.ui.SettingsDrawerUiState
-import com.glucoseforwatch.mobile.ui.label
+import com.glucoseforwatch.mobile.ui.labelRes
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
 import com.glucoseforwatch.mobile.ui.theme.DarkBleColors
 import com.glucoseforwatch.mobile.ui.theme.LocalBleColors
@@ -92,15 +94,16 @@ fun SettingsPage(
     actions: SettingsActions,
     motionEnabled: Boolean = true,
 ) {
-    SettingsScaffold(title = "Réglages", onBack = actions.onBack, motionEnabled = motionEnabled) {
+    val res = LocalResources.current
+    SettingsScaffold(title = stringResource(R.string.settings_title), onBack = actions.onBack, motionEnabled = motionEnabled) {
         if (state == null) return@SettingsScaffold
-        SectionHeader("Capteur")
+        SectionHeader(stringResource(R.string.settings_section_sensor))
         SettingsCard {
-            SettingsRow(R.drawable.ic_sensors_24, state.sensorTitle, state.sensorStatus, dot = stateDot(state.sensorConnected), trailing = {
-                Pill("Changer", actions.onChangeSensor, "Changer de capteur")
+            SettingsRow(R.drawable.ic_sensors_24, state.sensorTitle(res), state.sensorStatus(res), dot = stateDot(state.sensorConnected), trailing = {
+                Pill(stringResource(R.string.settings_change), actions.onChangeSensor, stringResource(R.string.settings_change_sensor))
             })
         }
-        SectionHeader("Montre")
+        SectionHeader(stringResource(R.string.watch_title))
         SettingsCard {
             if (state.watches.size > 1) {
                 Column(Modifier.selectableGroup()) {
@@ -110,7 +113,7 @@ fun SettingsPage(
                         SettingsRow(
                             icon = R.drawable.ic_watch_24,
                             title = watch.displayName,
-                            subtitle = state.watchStatus,
+                            subtitle = state.watchStatus(res),
                             dot = stateDot(true),
                             modifier = Modifier.selectable(selected, interactionSource = null, indication = null, role = Role.RadioButton) {
                                 actions.onSelectWatch(watch)
@@ -126,31 +129,31 @@ fun SettingsPage(
                     }
                 }
                 CardDivider()
-                SettingsRow(R.drawable.ic_tune_24, "Configuration de la montre", trailing = {
-                    Pill("Configuration", actions.onReconfigureWatch, "Configuration de la montre")
+                SettingsRow(R.drawable.ic_tune_24, stringResource(R.string.settings_watch_setup), trailing = {
+                    Pill(stringResource(R.string.settings_setup), actions.onReconfigureWatch, stringResource(R.string.settings_watch_setup))
                 })
             } else {
-                SettingsRow(R.drawable.ic_watch_24, state.watchTitle, state.watchStatus, dot = stateDot(state.watchConnected), trailing = {
-                    Pill("Configuration", actions.onReconfigureWatch, "Configuration de la montre")
+                SettingsRow(R.drawable.ic_watch_24, state.watchTitle, state.watchStatus(res), dot = stateDot(state.watchConnected), trailing = {
+                    Pill(stringResource(R.string.settings_setup), actions.onReconfigureWatch, stringResource(R.string.settings_watch_setup))
                 })
             }
         }
-        SectionHeader("Arrière-plan")
+        SectionHeader(stringResource(R.string.settings_section_background))
         SettingsCard {
             AutoSendRow(state.autoSendEnabled, actions.onAutoSendChange)
             CardDivider()
             SettingsRow(
                 icon = R.drawable.ic_battery_full_24,
-                title = "Batterie",
-                subtitle = state.batteryLabel,
+                title = stringResource(R.string.battery_title),
+                subtitle = state.batteryLabel(res),
                 dot = stateDot(state.batteryUnrestricted),
                 onClick = actions.onOpenBatterySettings,
                 trailing = { TrailingIcon(R.drawable.ic_open_in_new_24) },
             )
         }
-        SectionHeader("Affichage")
+        SectionHeader(stringResource(R.string.settings_section_display))
         SettingsCard {
-            SettingsRow(R.drawable.ic_straighten_24, "Unité de glycémie", trailing = {
+            SettingsRow(R.drawable.ic_straighten_24, stringResource(R.string.settings_unit), trailing = {
                 Segmented(
                     labels = listOf("mg/dL", "mmol/L"),
                     selectedIndex = if (state.unit == GlucoseDisplayUnit.MMOL_L) 1 else 0,
@@ -158,9 +161,9 @@ fun SettingsPage(
                 )
             })
             CardDivider()
-            SettingsRow(R.drawable.ic_contrast_24, "Apparence", trailing = {
+            SettingsRow(R.drawable.ic_contrast_24, stringResource(R.string.settings_appearance), trailing = {
                 Segmented(
-                    labels = listOf(AppearanceMode.LIGHT.label, AppearanceMode.DARK.label),
+                    labels = listOf(stringResource(AppearanceMode.LIGHT.labelRes), stringResource(AppearanceMode.DARK.labelRes)),
                     selectedIndex = if (state.appearance == AppearanceMode.DARK) 1 else 0,
                     onSelect = { actions.onAppearanceSelected(if (it == 1) AppearanceMode.DARK else AppearanceMode.LIGHT) },
                 )
@@ -170,20 +173,20 @@ fun SettingsPage(
         SettingsCard {
             SettingsRow(
                 icon = R.drawable.ic_cloud_24,
-                title = if (state.dexcomConnected) state.dexcomUsername else "Compte Dexcom",
-                subtitle = if (state.dexcomConnected) "Connecté" else "Non connecté",
+                title = if (state.dexcomConnected) state.dexcomUsername else stringResource(R.string.dexcom_entry_title_account),
+                subtitle = state.dexcomSummary(res),
                 dot = stateDot(state.dexcomConnected),
                 trailing = {
                     if (state.dexcomConnected) {
-                        Pill("Déconnecter", actions.onDexcomLogout, "Se déconnecter de Dexcom Share")
+                        Pill(stringResource(R.string.settings_disconnect), actions.onDexcomLogout, stringResource(R.string.settings_share_logout))
                     } else {
-                        Pill("Connecter", actions.onDexcomLogin, "Se connecter à Dexcom Share")
+                        Pill(stringResource(R.string.settings_connect), actions.onDexcomLogin, stringResource(R.string.settings_share_login))
                     }
                 },
             )
         }
         SettingsCard {
-            SettingsRow(R.drawable.ic_info_24, "À propos", onClick = actions.onOpenAbout, trailing = { Chevron() })
+            SettingsRow(R.drawable.ic_info_24, stringResource(R.string.about_title), onClick = actions.onOpenAbout, trailing = { Chevron() })
         }
     }
 }
@@ -193,8 +196,8 @@ fun SettingsPage(
 internal fun AutoSendRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     SettingsRow(
         icon = R.drawable.ic_send_24,
-        title = "Envoi automatique",
-        subtitle = if (checked) "Activé" else "Désactivé",
+        title = stringResource(R.string.settings_auto_send),
+        subtitle = stringResource(if (checked) R.string.status_on else R.string.status_off),
         dot = stateDot(checked),
         modifier = Modifier.toggleable(checked, interactionSource = null, indication = null, role = Role.Switch, onValueChange = onCheckedChange),
         trailing = { M3Switch(checked) },
@@ -241,7 +244,8 @@ internal fun SettingsScaffold(
                         content = content,
                     )
                     Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
-                        GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = "Retour", onClick = onBack)
+                        GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = stringResource(R.string.common_back), onClick = onBack)
+
                     }
                 }
             }

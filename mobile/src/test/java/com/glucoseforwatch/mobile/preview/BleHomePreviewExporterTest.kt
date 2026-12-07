@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
 import androidx.activity.ComponentActivity
+import androidx.test.core.app.ApplicationProvider
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,7 +53,7 @@ import java.io.FileOutputStream
  * Light by default; the *-dark files use the dark palette (validated mockup seq 122).
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [28], qualifiers = "w392dp-h872dp-xxhdpi")
+@Config(manifest = Config.NONE, sdk = [28], qualifiers = "fr-w392dp-h872dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class BleHomePreviewExporterTest {
     private val now = 1_700_000_000_000L
@@ -73,6 +74,7 @@ class BleHomePreviewExporterTest {
         watchBatteryPercent: Int = 80,
         shareMinutesAgo: Int? = null,
     ) = BleHomeStateMapper.map(
+        res = ApplicationProvider.getApplicationContext<android.content.Context>().resources,
         sensor = sensor,
         watchConnected = watchConnected,
         watchName = "Pixel Watch 2",
@@ -157,8 +159,12 @@ class BleHomePreviewExporterTest {
         }
     }
 
-    private val settingsState = SettingsDrawerUiState.of(
-        watches = listOf(ConnectedWatchNode(nodeId = "node-1", displayName = "Pixel Watch 2")),
+    private val settingsState by lazy { settingsStateOf() }
+
+    private fun settingsStateOf() = SettingsDrawerUiState.of(
+        res = ApplicationProvider.getApplicationContext<android.content.Context>().resources,
+        watches
+ = listOf(ConnectedWatchNode(nodeId = "node-1", displayName = "Pixel Watch 2")),
         selectedWatchId = "node-1",
         selectedWatchName = "Pixel Watch 2",
         unit = GlucoseDisplayUnit.MG_DL,

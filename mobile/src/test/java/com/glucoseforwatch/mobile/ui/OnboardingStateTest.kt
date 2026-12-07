@@ -63,7 +63,8 @@ class OnboardingStateTest {
     fun no_watch_or_short_code_are_refused() {
         val noWatch = WatchPairingValidator.validate("482913", null)
         assertEquals(
-            "Montre introuvable sur le Wi-Fi : sur la montre, touchez « Associer un nouvel appareil ».",
+            com.glucoseforwatch.mobile.R.string.pairing_watch_not_found,
+
             (noWatch as PairingInput.Invalid).message,
         )
         assertTrue(WatchPairingValidator.validate("48291", target) is PairingInput.Invalid)

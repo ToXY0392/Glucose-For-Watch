@@ -20,6 +20,7 @@ import androidx.lifecycle.lifecycleScope
 import com.glucoseforwatch.feature.watchinstall.WearDirectAdbInstaller
 import com.glucoseforwatch.feature.watchinstall.WearEmbeddedApkRepository
 import com.glucoseforwatch.mobile.MainActivity
+import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.battery.BatteryOptimizationHelper
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
 import com.glucoseforwatch.mobile.sync.ActiveGlucoseSyncController
@@ -78,7 +79,7 @@ class OnboardingActivity : ComponentActivity() {
                 startWatchDiscovery()
             } else {
                 uiState = uiState.copy(watchNotFound = true)
-                showMessage("Autorisez « Appareils à proximité » pour trouver la montre sur le Wi-Fi.", error = true)
+                showMessage(getString(R.string.onboarding_allow_nearby_wifi), error = true)
             }
         }
 
@@ -87,7 +88,7 @@ class OnboardingActivity : ComponentActivity() {
             if (results.isNotEmpty() && results.values.all { it }) {
                 goTo(OnboardingStep.SEARCHING)
             } else {
-                showMessage("Autorisation refusée. Vous pourrez l’accorder plus tard depuis l’accueil.", error = true)
+                showMessage(getString(R.string.onboarding_permission_denied), error = true)
             }
         }
 
@@ -256,13 +257,13 @@ class OnboardingActivity : ComponentActivity() {
     private fun configureWatch() {
         val input = WatchPairingValidator.validate(uiState.code, uiState.watchTarget)
         if (input is PairingInput.Invalid) {
-            showMessage(input.message, error = true)
+            showMessage(getString(input.message), error = true)
             return
         }
         input as PairingInput.Ready
         val apk = WearEmbeddedApkRepository(this).copyToCacheForShare()
         if (apk == null || !apk.exists()) {
-            showMessage("Le fichier de l’appli montre manque dans cette version. Réinstallez Glucose For Watch.", error = true)
+            showMessage(getString(R.string.onboarding_watch_apk_missing), error = true)
             return
         }
         goTo(OnboardingStep.CONFIGURING)
@@ -284,14 +285,14 @@ class OnboardingActivity : ComponentActivity() {
                         uiState =
                             uiState.copy(
                                 step = OnboardingStep.WATCH_DONE,
-                                doneWatchName = name ?: "Votre montre",
-                                message = if (confirmed) null else NOT_CONFIRMED_MESSAGE,
+                                doneWatchName = name ?: getString(R.string.onboarding_your_watch),
+                                message = if (confirmed) null else getString(R.string.onboarding_not_confirmed),
                                 messageIsError = !confirmed,
                             )
                     },
                     onFailure = { error ->
                         goTo(OnboardingStep.READ_CODE)
-                        showMessage("La configuration a échoué : ${error.message ?: error.javaClass.simpleName}", error = true)
+                        showMessage(getString(R.string.onboarding_config_failed, error.message ?: error.javaClass.simpleName), error = true)
                     },
                 )
             }
@@ -353,7 +354,7 @@ class OnboardingActivity : ComponentActivity() {
                     } ?: continue
                     uiState = uiState.copy(
                         step = OnboardingStep.SENSOR_FOUND,
-                        sensorTitle = BleHomeStateMapper.sensorTitle(name),
+                        sensorTitle = BleHomeStateMapper.sensorTitle(resources, name),
                         sensorSerial = name,
                     )
                     sensorListener.stop()
@@ -401,8 +402,7 @@ class OnboardingActivity : ComponentActivity() {
 
         /** WatchStatusVerifier waits 4 s per request: 5 tries ≈ 20 s. */
         private const val STATUS_ATTEMPTS = 5
-        private const val NOT_CONFIRMED_MESSAGE =
-            "Installée, mais la montre n’a pas encore répondu. Ouvrez l’appli sur la montre."
+
         private const val ANDROID_17 = 37
         private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
         private val BLUETOOTH_PERMISSIONS =

@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
 
@@ -43,8 +44,20 @@ sealed interface LegalBlock {
     data class Bullets(val items: List<String>) : LegalBlock
 }
 
+/** English text when the app runs in English (values-en), else the French original. */
+@Composable
+internal fun localized(fr: List<LegalSection>, en: List<LegalSection>): List<LegalSection> =
+    if (stringResource(R.string.content_language) == "en") en else fr
+
+@Composable
+internal fun cguSections(): List<LegalSection> = localized(CGU_SECTIONS, CGU_SECTIONS_EN)
+
+@Composable
+internal fun privacySections(): List<LegalSection> = localized(PRIVACY_SECTIONS, PRIVACY_SECTIONS_EN)
+
 /**
- * Reading page of the validated mockup (v96): centered title, scrolling white cards,
+ * Reading page of the validated mockup (v96)
+: centered title, scrolling white cards,
  * round Retour bubble centered at the bottom.
  */
 @Composable
@@ -83,7 +96,7 @@ fun LegalPageScreen(
                 )
             }
             Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp), contentAlignment = Alignment.Center) {
-                GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = "Retour", onClick = onBack)
+                GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = stringResource(R.string.common_back), onClick = onBack)
             }
         }
     }

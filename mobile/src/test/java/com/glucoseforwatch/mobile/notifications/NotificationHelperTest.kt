@@ -14,7 +14,7 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [28])
+@Config(manifest = Config.NONE, sdk = [28], qualifiers = "fr")
 class NotificationHelperTest {
     private lateinit var context: Context
     private lateinit var stateStore: InMemoryNotificationStateStore

@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -82,7 +83,7 @@ fun BleHomeScreen(
                     Wordmark(22.sp)
                     GlassIconBubble(
                         icon = R.drawable.ic_settings_24,
-                        contentDescription = "Réglages",
+                        contentDescription = stringResource(R.string.settings_title),
                         onClick = onSettingsClick,
                         tint = BlePalette.Icon,
                         modifier = Modifier.align(Alignment.CenterEnd),
@@ -143,8 +144,8 @@ private fun ColumnScope.SensorCard(state: BleHomeUiState, onSensorActionClick: (
         state.sensorAction?.let { action ->
             WhiteActionButton(
                 text = when (action) {
-                    BleSensorAction.ENABLE_BLUETOOTH -> "Activer le Bluetooth"
-                    BleSensorAction.GRANT_PERMISSION -> "Autoriser"
+                    BleSensorAction.ENABLE_BLUETOOTH -> stringResource(R.string.home_enable_bluetooth)
+                    BleSensorAction.GRANT_PERMISSION -> stringResource(R.string.action_allow)
                 },
                 onClick = { onSensorActionClick(action) },
             )
@@ -169,7 +170,7 @@ private fun ColumnScope.DeviceCard(
         key(ok) {
             Icon(
                 painter = painterResource(if (ok) R.drawable.ic_check_circle_24 else R.drawable.ic_error_24),
-                contentDescription = if (ok) "OK" else "Problème",
+                contentDescription = stringResource(if (ok) R.string.home_state_ok else R.string.home_state_problem),
                 tint = if (ok) BlePalette.Connected else BlePalette.Disconnected,
                 modifier =
                     Modifier
@@ -204,7 +205,7 @@ private fun ColumnScope.DeviceCard(
                 )
                 Text(title, style = TextStyle(fontSize = 22.sp, lineHeight = 28.sp), color = BlePalette.Ink)
                 serial?.let {
-                    Text("N° $it", style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
+                    Text(stringResource(R.string.sensor_serial, it), style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
                 }
                 Text(
                     status,
@@ -271,7 +272,7 @@ private fun RelayChip(age: String) {
         )
         Column {
             Text(
-                "Relais Dexcom Share",
+                stringResource(R.string.home_share_relay),
                 style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
                 color = BlePalette.Ink,
             )
@@ -284,10 +285,13 @@ private fun RelayChip(age: String) {
 @Composable
 private fun BatteryChip(percent: Int) {
     val low = percent < LOW_BATTERY_PERCENT
+    val batteryDescription = stringResource(R.string.home_watch_battery, percent)
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
-        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "Batterie de la montre : $percent %" },
+        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = batteryDescription },
+
     ) {
         Icon(
             painter = painterResource(batteryIcon(percent)),

@@ -26,7 +26,7 @@ import java.io.FileOutputStream
 
 /** Renders the four À propos reading pages to build/app-previews/legal-*.png (and *-dark.png), no device needed. */
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [28], qualifiers = "w392dp-h872dp-xxhdpi")
+@Config(manifest = Config.NONE, sdk = [28], qualifiers = "fr-w392dp-h872dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class LegalPreviewExporterTest {
     @Test

@@ -33,6 +33,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ui.theme.BlePalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -138,13 +140,15 @@ fun IntroScreen(
         delay(if (motion) INTRO_DONE_MS - (if (fadeOut) INTRO_EXIT_MS else 0) else 1_500L)
         leave()
     }
+    val introDescription = stringResource(R.string.intro_description)
     MotionScope(motion) {
         Box(
+
             modifier =
                 Modifier
                     .fillMaxSize()
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button) { scope.launch { leave() } }
-                    .semantics { contentDescription = "Glucose For Watch, toucher pour commencer" },
+                    .semantics { contentDescription = introDescription },
         ) {
             // Starts on the flat warm white of the Android start screen, the gradient fades in over it.
             Box(Modifier.fillMaxSize().background(IntroStartColor))
@@ -163,7 +167,7 @@ fun IntroScreen(
                 )
                 Wordmark(32.sp, Modifier.enter(1150))
                 Text(
-                    "Votre glycémie sur votre montre",
+                    stringResource(R.string.onboarding_welcome_title),
                     style = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
                     color = BlePalette.InkSecondary,
                     modifier = Modifier.padding(top = 0.dp).enter(1350),
