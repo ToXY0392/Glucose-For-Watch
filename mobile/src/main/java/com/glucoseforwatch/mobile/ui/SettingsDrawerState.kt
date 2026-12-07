@@ -1,7 +1,10 @@
 package com.glucoseforwatch.mobile.ui
 
 import android.content.Context
+import android.content.res.Resources
+import androidx.annotation.StringRes
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
+import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.battery.BatteryOptimizationHelper
 import com.glucoseforwatch.mobile.ble.CompanionSensorStore
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
@@ -30,32 +33,34 @@ data class SettingsDrawerUiState(
     /** Same state as the home sensor card: true only while readings arrive (not when only remembered). */
     val sensorConnected: Boolean = false,
 ) {
-    val sensorTitle: String
-        get() = sensorName?.let { BleHomeStateMapper.sensorTitle(it) } ?: "Aucun capteur"
+    fun sensorTitle(res: Resources): String =
+        sensorName?.let { BleHomeStateMapper.sensorTitle(res, it) } ?: res.getString(R.string.settings_no_sensor)
 
-    val sensorStatus: String
-        get() = listOfNotNull(sensorName?.let { "N° $it" }, if (sensorConnected) "Connecté" else "Non connecté").joinToString(" · ")
+    fun sensorStatus(res: Resources): String =
+        listOfNotNull(
+            sensorName?.let { res.getString(R.string.sensor_serial, it) },
+            res.getString(if (sensorConnected) R.string.status_connected else R.string.status_not_connected),
+        ).joinToString(" · ")
 
-    val watchStatus: String
-        get() = if (watchConnected) "Connectée" else "Non connectée"
+    fun watchStatus(res: Resources): String =
+        res.getString(if (watchConnected) R.string.watch_status_connected else R.string.watch_status_not_connected)
 
     val unitLabel: String
         get() = if (unit == GlucoseDisplayUnit.MMOL_L) "mmol/L" else "mg/dL"
 
-    val appearanceLabel: String
-        get() = appearance.label
+    fun appearanceLabel(res: Resources): String = res.getString(appearance.labelRes)
 
-    val autoSendLabel: String
-        get() = if (autoSendEnabled) "Activé" else "Désactivé"
+    fun autoSendLabel(res: Resources): String = res.getString(if (autoSendEnabled) R.string.status_on else R.string.status_off)
 
-    val batteryLabel: String
-        get() = if (batteryUnrestricted) "Sans restriction" else "Restreinte"
+    fun batteryLabel(res: Resources): String =
+        res.getString(if (batteryUnrestricted) R.string.battery_unrestricted else R.string.battery_restricted)
 
-    val dexcomSummary: String
-        get() = if (dexcomConnected) "Connecté" else "Non connecté"
+    fun dexcomSummary(res: Resources): String =
+        res.getString(if (dexcomConnected) R.string.status_connected else R.string.status_not_connected)
 
     companion object {
         fun of(
+            res: Resources,
             watches: List<ConnectedWatchNode>,
             selectedWatchId: String,
             selectedWatchName: String,
@@ -69,7 +74,7 @@ data class SettingsDrawerUiState(
         ) = SettingsDrawerUiState(
             watches = watches,
             selectedWatchId = selectedWatchId,
-            watchTitle = if (watches.isEmpty()) "Aucune montre" else selectedWatchName,
+            watchTitle = if (watches.isEmpty()) res.getString(R.string.settings_no_watch) else selectedWatchName,
             watchConnected = watches.isNotEmpty(),
             unit = unit,
             appearance = appearance,
@@ -90,6 +95,7 @@ object SettingsDrawerStateLoader {
         val settings = AppSettingsStore(appContext)
         val dexcom = settings.loadDexcomSettings()
         SettingsDrawerUiState.of(
+            res = appContext.resources,
             watches = watch.connectedWatches,
             selectedWatchId = watch.nodeId,
             selectedWatchName = watch.displayName,
@@ -105,9 +111,11 @@ object SettingsDrawerStateLoader {
 }
 
 /** Segment label of the Apparence picker. */
-val AppearanceMode.label: String
+@get:StringRes
+val AppearanceMode.labelRes: Int
     get() =
         when (this) {
-            AppearanceMode.LIGHT -> "Clair"
-            AppearanceMode.DARK -> "Sombre"
+            AppearanceMode.LIGHT -> R.string.appearance_light
+            AppearanceMode.DARK -> R.string.appearance_dark
         }
+

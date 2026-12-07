@@ -11,7 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,7 +55,7 @@ fun AboutPage(
     onOpenLicences: () -> Unit,
     motionEnabled: Boolean = true,
 ) {
-    SettingsScaffold(title = "À propos", onBack = onBack, motionEnabled = motionEnabled) {
+    SettingsScaffold(title = stringResource(R.string.about_title), onBack = onBack, motionEnabled = motionEnabled) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -61,18 +63,18 @@ fun AboutPage(
         ) {
             GSignalLogo(size = 88.dp)
             Wordmark(24.sp)
-            Text("Version $versionName", style = TextStyle(fontSize = 14.sp, lineHeight = 20.sp), color = BlePalette.InkSecondary)
+            Text(stringResource(R.string.about_version, versionName), style = TextStyle(fontSize = 14.sp, lineHeight = 20.sp), color = BlePalette.InkSecondary)
         }
         SettingsCard {
-            SettingsRow(R.drawable.ic_menu_book_24, "Notice d’utilisation", onClick = { onOpenLegal(LegalPage.NOTICE) }, trailing = { Chevron() })
+            SettingsRow(R.drawable.ic_menu_book_24, stringResource(R.string.legal_notice), onClick = { onOpenLegal(LegalPage.NOTICE) }, trailing = { Chevron() })
             CardDivider()
-            SettingsRow(R.drawable.ic_health_and_safety_24, "Avertissement médical", onClick = { onOpenLegal(LegalPage.MEDICAL_WARNING) }, trailing = { Chevron() })
+            SettingsRow(R.drawable.ic_health_and_safety_24, stringResource(R.string.legal_medical_warning), onClick = { onOpenLegal(LegalPage.MEDICAL_WARNING) }, trailing = { Chevron() })
             CardDivider()
-            SettingsRow(R.drawable.ic_gavel_24, "Conditions d’utilisation", onClick = { onOpenLegal(LegalPage.TERMS) }, trailing = { Chevron() })
+            SettingsRow(R.drawable.ic_gavel_24, stringResource(R.string.legal_terms), onClick = { onOpenLegal(LegalPage.TERMS) }, trailing = { Chevron() })
             CardDivider()
-            SettingsRow(R.drawable.ic_policy_24, "Politique de confidentialité", onClick = { onOpenLegal(LegalPage.PRIVACY) }, trailing = { Chevron() })
+            SettingsRow(R.drawable.ic_policy_24, stringResource(R.string.legal_privacy), onClick = { onOpenLegal(LegalPage.PRIVACY) }, trailing = { Chevron() })
             CardDivider()
-            SettingsRow(R.drawable.ic_code_24, "Licences open source", onClick = onOpenLicences, trailing = { Chevron() })
+            SettingsRow(R.drawable.ic_code_24, stringResource(R.string.licences_title), onClick = onOpenLicences, trailing = { Chevron() })
         }
     }
 }
@@ -84,9 +86,9 @@ fun LicencesPage(
     onOpenLicence: (OpenSourceLibrary) -> Unit,
     motionEnabled: Boolean = true,
 ) {
-    SettingsScaffold(title = "Licences open source", onBack = onBack, motionEnabled = motionEnabled) {
+    SettingsScaffold(title = stringResource(R.string.licences_title), onBack = onBack, motionEnabled = motionEnabled) {
         Text(
-            "Glucose For Watch utilise ces bibliothèques. Touchez-en une pour lire sa licence.",
+            stringResource(R.string.licences_intro),
             style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp),
             color = BlePalette.InkSecondary,
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),

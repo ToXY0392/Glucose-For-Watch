@@ -2,6 +2,8 @@ package com.glucoseforwatch.mobile.ui.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.glucoseforwatch.mobile.R
 
 /** Notice d’utilisation. */
 @Composable
@@ -10,9 +12,10 @@ fun NoticeScreen(
     modifier: Modifier = Modifier,
 ) {
     LegalPageScreen(
-        title = "Notice d’utilisation",
-        sections = SECTIONS,
-        footnote = "Version du 5 décembre 2026.",
+        title = stringResource(R.string.legal_notice),
+        sections = localized(SECTIONS, NOTICE_SECTIONS_EN),
+        footnote = stringResource(R.string.legal_version_footnote),
+
         onBack = onBack,
         modifier = modifier,
     )

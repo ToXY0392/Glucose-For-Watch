@@ -2,6 +2,8 @@ package com.glucoseforwatch.mobile.ui.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.glucoseforwatch.mobile.R
 
 /** Conditions d’utilisation; same text as docs/legal/terms-of-use.md. */
 @Composable
@@ -10,9 +12,10 @@ fun CguScreen(
     modifier: Modifier = Modifier,
 ) {
     LegalPageScreen(
-        title = "Conditions d’utilisation",
-        sections = CGU_SECTIONS,
-        footnote = "Version du 5 décembre 2026.",
+        title = stringResource(R.string.legal_terms),
+        sections = cguSections(),
+        footnote = stringResource(R.string.legal_version_footnote),
+
         onBack = onBackClick,
         modifier = modifier,
     )

@@ -25,6 +25,9 @@ fun DexcomLegalLinksText(
     val cguLabel = stringResource(R.string.dexcom_entry_link_cgu)
     val privacyLabel = stringResource(R.string.dexcom_entry_link_privacy)
     val medicalLabel = stringResource(R.string.dexcom_entry_link_medical)
+    val readPrefix = stringResource(R.string.dexcom_links_read)
+    val betweenFirst = stringResource(R.string.dexcom_links_comma)
+    val betweenLast = stringResource(R.string.dexcom_links_and)
 
     val bodyStyle =
         MaterialTheme.typography.bodyMedium.copy(
@@ -60,11 +63,12 @@ fun DexcomLegalLinksText(
                 }
             }
 
-            plain("Lire les ")
+            plain(readPrefix)
             link(cguLabel, DexcomLegalDocumentType.CGU)
-            plain(", la ")
+            plain(betweenFirst)
             link(privacyLabel, DexcomLegalDocumentType.PRIVACY)
-            plain(" et l'")
+            plain(betweenLast)
+
             link(medicalLabel, DexcomLegalDocumentType.MEDICAL)
             plain(".")
         }

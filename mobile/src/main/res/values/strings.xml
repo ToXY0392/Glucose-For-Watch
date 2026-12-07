@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Glucose For Watch</string>
+    <string name="app_name" translatable="false">Glucose For Watch</string>
     <string name="home_brand_tagline">Glycémie sur montre connectée</string>
     <string name="common_back">Retour</string>
     <string name="home_dexcom_disconnect_title">Déconnecter Dexcom</string>
@@ -51,5 +51,154 @@
     <string name="dexcom_entry_disconnect">Se déconnecter</string>
     <string name="dexcom_entry_disconnect_message">Voulez-vous supprimer le compte Dexcom de l\'application ?</string>
     <string name="action_cancel">Annuler</string>
-    <!-- Accueil Bento -->
+    <string name="common_close">Fermer</string>
+    <string name="common_continue">Continuer</string>
+    <string name="action_allow">Autoriser</string>
+    <string name="action_later">Plus tard</string>
+    <string name="action_skip">Passer</string>
+    <string name="status_connected">Connecté</string>
+    <string name="status_not_connected">Non connecté</string>
+    <string name="status_on">Activé</string>
+    <string name="status_off">Désactivé</string>
+    <string name="intro_description">Glucose For Watch, toucher pour commencer</string>
+
+    <!-- Accueil -->
+    <string name="watch_title">Montre</string>
+    <string name="watch_status_connected">Connectée</string>
+    <string name="watch_status_not_connected">Non connectée</string>
+    <string name="watch_status_not_responding">Connectée · ne répond pas</string>
+    <string name="sensor_title">Capteur</string>
+    <string name="sensor_serial">N° %1$s</string>
+    <string name="sensor_status_bluetooth_off">Bluetooth désactivé</string>
+    <string name="sensor_status_permission">Autorisation Bluetooth nécessaire</string>
+    <string name="sensor_status_searching">Recherche du capteur…</string>
+    <string name="sensor_status_found">Trouvé · en attente de la première lecture</string>
+    <string name="sensor_status_connected">Connecté · %1$s</string>
+    <string name="sensor_status_lost">Hors de portée · %1$s</string>
+    <string name="reading_now">lecture à l\'instant</string>
+    <string name="reading_minutes_ago">lecture il y a %1$d min</string>
+    <string name="age_now">à l\'instant</string>
+    <string name="age_minutes_ago">il y a %1$d min</string>
+    <string name="home_enable_bluetooth">Activer le Bluetooth</string>
+    <string name="home_state_ok">OK</string>
+    <string name="home_state_problem">Problème</string>
+    <string name="home_share_relay">Relais Dexcom Share</string>
+    <string name="home_watch_battery">Batterie de la montre : %1$d %%</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_section_sensor">Capteur</string>
+    <string name="settings_section_background">Arrière-plan</string>
+    <string name="settings_section_display">Affichage</string>
+    <string name="settings_no_sensor">Aucun capteur</string>
+    <string name="settings_no_watch">Aucune montre</string>
+    <string name="settings_change">Changer</string>
+    <string name="settings_change_sensor">Changer de capteur</string>
+    <string name="settings_setup">Configuration</string>
+    <string name="settings_watch_setup">Configuration de la montre</string>
+    <string name="settings_auto_send">Envoi automatique</string>
+    <string name="battery_title">Batterie</string>
+    <string name="battery_unrestricted">Sans restriction</string>
+    <string name="battery_restricted">Restreinte</string>
+    <string name="settings_unit">Unité de glycémie</string>
+    <string name="settings_appearance">Apparence</string>
+    <string name="appearance_light">Clair</string>
+    <string name="appearance_dark">Sombre</string>
+    <string name="settings_connect">Connecter</string>
+    <string name="settings_disconnect">Déconnecter</string>
+    <string name="settings_share_login">Se connecter à Dexcom Share</string>
+    <string name="settings_share_logout">Se déconnecter de Dexcom Share</string>
+
+    <!-- À propos -->
+    <string name="about_title">À propos</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="legal_notice">Notice d’utilisation</string>
+    <string name="legal_medical_warning">Avertissement médical</string>
+    <string name="legal_terms">Conditions d’utilisation</string>
+    <string name="legal_privacy">Politique de confidentialité</string>
+    <string name="legal_version_date">Version du 5 décembre 2026</string>
+    <string name="legal_version_footnote">Version du 5 décembre 2026.</string>
+    <string name="content_language">fr</string>
+
+    <string name="licences_title">Licences open source</string>
+    <string name="licences_intro">Glucose For Watch utilise ces bibliothèques. Touchez-en une pour lire sa licence.</string>
+    <string name="dexcom_links_read">"Lire les "</string>
+    <string name="dexcom_links_comma">", la "</string>
+    <string name="dexcom_links_and">" et l\'"</string>
+
+    <!-- Première configuration -->
+    <string name="onboarding_step_1">Étape 1 sur 3</string>
+    <string name="onboarding_step_2">Étape 2 sur 3</string>
+    <string name="onboarding_step_3">Étape 3 sur 3</string>
+    <string name="onboarding_optional">Facultatif</string>
+    <string name="onboarding_start">Commencer</string>
+    <string name="onboarding_welcome_title">Votre glycémie sur votre montre</string>
+    <string name="onboarding_welcome_body">L’appli récupère les lectures de votre capteur Dexcom en Bluetooth et les envoie à votre montre.</string>
+    <string name="onboarding_welcome_warning">Glucose For Watch ne remplace pas votre appli Dexcom. Ne prenez pas de décision de traitement à partir de la montre.</string>
+    <string name="onboarding_understood">J’ai compris</string>
+    <string name="onboarding_accepted">Accepté</string>
+    <string name="onboarding_terms_done">Acceptées</string>
+    <string name="onboarding_terms_ack">J’accepte les conditions d’utilisation</string>
+    <string name="onboarding_privacy_done">Lue</string>
+    <string name="onboarding_privacy_ack">J’ai pris connaissance de la politique de confidentialité</string>
+    <string name="onboarding_scroll_hint">Faites défiler</string>
+    <string name="onboarding_choose_watch_title">Choisir ma montre</string>
+    <string name="onboarding_choose_watch_body">Montres reliées à ce téléphone.</string>
+    <string name="onboarding_watch_linked">Reliée au téléphone</string>
+    <string name="onboarding_choose_watch_help">Votre montre n’apparaît pas ? Vérifiez qu’elle est allumée, près du téléphone, et que le Bluetooth est activé.</string>
+    <string name="onboarding_done">C’est fait</string>
+    <string name="onboarding_configure_title">Configurer la montre</string>
+    <string name="onboarding_prepare_subtitle">1. Préparer la montre</string>
+    <string name="onboarding_prepare_body">À faire une seule fois, sur la montre.</string>
+    <string name="onboarding_prepare_step1_a">"Paramètres › Système › À propos › Versions : touchez "</string>
+    <string name="onboarding_prepare_step1_b">Numéro de build</string>
+    <string name="onboarding_prepare_step1_c">" 7 fois"</string>
+    <string name="onboarding_prepare_step2_a">"Paramètres › "</string>
+    <string name="onboarding_prepare_step2_b">Options pour les développeurs</string>
+    <string name="onboarding_prepare_step2_c">" : activez Débogage ADB et Débogage sans fil"</string>
+    <string name="onboarding_prepare_step3_a">"Touchez "</string>
+    <string name="onboarding_prepare_step3_b">Associer un nouvel appareil</string>
+    <string name="onboarding_same_wifi">Montre et téléphone sur le même Wi-Fi</string>
+    <string name="onboarding_configure">Configurer</string>
+    <string name="onboarding_code_subtitle">2. Taper le code de la montre</string>
+    <string name="onboarding_code_body">Sur la montre, touchez « Associer un nouvel appareil », puis tapez ici le code à 6 chiffres affiché.</string>
+    <string name="onboarding_code_label">Code d’association</string>
+    <string name="onboarding_code_description">Code d’association, 6 chiffres</string>
+    <string name="onboarding_watch_found_wifi">%1$s trouvée sur le Wi-Fi</string>
+    <string name="onboarding_watch_not_found">Montre introuvable : même Wi-Fi ? Débogage sans fil activé ? Code affiché sur la montre ?</string>
+    <string name="onboarding_watch_searching_wifi">Recherche de la montre sur le Wi-Fi…</string>
+    <string name="onboarding_configuring">Configuration de la montre…</string>
+    <string name="onboarding_configuring_body">Cela prend en général moins d’une minute.</string>
+    <string name="onboarding_tip_watch_on">Gardez la montre allumée, près du téléphone.</string>
+    <string name="onboarding_tip_same_wifi">Restez sur le même Wi-Fi.</string>
+    <string name="onboarding_tip_wireless_debug">Laissez le débogage sans fil activé sur la montre.</string>
+    <string name="onboarding_watch_done_title">Configuration de votre montre terminée</string>
+    <string name="onboarding_watch_done_body">Votre montre est prête.</string>
+    <string name="onboarding_watch_connected">Montre connectée</string>
+    <string name="onboarding_add_tile">Ajoutez la tuile ou la complication Glucose For Watch sur votre cadran pour voir la valeur d’un coup d’œil.</string>
+    <string name="onboarding_bluetooth_title">Autoriser la recherche du capteur</string>
+    <string name="onboarding_bluetooth_body">Android va vous demander l’autorisation « Appareils à proximité ». Elle sert uniquement à :</string>
+    <string name="onboarding_bluetooth_use_sensor">trouver le capteur déjà appairé par l’appli Dexcom</string>
+    <string name="onboarding_bluetooth_use_watch">envoyer ses lectures à votre montre</string>
+    <string name="onboarding_search_body">Cela peut prendre jusqu’à 5 minutes : le capteur apparaît quand l’appli Dexcom s’y connecte.</string>
+    <string name="onboarding_tip_phone_near">Gardez le téléphone près du capteur.</string>
+    <string name="onboarding_tip_dexcom_app">Laissez l’appli Dexcom installée et active.</string>
+    <string name="onboarding_tip_bluetooth_on">Gardez le Bluetooth activé.</string>
+    <string name="onboarding_sensor_found">Capteur trouvé</string>
+    <string name="onboarding_sensor_paired">%1$s · appairé par l’appli Dexcom</string>
+    <string name="onboarding_sensor_only_current">Seul le capteur en service est retenu. Les anciens capteurs encore enregistrés sur le téléphone sont ignorés.</string>
+    <string name="onboarding_background_title">Envoi en arrière-plan</string>
+    <string name="onboarding_background_body">Chaque nouvelle lecture part vers la montre, même téléphone en poche et écran éteint.</string>
+    <string name="onboarding_background_notification">Android affiche une notification pendant l’envoi.</string>
+    <string name="onboarding_connect_account">Connecter mon compte</string>
+    <string name="onboarding_share_body">Facultatif. Une deuxième source si le capteur est hors de portée du téléphone.</string>
+    <string name="onboarding_your_watch">Votre montre</string>
+    <string name="onboarding_allow_nearby_wifi">Autorisez « Appareils à proximité » pour trouver la montre sur le Wi-Fi.</string>
+    <string name="onboarding_permission_denied">Autorisation refusée. Vous pourrez l’accorder plus tard depuis l’accueil.</string>
+    <string name="onboarding_watch_apk_missing">Le fichier de l’appli montre manque dans cette version. Réinstallez Glucose For Watch.</string>
+    <string name="onboarding_not_confirmed">Installée, mais la montre n’a pas encore répondu. Ouvrez l’appli sur la montre.</string>
+    <string name="onboarding_config_failed">La configuration a échoué : %1$s</string>
+    <string name="pairing_watch_not_found">Montre introuvable sur le Wi-Fi : sur la montre, touchez « Associer un nouvel appareil ».</string>
+    <string name="pairing_code_length">Le code d’association compte 6 chiffres.</string>
+
 </resources>

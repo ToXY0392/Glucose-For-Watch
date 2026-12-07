@@ -127,6 +127,8 @@ object GlucoseTileChrome {
         syncActionLabel: String,
         syncInProgressLabel: String,
         nowEpochMs: Long = System.currentTimeMillis(),
+        /** Bottom label of a stale reading from its age in minutes; French by default. */
+        ageLabel: (Long) -> String = ::frenchAgeLabel,
     ): TilePresentation {
         if (snapshot == null) {
             return TilePresentation(
@@ -157,7 +159,7 @@ object GlucoseTileChrome {
         // staleStatusLabel kept for call-site compat; stale uses [ageStatusLabel].
         val statusText =
             when {
-                stale -> ageStatusLabel(snapshot.timestampEpochMs, nowEpochMs)
+                stale -> ageLabel(ageMinutes(snapshot.timestampEpochMs, nowEpochMs))
                 syncLocked -> syncInProgressLabel
                 else -> syncActionLabel
             }
@@ -187,14 +189,18 @@ object GlucoseTileChrome {
         GlucoseFreshness.isStale(timestampEpochMs, nowEpochMs)
 
     /** Neutral bottom label: "Il y a N min". */
-    fun ageStatusLabel(timestampEpochMs: Long, nowEpochMs: Long): String {
-        val ageMinutes = ((nowEpochMs - timestampEpochMs).coerceAtLeast(0L) / 60_000L)
-        return when {
+    fun ageStatusLabel(timestampEpochMs: Long, nowEpochMs: Long): String =
+        frenchAgeLabel(ageMinutes(timestampEpochMs, nowEpochMs))
+
+    fun ageMinutes(timestampEpochMs: Long, nowEpochMs: Long): Long =
+        (nowEpochMs - timestampEpochMs).coerceAtLeast(0L) / 60_000L
+
+    private fun frenchAgeLabel(ageMinutes: Long): String =
+        when {
             ageMinutes <= 0L -> "À l'instant"
-            ageMinutes == 1L -> "Il y a 1 min"
             else -> "Il y a $ageMinutes min"
         }
-    }
+
 
     /**
      * Tile medical palette:
