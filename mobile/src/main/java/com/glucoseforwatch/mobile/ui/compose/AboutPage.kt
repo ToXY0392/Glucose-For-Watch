@@ -1,13 +1,17 @@
 package com.glucoseforwatch.mobile.ui.compose
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -90,14 +94,27 @@ fun LicencesPage(
         SettingsCard {
             OpenSourceLibraries.forEachIndexed { index, library ->
                 if (index > 0) CardDivider()
-                SettingsRow(
-                    icon = null,
-                    title = library.name,
-                    subtitle = library.licence,
-                    onClick = { onOpenLicence(library) },
-                    trailing = { Chevron() },
-                )
+                LibraryRow(library) { onOpenLicence(library) }
             }
         }
+    }
+}
+
+/** One-line library row (name, licence on the right) so the 13 libraries fit without scrolling. */
+@Composable
+private fun LibraryRow(library: OpenSourceLibrary, onClick: () -> Unit) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
+                .heightIn(min = 44.dp)
+                .padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(library.name, style = TextStyle(fontSize = 15.sp, lineHeight = 20.sp), color = BlePalette.Ink, modifier = Modifier.weight(1f))
+        Text(library.licence, style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp), color = BlePalette.InkSecondary)
+        Chevron()
     }
 }

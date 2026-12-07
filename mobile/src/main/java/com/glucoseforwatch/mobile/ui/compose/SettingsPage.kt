@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -36,12 +37,14 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -50,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
@@ -212,27 +216,33 @@ internal fun SettingsScaffold(
     BackHandler(onBack = onBack)
     val motion = rememberHomeMotion(motionEnabled)
     MotionScope(motion) {
-        Box(Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-                Box(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 56.dp), contentAlignment = Alignment.Center) {
-                    Text(
-                        title,
-                        style = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, textAlign = TextAlign.Center),
-                        color = BlePalette.Ink,
-                        modifier = Modifier.semantics { heading() },
+        BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            // Drawn at the mockup's 390 x 844 proportions, then scaled up to fill larger screens
+            // (or a smaller "display size" setting) instead of leaving a gap under the last card.
+            val density = LocalDensity.current
+            val scale = minOf(maxWidth / MOCKUP_WIDTH, maxHeight / MOCKUP_HEIGHT).coerceAtLeast(1f)
+            CompositionLocalProvider(LocalDensity provides Density(density.density * scale, density.fontScale)) {
+                Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 56.dp), contentAlignment = Alignment.Center) {
+                        Text(
+                            title,
+                            style = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, textAlign = TextAlign.Center),
+                            color = BlePalette.Ink,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                    }
+                    Column(
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .verticalScroll(rememberScrollState())
+                                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        content = content,
                     )
-                }
-                Column(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .verticalScroll(rememberScrollState())
-                            .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    content = content,
-                )
-                Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
-                    GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = "Retour", onClick = onBack)
+                    Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
+                        GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = "Retour", onClick = onBack)
+                    }
                 }
             }
         }
@@ -402,6 +412,10 @@ private fun Pill(text: String, onClick: () -> Unit, description: String) {
         Text(text, style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium), color = BlePalette.Icon)
     }
 }
+
+/** Mockup frame the settings pages were drawn for. */
+private val MOCKUP_WIDTH = 390.dp
+private val MOCKUP_HEIGHT = 844.dp
 
 private val RowTitle = TextStyle(fontSize = 15.sp, lineHeight = 20.sp)
 private val RowSub = TextStyle(fontSize = 13.sp, lineHeight = 18.sp)
