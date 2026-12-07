@@ -31,6 +31,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
@@ -39,6 +41,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -82,6 +87,8 @@ data class SettingsActions(
     val onDexcomLogin: () -> Unit,
     val onDexcomLogout: () -> Unit,
     val onOpenAbout: () -> Unit,
+    /** App language ("fr" / "en"); null hides the picker (Android 12 and older: phone language only). */
+    val onLanguageSelected: ((String) -> Unit)? = null,
 )
 
 /**
@@ -95,7 +102,13 @@ fun SettingsPage(
     motionEnabled: Boolean = true,
 ) {
     val res = LocalResources.current
-    SettingsScaffold(title = stringResource(R.string.settings_title), onBack = actions.onBack, motionEnabled = motionEnabled) {
+    val headerAction: (@Composable () -> Unit)? = actions.onLanguageSelected?.let { onSelect -> { LanguagePill(onSelect) } }
+    SettingsScaffold(
+        title = stringResource(R.string.settings_title),
+        onBack = actions.onBack,
+        motionEnabled = motionEnabled,
+        headerAction = headerAction,
+    ) {
         if (state == null) return@SettingsScaffold
         SectionHeader(stringResource(R.string.settings_section_sensor))
         SettingsCard {
@@ -214,6 +227,8 @@ internal fun SettingsScaffold(
     title: String,
     onBack: () -> Unit,
     motionEnabled: Boolean = true,
+    /** Small control at the right of the title (the language pill on Réglages). */
+    headerAction: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     BackHandler(onBack = onBack)
@@ -226,13 +241,16 @@ internal fun SettingsScaffold(
             val scale = minOf(maxWidth / MOCKUP_WIDTH, maxHeight / MOCKUP_HEIGHT).coerceAtLeast(1f)
             CompositionLocalProvider(LocalDensity provides Density(density.density * scale, density.fontScale)) {
                 Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 56.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().height(56.dp)) {
                         Text(
                             title,
                             style = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, textAlign = TextAlign.Center),
                             color = BlePalette.Ink,
-                            modifier = Modifier.semantics { heading() },
+                            modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp).semantics { heading() },
                         )
+                        if (headerAction != null) {
+                            Box(Modifier.align(Alignment.CenterEnd).padding(end = 6.dp)) { headerAction() }
+                        }
                     }
                     Column(
                         modifier =
@@ -417,7 +435,61 @@ private fun Pill(text: String, onClick: () -> Unit, description: String) {
     }
 }
 
+/**
+ * Language pill (mockup 2026-12-08): shows FR / EN, opens a menu Français / English with a check
+ * on the language in use.
+ */
+@Composable
+private fun LanguagePill(onSelect: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val current = stringResource(R.string.content_language)
+    val description = stringResource(R.string.settings_language, if (current == "en") "English" else "Français")
+    val shape = RoundedCornerShape(16.dp)
+    Box {
+        Box(
+            modifier =
+                Modifier
+                    .heightIn(min = 32.dp)
+                    .clip(shape)
+                    .border(1.5.dp, BlePalette.Icon, shape)
+                    .clickable(role = Role.Button) { open = true }
+                    .semantics { contentDescription = description }
+
+                    .padding(horizontal = 10.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                current.uppercase(),
+                style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
+                color = BlePalette.Icon,
+            )
+        }
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            shape = RoundedCornerShape(16.dp),
+            containerColor = BlePalette.Surface,
+        ) {
+            listOf("fr" to "Français", "en" to "English").forEach { (tag, name) ->
+                DropdownMenuItem(
+                    text = { Text(name, style = RowTitle, color = BlePalette.Ink) },
+                    trailingIcon = {
+                        if (tag == current) {
+                            Icon(painterResource(R.drawable.ic_check_24), contentDescription = null, tint = BlePalette.Icon)
+                        }
+                    },
+                    onClick = {
+                        open = false
+                        if (tag != current) onSelect(tag)
+                    },
+                )
+            }
+        }
+    }
+}
+
 /** Mockup frame the settings pages were drawn for. */
+
 private val MOCKUP_WIDTH = 390.dp
 private val MOCKUP_HEIGHT = 844.dp
 

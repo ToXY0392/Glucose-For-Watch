@@ -87,6 +87,8 @@
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
+    <string name="settings_language">Langue : %1$s</string>
+
     <string name="settings_section_sensor">Capteur</string>
     <string name="settings_section_background">Arrière-plan</string>
     <string name="settings_section_display">Affichage</string>
