@@ -23,7 +23,7 @@ import java.io.FileOutputStream
 
 /** Renders the Dexcom Share login screen to build/app-previews/dexcom-entry*.png (light and dark), no device needed. */
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [28], qualifiers = "w392dp-h872dp-xxhdpi")
+@Config(manifest = Config.NONE, sdk = [28], qualifiers = "fr-w392dp-h872dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DexcomEntryPreviewExporterTest {
     private val state =

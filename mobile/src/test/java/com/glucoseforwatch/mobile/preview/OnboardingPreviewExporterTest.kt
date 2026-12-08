@@ -27,7 +27,7 @@ import java.io.FileOutputStream
 
 /** Renders each first-launch screen to build/app-previews/onboarding-*.png (and *-dark.png), no device needed. */
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [28], qualifiers = "w392dp-h872dp-xxhdpi")
+@Config(manifest = Config.NONE, sdk = [28], qualifiers = "fr-w392dp-h872dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class OnboardingPreviewExporterTest {
     private val watch = ConnectedWatchNode(nodeId = "node-1", displayName = "Pixel Watch 2")
@@ -49,6 +49,9 @@ class OnboardingPreviewExporterTest {
         onBluetoothLater = {},
         onCancelSearch = {},
         onSensorContinue = {},
+        onAutoSendChange = {},
+        onAllowBattery = {},
+        onBackgroundContinue = {},
         onConnectDexcom = {},
         onSkipDexcom = {},
     )
@@ -102,7 +105,10 @@ class OnboardingPreviewExporterTest {
     )
 
     @Test
-    fun dexcom_share() = export("onboarding-10-dexcom-share", OnboardingUiState(OnboardingStep.SHARE_ACCOUNT))
+    fun background_send() = export("onboarding-10-background-send", OnboardingUiState(OnboardingStep.BACKGROUND_SEND))
+
+    @Test
+    fun dexcom_share() = export("onboarding-11-dexcom-share", OnboardingUiState(OnboardingStep.SHARE_ACCOUNT))
 
     private fun export(fileStem: String, state: OnboardingUiState) {
         export(fileStem, state, AppearanceMode.LIGHT)

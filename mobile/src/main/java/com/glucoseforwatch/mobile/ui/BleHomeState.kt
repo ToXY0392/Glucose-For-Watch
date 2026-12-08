@@ -1,9 +1,10 @@
 package com.glucoseforwatch.mobile.ui
 
 import android.content.Context
+import android.content.res.Resources
 import com.glucoseforwatch.core.model.GlucoseFreshness
-import com.glucoseforwatch.core.model.GlucoseReading
 import com.glucoseforwatch.feature.sync.SyncStatusRepository
+import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.ble.SensorLink
 import com.glucoseforwatch.mobile.ble.SensorLinkState
 import com.glucoseforwatch.mobile.data.PhoneGlucoseSourceFactory
@@ -46,6 +47,7 @@ object BleHomeStateMapper {
     private const val G7_NAME_PREFIX = "DXCM"
 
     fun map(
+        res: Resources,
         sensor: SensorLinkState,
         watchConnected: Boolean,
         watchName: String,
@@ -61,24 +63,28 @@ object BleHomeStateMapper {
             else -> null
         }
         return BleHomeUiState(
-            watchTitle = if (watchConnected) watchName else "Montre",
-            watchStatus = when {
-                !watchConnected -> "Non connectée"
-                watchPushPending -> "Connectée · ne répond pas"
-                else -> "Connectée"
-            },
+            watchTitle = if (watchConnected) watchName else res.getString(R.string.watch_title),
+            watchStatus = res.getString(
+                when {
+                    !watchConnected -> R.string.watch_status_not_connected
+                    watchPushPending -> R.string.watch_status_not_responding
+                    else -> R.string.watch_status_connected
+                },
+            ),
             watchConnected = watchConnected,
             watchOk = watchConnected && !watchPushPending,
             watchBatteryPercent = watchBatteryPercent?.takeIf { watchConnected && it in 0..100 },
-            sensorTitle = sensorTitle(sensorName),
+            sensorTitle = sensorTitle(res, sensorName),
             sensorSerial = sensorName,
             sensorStatus = when (sensor) {
-                SensorLinkState.BluetoothOff -> "Bluetooth désactivé"
-                SensorLinkState.PermissionMissing -> "Autorisation Bluetooth nécessaire"
-                SensorLinkState.Searching -> "Recherche du capteur…"
-                is SensorLinkState.Found -> "Trouvé · en attente de la première lecture"
-                is SensorLinkState.Connected -> "Connecté · ${readingAge(sensor.reading, nowEpochMs, "lecture ")}"
-                is SensorLinkState.Lost -> "Hors de portée · ${readingAge(sensor.lastReading, nowEpochMs, "")}"
+                SensorLinkState.BluetoothOff -> res.getString(R.string.sensor_status_bluetooth_off)
+                SensorLinkState.PermissionMissing -> res.getString(R.string.sensor_status_permission)
+                SensorLinkState.Searching -> res.getString(R.string.sensor_status_searching)
+                is SensorLinkState.Found -> res.getString(R.string.sensor_status_found)
+                is SensorLinkState.Connected ->
+                    res.getString(R.string.sensor_status_connected, readingAge(res, sensor.reading.timestampEpochMs, nowEpochMs, reading = true))
+                is SensorLinkState.Lost ->
+                    res.getString(R.string.sensor_status_lost, readingAge(res, sensor.lastReading.timestampEpochMs, nowEpochMs, reading = false))
             },
             sensorOk = sensor is SensorLinkState.Connected,
             sensorIcon = when (sensor) {
@@ -92,28 +98,29 @@ object BleHomeStateMapper {
                 SensorLinkState.PermissionMissing -> BleSensorAction.GRANT_PERMISSION
                 else -> null
             },
-            relayStatus = relayStatus(sensor, shareReadingTimestampEpochMs, nowEpochMs),
+            relayStatus = relayStatus(res, sensor, shareReadingTimestampEpochMs, nowEpochMs),
         )
     }
 
     /** Share relay shown only when the sensor gives nothing fresh and Share has a newer, fresh reading. */
-    private fun relayStatus(sensor: SensorLinkState, shareTimestamp: Long?, nowEpochMs: Long): String? {
+    private fun relayStatus(res: Resources, sensor: SensorLinkState, shareTimestamp: Long?, nowEpochMs: Long): String? {
         if (shareTimestamp == null || sensor is SensorLinkState.Connected) return null
         if (GlucoseFreshness.isStale(shareTimestamp, nowEpochMs)) return null
         val sensorTimestamp = (sensor as? SensorLinkState.Lost)?.lastReading?.timestampEpochMs ?: 0L
-        return if (shareTimestamp > sensorTimestamp) readingAge(shareTimestamp, nowEpochMs, "lecture ") else null
+        return if (shareTimestamp > sensorTimestamp) readingAge(res, shareTimestamp, nowEpochMs, reading = true) else null
     }
 
-    /** "Dexcom G7" for a G7 Bluetooth name, else the generic "Capteur". */
-    fun sensorTitle(sensorName: String?): String =
-        if (sensorName?.startsWith(G7_NAME_PREFIX) == true) "Dexcom G7" else "Capteur"
+    /** "Dexcom G7" for a G7 Bluetooth name, else the generic "Capteur" / "Sensor". */
+    fun sensorTitle(res: Resources, sensorName: String?): String =
+        if (sensorName?.startsWith(G7_NAME_PREFIX) == true) "Dexcom G7" else res.getString(R.string.sensor_title)
 
-    private fun readingAge(reading: GlucoseReading, nowEpochMs: Long, prefix: String): String =
-        readingAge(reading.timestampEpochMs, nowEpochMs, prefix)
-
-    private fun readingAge(timestampEpochMs: Long, nowEpochMs: Long, prefix: String): String {
+    /** "lecture il y a 2 min" when [reading], else "il y a 2 min". */
+    private fun readingAge(res: Resources, timestampEpochMs: Long, nowEpochMs: Long, reading: Boolean): String {
         val minutes = (nowEpochMs - timestampEpochMs) / 60_000L
-        return if (minutes < 1) "${prefix}à l'instant" else "${prefix}il y a $minutes min"
+        return when {
+            minutes < 1 -> res.getString(if (reading) R.string.reading_now else R.string.age_now)
+            else -> res.getString(if (reading) R.string.reading_minutes_ago else R.string.age_minutes_ago, minutes)
+        }
     }
 }
 
@@ -127,6 +134,8 @@ object BleHomeStateLoader {
         val pushPending = syncStatus.watchPushPending ||
             PendingPushQueue(appContext).hasPending()
         BleHomeStateMapper.map(
+            res = appContext.resources,
+
             sensor = sensorLink.state(),
             watchConnected = watchStatus.connected,
             watchName = watchStatus.displayName,

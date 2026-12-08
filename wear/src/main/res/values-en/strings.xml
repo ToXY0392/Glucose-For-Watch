@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_status_sync_now">↻ Sync</string>
+    <string name="wear_status_phone_hint">Set up Dexcom Share on the phone.</string>
+    <string name="wear_status_stale">Old reading</string>
+    <string name="wear_status_refresh_ok">Up to date</string>
+    <string name="wear_status_battery">Battery %1$d%%</string>
+    <string name="tile_glucose_v2_label">Glucose</string>
+    <string name="tile_glucose_v2_description">Value, unit and trend (v2)</string>
+    <string name="tile_sync_action">sync</string>
+    <string name="tile_sync_in_progress">sync…</string>
+    <string name="tile_age_now">Just now</string>
+    <string name="tile_age_minutes">%1$d min ago</string>
+    <string name="complication_provider_label">Glucose</string>
+    <string name="wear_complication_not_linked">Complication not on the watch face</string>
+    <string name="wear_complication_setup_hint">Watch face → Customise → slot → Glucose (Glucose For Watch)</string>
+</resources>

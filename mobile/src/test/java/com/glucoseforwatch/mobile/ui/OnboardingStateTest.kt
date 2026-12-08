@@ -33,7 +33,8 @@ class OnboardingStateTest {
         assertEquals(OnboardingStep.WATCH_DONE, OnboardingFlow.back(OnboardingStep.BLUETOOTH_PERMISSION, reconfigure = false))
         assertEquals(OnboardingStep.BLUETOOTH_PERMISSION, OnboardingFlow.back(OnboardingStep.SEARCHING, reconfigure = false))
         assertEquals(OnboardingStep.SEARCHING, OnboardingFlow.back(OnboardingStep.SENSOR_FOUND, reconfigure = false))
-        assertEquals(OnboardingStep.SENSOR_FOUND, OnboardingFlow.back(OnboardingStep.SHARE_ACCOUNT, reconfigure = false))
+        assertEquals(OnboardingStep.SENSOR_FOUND, OnboardingFlow.back(OnboardingStep.BACKGROUND_SEND, reconfigure = false))
+        assertEquals(OnboardingStep.BACKGROUND_SEND, OnboardingFlow.back(OnboardingStep.SHARE_ACCOUNT, reconfigure = false))
     }
 
     @Test
@@ -62,7 +63,8 @@ class OnboardingStateTest {
     fun no_watch_or_short_code_are_refused() {
         val noWatch = WatchPairingValidator.validate("482913", null)
         assertEquals(
-            "Montre introuvable sur le Wi-Fi : sur la montre, touchez « Associer un nouvel appareil ».",
+            com.glucoseforwatch.mobile.R.string.pairing_watch_not_found,
+
             (noWatch as PairingInput.Invalid).message,
         )
         assertTrue(WatchPairingValidator.validate("48291", target) is PairingInput.Invalid)

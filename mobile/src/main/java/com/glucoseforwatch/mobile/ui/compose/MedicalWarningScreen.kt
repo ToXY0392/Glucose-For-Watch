@@ -2,6 +2,8 @@ package com.glucoseforwatch.mobile.ui.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.glucoseforwatch.mobile.R
 
 /** Avertissement médical; same text as docs/legal/medical-disclaimer.md. */
 @Composable
@@ -10,9 +12,10 @@ fun MedicalWarningScreen(
     modifier: Modifier = Modifier,
 ) {
     LegalPageScreen(
-        title = "Avertissement médical",
-        sections = SECTIONS,
-        footnote = "Version du 5 décembre 2026.",
+        title = stringResource(R.string.legal_medical_warning),
+        sections = localized(SECTIONS, MEDICAL_WARNING_SECTIONS_EN),
+        footnote = stringResource(R.string.legal_version_footnote),
+
         onBack = onBackClick,
         modifier = modifier,
     )

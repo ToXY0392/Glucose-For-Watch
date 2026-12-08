@@ -1,7 +1,10 @@
 package com.glucoseforwatch.mobile.ui
 
 import android.content.Context
+import android.content.res.Resources
+import androidx.annotation.StringRes
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
+import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.battery.BatteryOptimizationHelper
 import com.glucoseforwatch.mobile.ble.CompanionSensorStore
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
@@ -12,11 +15,12 @@ import com.glucoseforwatch.mobile.watch.WatchConnectionRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Settings drawer (validated mockup v100 + dark seq 122, seq 277 order): Capteur, Montre, Unité, Arrière-plan, Apparence, Dexcom Share, À propos. */
+/** Réglages page (mockup 2026-12-07): Capteur, Montre, Arrière-plan, Affichage, Dexcom Share, À propos. */
 data class SettingsDrawerUiState(
     val watches: List<ConnectedWatchNode>,
     val selectedWatchId: String,
-    val watchSummary: String,
+    /** Name of the watch that receives the readings, or « Aucune montre ». */
+    val watchTitle: String,
     val watchConnected: Boolean,
     val unit: GlucoseDisplayUnit,
     val appearance: AppearanceMode,
@@ -29,23 +33,34 @@ data class SettingsDrawerUiState(
     /** Same state as the home sensor card: true only while readings arrive (not when only remembered). */
     val sensorConnected: Boolean = false,
 ) {
-    val sensorSummary: String
-        get() = sensorName?.let { "${BleHomeStateMapper.sensorTitle(it)} · N° $it" } ?: "Aucun capteur"
+    fun sensorTitle(res: Resources): String =
+        sensorName?.let { BleHomeStateMapper.sensorTitle(res, it) } ?: res.getString(R.string.settings_no_sensor)
+
+    fun sensorStatus(res: Resources): String =
+        listOfNotNull(
+            sensorName?.let { res.getString(R.string.sensor_serial, it) },
+            res.getString(if (sensorConnected) R.string.status_connected else R.string.status_not_connected),
+        ).joinToString(" · ")
+
+    fun watchStatus(res: Resources): String =
+        res.getString(if (watchConnected) R.string.watch_status_connected else R.string.watch_status_not_connected)
 
     val unitLabel: String
         get() = if (unit == GlucoseDisplayUnit.MMOL_L) "mmol/L" else "mg/dL"
 
-    val appearanceLabel: String
-        get() = appearance.label
+    fun appearanceLabel(res: Resources): String = res.getString(appearance.labelRes)
 
-    val backgroundSummary: String
-        get() = if (autoSendEnabled) "Envoi automatique activé" else "Envoi automatique désactivé"
+    fun autoSendLabel(res: Resources): String = res.getString(if (autoSendEnabled) R.string.status_on else R.string.status_off)
 
-    val dexcomSummary: String
-        get() = if (dexcomConnected) "Connecté" else "Non connecté"
+    fun batteryLabel(res: Resources): String =
+        res.getString(if (batteryUnrestricted) R.string.battery_unrestricted else R.string.battery_restricted)
+
+    fun dexcomSummary(res: Resources): String =
+        res.getString(if (dexcomConnected) R.string.status_connected else R.string.status_not_connected)
 
     companion object {
         fun of(
+            res: Resources,
             watches: List<ConnectedWatchNode>,
             selectedWatchId: String,
             selectedWatchName: String,
@@ -59,7 +74,7 @@ data class SettingsDrawerUiState(
         ) = SettingsDrawerUiState(
             watches = watches,
             selectedWatchId = selectedWatchId,
-            watchSummary = if (watches.isEmpty()) "Non connectée" else "$selectedWatchName · Connectée",
+            watchTitle = if (watches.isEmpty()) res.getString(R.string.settings_no_watch) else selectedWatchName,
             watchConnected = watches.isNotEmpty(),
             unit = unit,
             appearance = appearance,
@@ -72,7 +87,7 @@ data class SettingsDrawerUiState(
     }
 }
 
-/** Reads every drawer setting off the main thread. */
+/** Reads every setting of the page off the main thread. */
 object SettingsDrawerStateLoader {
     suspend fun load(context: Context): SettingsDrawerUiState = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
@@ -80,6 +95,7 @@ object SettingsDrawerStateLoader {
         val settings = AppSettingsStore(appContext)
         val dexcom = settings.loadDexcomSettings()
         SettingsDrawerUiState.of(
+            res = appContext.resources,
             watches = watch.connectedWatches,
             selectedWatchId = watch.nodeId,
             selectedWatchName = watch.displayName,
@@ -95,9 +111,11 @@ object SettingsDrawerStateLoader {
 }
 
 /** Segment label of the Apparence picker. */
-val AppearanceMode.label: String
+@get:StringRes
+val AppearanceMode.labelRes: Int
     get() =
         when (this) {
-            AppearanceMode.LIGHT -> "Clair"
-            AppearanceMode.DARK -> "Sombre"
+            AppearanceMode.LIGHT -> R.string.appearance_light
+            AppearanceMode.DARK -> R.string.appearance_dark
         }
+

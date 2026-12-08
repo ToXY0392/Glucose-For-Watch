@@ -1,20 +1,23 @@
 package com.glucoseforwatch.mobile.ui
 
+import androidx.annotation.StringRes
+import com.glucoseforwatch.mobile.R
 import com.glucoseforwatch.mobile.watch.ConnectedWatchNode
 import com.glucoseforwatch.mobile.watch.WatchAdbTarget
 
-/** First-launch screens (validated mockup v114): welcome, watch, Bluetooth and sensor, Dexcom Share. */
-enum class OnboardingStep(val stepLabel: String?) {
+/** First-launch screens (validated mockup v114 + 2026-12-07): welcome, watch, Bluetooth and sensor, background sending, Dexcom Share. */
+enum class OnboardingStep(@StringRes val stepLabel: Int?) {
     WELCOME(null),
-    CHOOSE_WATCH("Étape 1 sur 3"),
-    PREPARE_WATCH("Étape 1 sur 3"),
-    READ_CODE("Étape 1 sur 3"),
-    CONFIGURING("Étape 1 sur 3"),
-    WATCH_DONE("Étape 1 sur 3"),
-    BLUETOOTH_PERMISSION("Étape 2 sur 3"),
-    SEARCHING("Étape 3 sur 3"),
-    SENSOR_FOUND("Étape 3 sur 3"),
-    SHARE_ACCOUNT("Facultatif"),
+    CHOOSE_WATCH(R.string.onboarding_step_1),
+    PREPARE_WATCH(R.string.onboarding_step_1),
+    READ_CODE(R.string.onboarding_step_1),
+    CONFIGURING(R.string.onboarding_step_1),
+    WATCH_DONE(R.string.onboarding_step_1),
+    BLUETOOTH_PERMISSION(R.string.onboarding_step_2),
+    SEARCHING(R.string.onboarding_step_3),
+    SENSOR_FOUND(R.string.onboarding_step_3),
+    BACKGROUND_SEND(null),
+    SHARE_ACCOUNT(R.string.onboarding_optional),
 }
 
 /**
@@ -42,7 +45,8 @@ object OnboardingFlow {
             OnboardingStep.BLUETOOTH_PERMISSION -> OnboardingStep.WATCH_DONE
             OnboardingStep.SEARCHING -> if (changeSensor) null else OnboardingStep.BLUETOOTH_PERMISSION
             OnboardingStep.SENSOR_FOUND -> OnboardingStep.SEARCHING
-            OnboardingStep.SHARE_ACCOUNT -> OnboardingStep.SENSOR_FOUND
+            OnboardingStep.BACKGROUND_SEND -> OnboardingStep.SENSOR_FOUND
+            OnboardingStep.SHARE_ACCOUNT -> OnboardingStep.BACKGROUND_SEND
         }
 
     /** After the watch: drawer reconfigure ends there (null); else Bluetooth, skipped when already allowed. */
@@ -73,6 +77,9 @@ data class OnboardingUiState(
     val doneWatchName: String = "",
     val sensorTitle: String = "",
     val sensorSerial: String = "",
+    /** Background sending screen: saved auto-send setting and battery exemption. */
+    val autoSendEnabled: Boolean = true,
+    val batteryUnrestricted: Boolean = false,
 ) {
     val canStart: Boolean
         get() = understood && accepted && privacyRead
@@ -82,7 +89,7 @@ data class OnboardingUiState(
 sealed interface PairingInput {
     data class Ready(val host: String, val pairPort: Int, val code: String, val adbPort: Int) : PairingInput
 
-    data class Invalid(val message: String) : PairingInput
+    data class Invalid(@StringRes val message: Int) : PairingInput
 }
 
 object WatchPairingValidator {
@@ -93,10 +100,11 @@ object WatchPairingValidator {
 
     fun validate(code: String, target: WatchAdbTarget?): PairingInput {
         if (target == null) {
-            return PairingInput.Invalid("Montre introuvable sur le Wi-Fi : sur la montre, touchez « Associer un nouvel appareil ».")
+            return PairingInput.Invalid(R.string.pairing_watch_not_found)
         }
         if (code.length != CODE_LENGTH || !code.all { it.isDigit() }) {
-            return PairingInput.Invalid("Le code d’association compte 6 chiffres.")
+            return PairingInput.Invalid(R.string.pairing_code_length)
+
         }
         return PairingInput.Ready(host = target.host, pairPort = target.pairPort, code = code, adbPort = target.connectPort)
     }

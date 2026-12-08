@@ -85,7 +85,15 @@ internal object GlucoseSimpleTileLayout {
                 syncActionLabel = context.getString(R.string.tile_sync_action),
                 syncInProgressLabel = context.getString(R.string.tile_sync_in_progress),
                 nowEpochMs = nowEpochMs,
+                ageLabel = { minutes ->
+                    if (minutes <= 0L) {
+                        context.getString(R.string.tile_age_now)
+                    } else {
+                        context.getString(R.string.tile_age_minutes, minutes)
+                    }
+                },
             )
+
 
         val valueColor = ColorBuilders.ColorProp.Builder(presentation.valueArgb).build()
         val unitColor = ColorBuilders.ColorProp.Builder(presentation.unitArgb).build()

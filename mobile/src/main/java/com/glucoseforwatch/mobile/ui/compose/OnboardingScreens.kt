@@ -1,6 +1,7 @@
 package com.glucoseforwatch.mobile.ui.compose
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -40,9 +41,11 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -81,8 +84,11 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -122,6 +128,9 @@ data class OnboardingActions(
     val onBluetoothLater: () -> Unit,
     val onCancelSearch: () -> Unit,
     val onSensorContinue: () -> Unit,
+    val onAutoSendChange: (Boolean) -> Unit,
+    val onAllowBattery: () -> Unit,
+    val onBackgroundContinue: () -> Unit,
     val onConnectDexcom: () -> Unit,
     val onSkipDexcom: () -> Unit,
 )
@@ -150,6 +159,7 @@ private fun StepScreen(state: OnboardingUiState, actions: OnboardingActions) {
         OnboardingStep.BLUETOOTH_PERMISSION -> BluetoothPermissionScreen(state, actions)
         OnboardingStep.SEARCHING -> SearchingScreen(actions)
         OnboardingStep.SENSOR_FOUND -> SensorFoundScreen(state, actions)
+        OnboardingStep.BACKGROUND_SEND -> BackgroundSendScreen(state, actions)
         OnboardingStep.SHARE_ACCOUNT -> DexcomShareScreen(actions)
     }
 }
@@ -157,12 +167,12 @@ private fun StepScreen(state: OnboardingUiState, actions: OnboardingActions) {
 /** Which legal text the Welcome reader sheet shows. */
 private enum class LegalDoc(
     @param:DrawableRes val icon: Int,
-    val title: String,
-    val done: String,
-    val label: String,
+    @param:StringRes val title: Int,
+    @param:StringRes val done: Int,
+    @param:StringRes val label: Int,
 ) {
-    TERMS(R.drawable.ic_gavel_24, "Conditions d’utilisation", "Acceptées", "J’accepte les conditions d’utilisation"),
-    PRIVACY(R.drawable.ic_policy_24, "Politique de confidentialité", "Lue", "J’ai pris connaissance de la politique de confidentialité"),
+    TERMS(R.drawable.ic_gavel_24, R.string.legal_terms, R.string.onboarding_terms_done, R.string.onboarding_terms_ack),
+    PRIVACY(R.drawable.ic_policy_24, R.string.legal_privacy, R.string.onboarding_privacy_done, R.string.onboarding_privacy_ack),
 }
 
 @Composable
@@ -171,11 +181,11 @@ private fun WelcomeScreen(state: OnboardingUiState, actions: OnboardingActions) 
     val docDone = { doc: LegalDoc -> if (doc == LegalDoc.TERMS) state.accepted else state.privacyRead }
     Box(Modifier.fillMaxSize()) {
         OnboardingPage(stepLabel = null, onBack = null, bottom = {
-            WideButton("Commencer", actions.onStart, enabled = state.canStart)
+            WideButton(stringResource(R.string.onboarding_start), actions.onStart, enabled = state.canStart)
         }) {
             Wordmark(24.sp, Modifier.wave())
-            Title("Votre glycémie sur votre montre")
-            Body("L’appli récupère les lectures de votre capteur Dexcom en Bluetooth et les envoie à votre montre.")
+            Title(stringResource(R.string.onboarding_welcome_title))
+            Body(stringResource(R.string.onboarding_welcome_body))
             WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
                 Column(
                     Modifier.fillMaxWidth().padding(start = 16.dp, top = 18.dp, end = 16.dp, bottom = 16.dp),
@@ -184,11 +194,11 @@ private fun WelcomeScreen(state: OnboardingUiState, actions: OnboardingActions) 
                 ) {
                     Icon(painterResource(R.drawable.ic_health_and_safety_24), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(28.dp))
                     Text(
-                        brandText("Glucose For Watch ne remplace pas votre appli Dexcom. Ne prenez pas de décision de traitement à partir de la montre."),
-                        style = BodySmall.copy(textAlign = TextAlign.Center),
+                        brandText(stringResource(R.string.onboarding_welcome_warning)),
+                        style = BodyStyle,
                         color = BlePalette.InkSecondary,
                     )
-                    CheckChip(checked = state.understood, onChange = actions.onUnderstoodChange, label = "J’ai compris")
+                    CheckChip(checked = state.understood, onChange = actions.onUnderstoodChange, label = stringResource(R.string.onboarding_understood))
                 }
             }
             WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
@@ -240,14 +250,14 @@ private fun CheckChip(checked: Boolean, onChange: (Boolean) -> Unit, label: Stri
     }
 }
 
-/** One document row of the Welcome card: icon, title, « À lire jusqu’au bout » or done, green check. */
+/** One document row of the Welcome card: icon, title, then « Acceptées » / « Lue » and a green check once done. */
 @Composable
 private fun DocRow(doc: LegalDoc, done: Boolean, onOpen: () -> Unit) {
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = 64.dp)
+                .heightIn(min = 72.dp)
                 .clickable(role = Role.Button, onClick = onOpen)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -260,13 +270,13 @@ private fun DocRow(doc: LegalDoc, done: Boolean, onOpen: () -> Unit) {
             Icon(painterResource(doc.icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(22.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(doc.title, style = TextStyle(fontSize = 16.sp, lineHeight = 22.sp), color = BlePalette.Ink)
-            Text(if (done) doc.done else "À lire jusqu’au bout", style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp), color = BlePalette.InkSecondary)
+            Text(stringResource(doc.title), style = TextStyle(fontSize = 16.sp, lineHeight = 22.sp), color = BlePalette.Ink)
+            if (done) Text(stringResource(doc.done), style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp), color = BlePalette.InkSecondary)
         }
         if (done) {
             Icon(
                 painterResource(R.drawable.ic_check_circle_24),
-                contentDescription = "Accepté",
+                contentDescription = stringResource(R.string.onboarding_accepted),
                 tint = BlePalette.Connected,
                 modifier = Modifier.enter(0, Entrance.POP),
             )
@@ -307,12 +317,12 @@ private fun LegalReaderSheet(
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                 Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
                     Text(
-                        current.title,
+                        stringResource(current.title),
                         style = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, textAlign = TextAlign.Center),
                         color = BlePalette.Ink,
                         modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp).semantics { heading() },
                     )
-                    GlassIconBubble(R.drawable.ic_close_24, contentDescription = "Fermer", onClick = onClose, modifier = Modifier.align(Alignment.CenterEnd))
+                    GlassIconBubble(R.drawable.ic_close_24, contentDescription = stringResource(R.string.common_close), onClick = onClose, modifier = Modifier.align(Alignment.CenterEnd))
                 }
                 Column(
                     Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
@@ -331,13 +341,13 @@ private fun LegalReaderSheet(
                         drawRoundRect(color = track, cornerRadius = radius)
                         drawRoundRect(color = bar, size = Size(size.width * shownProgress, size.height), cornerRadius = radius)
                     }
-                    Text("Version du 5 décembre 2026", style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
+                    Text(stringResource(R.string.legal_version_date), style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
                 }
                 Column(
                     modifier = Modifier.weight(1f).verticalScroll(scroll).padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    (if (current == LegalDoc.TERMS) CGU_SECTIONS else PRIVACY_SECTIONS).forEach { SectionCard(it) }
+                    (if (current == LegalDoc.TERMS) cguSections() else privacySections()).forEach { SectionCard(it) }
                 }
                 Column(
                     Modifier.fillMaxWidth().padding(start = 24.dp, top = 12.dp, end = 24.dp, bottom = 24.dp),
@@ -348,7 +358,7 @@ private fun LegalReaderSheet(
                     CheckChip(
                         checked = done,
                         enabled = canAck,
-                        label = current.label,
+                        label = stringResource(current.label),
                         onChange = { value ->
                             onDone(current, value)
                             if (value) {
@@ -382,7 +392,7 @@ private fun ScrollHint() {
             tint = BlePalette.Icon,
             modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = -90f; translationY = bounce * 3.dp.toPx() },
         )
-        Text("Faites défiler", style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
+        Text(stringResource(R.string.onboarding_scroll_hint), style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp), color = BlePalette.InkSecondary)
     }
 }
 
@@ -391,11 +401,11 @@ private fun ChooseWatchScreen(state: OnboardingUiState, actions: OnboardingActio
     OnboardingPage(
         stepLabel = state.step.stepLabel,
         onBack = actions.onBack,
-        bottom = { WideButton("Continuer", actions.onWatchChosen) },
+        bottom = { WideButton(stringResource(R.string.common_continue), actions.onWatchChosen) },
     ) {
         HeroDisc(R.drawable.ic_watch_24, alive = true)
-        Title("Choisir ma montre")
-        Body("Montres reliées à ce téléphone.", small = true)
+        Title(stringResource(R.string.onboarding_choose_watch_title))
+        Body(stringResource(R.string.onboarding_choose_watch_body))
         if (state.watches.isNotEmpty()) {
             WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
                 Column(Modifier.padding(vertical = 8.dp).selectableGroup()) {
@@ -405,7 +415,7 @@ private fun ChooseWatchScreen(state: OnboardingUiState, actions: OnboardingActio
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
-                                    .heightIn(min = 64.dp)
+                                    .heightIn(min = 72.dp)
                                     .selectable(selected = selected, role = Role.RadioButton) { actions.onSelectWatch(watch) }
                                     .padding(horizontal = 16.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -414,7 +424,7 @@ private fun ChooseWatchScreen(state: OnboardingUiState, actions: OnboardingActio
                             SmallDisc(R.drawable.ic_watch_24, BlePalette.Connected)
                             Column(Modifier.weight(1f)) {
                                 Text(watch.displayName, style = TextStyle(fontSize = 18.sp, lineHeight = 24.sp), color = BlePalette.Ink)
-                                Text("Reliée au téléphone", style = BodySmall, color = BlePalette.InkSecondary)
+                                Text(stringResource(R.string.onboarding_watch_linked), style = BodySmall, color = BlePalette.InkSecondary)
                             }
                             RadioButton(
                                 selected = selected,
@@ -426,7 +436,7 @@ private fun ChooseWatchScreen(state: OnboardingUiState, actions: OnboardingActio
                 }
             }
         }
-        IconNote(R.drawable.ic_info_24, "Votre montre n’apparaît pas ? Vérifiez qu’elle est allumée, près du téléphone, et que le Bluetooth est activé.")
+        IconNote(R.drawable.ic_info_24, stringResource(R.string.onboarding_choose_watch_help))
     }
 }
 
@@ -435,20 +445,20 @@ private fun PrepareWatchScreen(actions: OnboardingActions) {
     OnboardingPage(
         stepLabel = OnboardingStep.PREPARE_WATCH.stepLabel,
         onBack = actions.onBack,
-        bottom = { WideButton("C’est fait", actions.onWatchPrepared) },
+        bottom = { WideButton(stringResource(R.string.onboarding_done), actions.onWatchPrepared) },
     ) {
         HeroDisc(R.drawable.ic_watch_24, alive = true)
-        Title("Configurer la montre")
-        SubTitle("1. Préparer la montre")
-        Body("À faire une seule fois, sur la montre.", small = true)
+        Title(stringResource(R.string.onboarding_configure_title))
+        SubTitle(stringResource(R.string.onboarding_prepare_subtitle))
+        Body(stringResource(R.string.onboarding_prepare_body))
         WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(vertical = 8.dp)) {
-                NumberedStep(1, "Paramètres › Système › À propos › Versions : touchez ", "Numéro de build", " 7 fois")
-                NumberedStep(2, "Paramètres › ", "Options pour les développeurs", " : activez Débogage ADB et Débogage sans fil")
-                NumberedStep(3, "Touchez ", "Associer un nouvel appareil", "")
+                NumberedStep(1, stringResource(R.string.onboarding_prepare_step1_a), stringResource(R.string.onboarding_prepare_step1_b), stringResource(R.string.onboarding_prepare_step1_c))
+                NumberedStep(2, stringResource(R.string.onboarding_prepare_step2_a), stringResource(R.string.onboarding_prepare_step2_b), stringResource(R.string.onboarding_prepare_step2_c))
+                NumberedStep(3, stringResource(R.string.onboarding_prepare_step3_a), stringResource(R.string.onboarding_prepare_step3_b), "")
             }
         }
-        IconNote(R.drawable.ic_wifi_24, "Montre et téléphone sur le même Wi-Fi", centered = true)
+        IconNote(R.drawable.ic_wifi_24, stringResource(R.string.onboarding_same_wifi), inline = true)
     }
 }
 
@@ -457,17 +467,17 @@ private fun ReadCodeScreen(state: OnboardingUiState, actions: OnboardingActions)
     OnboardingPage(
         stepLabel = state.step.stepLabel,
         onBack = actions.onBack,
-        bottom = { WideButton("Configurer", actions.onConfigure) },
+        bottom = { WideButton(stringResource(R.string.onboarding_configure), actions.onConfigure) },
     ) {
         HeroDisc(R.drawable.ic_watch_24, alive = true)
-        Title("Configurer la montre")
-        SubTitle("2. Taper le code de la montre")
-        Body("Sur la montre, touchez « Associer un nouvel appareil », puis tapez ici le code à 6 chiffres affiché.", small = true)
+        Title(stringResource(R.string.onboarding_configure_title))
+        SubTitle(stringResource(R.string.onboarding_code_subtitle))
+        Body(stringResource(R.string.onboarding_code_body))
         WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 WatchSearchLine(state)
                 Text(
-                    "Code d’association",
+                    stringResource(R.string.onboarding_code_label),
                     style = TextStyle(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
                     color = BlePalette.InkSecondary,
                 )
@@ -481,7 +491,7 @@ private fun ReadCodeScreen(state: OnboardingUiState, actions: OnboardingActions)
 /** Searching, found (green) or not found (red, with what to check); the search goes on in all cases. */
 @Composable
 private fun WatchSearchLine(state: OnboardingUiState) {
-    val watchName = state.watches.firstOrNull { it.nodeId == state.selectedWatchId }?.displayName ?: "Montre"
+    val watchName = state.watches.firstOrNull { it.nodeId == state.selectedWatchId }?.displayName ?: stringResource(R.string.watch_title)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -490,19 +500,19 @@ private fun WatchSearchLine(state: OnboardingUiState) {
         when {
             state.watchTarget != null -> {
                 Icon(painterResource(R.drawable.ic_check_circle_24), contentDescription = null, tint = BlePalette.Connected, modifier = Modifier.size(20.dp))
-                Text("$watchName trouvée sur le Wi-Fi", style = BodySmall, color = BlePalette.Ink)
+                Text(stringResource(R.string.onboarding_watch_found_wifi, watchName), style = RowText, color = BlePalette.Ink)
             }
             state.watchNotFound -> {
                 Icon(painterResource(R.drawable.ic_error_24), contentDescription = null, tint = BlePalette.Disconnected, modifier = Modifier.size(20.dp))
                 Text(
-                    "Montre introuvable : même Wi-Fi ? Débogage sans fil activé ? Code affiché sur la montre ?",
+                    stringResource(R.string.onboarding_watch_not_found),
                     style = BodySmall,
                     color = BlePalette.Ink,
                 )
             }
             else -> {
                 CircularProgressIndicator(color = BlePalette.Ink, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                Text("Recherche de la montre sur le Wi-Fi…", style = BodySmall, color = BlePalette.InkSecondary)
+                Text(stringResource(R.string.onboarding_watch_searching_wifi), style = BodySmall, color = BlePalette.InkSecondary)
             }
         }
     }
@@ -515,6 +525,8 @@ private fun CodeBoxes(code: String, onChange: (String) -> Unit, error: String? =
     val focused by interaction.collectIsFocusedAsState()
     val field = rememberTextFieldState(code)
     val latestOnChange by rememberUpdatedState(onChange)
+    val codeDescription = stringResource(R.string.onboarding_code_description)
+
     LaunchedEffect(field) { snapshotFlow { field.text.toString() }.collect { latestOnChange(it) } }
     BasicTextField(
         state = field,
@@ -528,7 +540,7 @@ private fun CodeBoxes(code: String, onChange: (String) -> Unit, error: String? =
         lineLimits = TextFieldLineLimits.SingleLine,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         interactionSource = interaction,
-        modifier = Modifier.fillMaxWidth().shake(error).semantics { contentDescription = "Code d’association, 6 chiffres" },
+        modifier = Modifier.fillMaxWidth().shake(error).semantics { contentDescription = codeDescription },
         decorator = TextFieldDecorator { innerTextField ->
             val digits = field.text
             // 44 dp boxes at most, narrower on small screens so all 6 always fit.
@@ -550,7 +562,7 @@ private fun CodeBoxes(code: String, onChange: (String) -> Unit, error: String? =
                             Modifier
                                 .weight(1f)
                                 .enter(300 + index * 60, Entrance.DROP)
-                                .height(56.dp)
+                                .height(60.dp)
                                 .background(BlePalette.Surface, RoundedCornerShape(12.dp))
                                 .border(1.5.dp, outline, RoundedCornerShape(12.dp)),
                     ) {
@@ -569,22 +581,22 @@ private fun ConfiguringScreen(actions: OnboardingActions) {
     OnboardingPage(
         stepLabel = OnboardingStep.CONFIGURING.stepLabel,
         onBack = actions.onBack,
-        bottom = { WideButton("Annuler", actions.onCancelConfigure) },
+        bottom = { WideButton(stringResource(R.string.action_cancel), actions.onCancelConfigure) },
     ) {
         WorkingDisc(R.drawable.ic_watch_24)
         Text(
-            "Configuration de la montre…",
+            stringResource(R.string.onboarding_configuring),
             style = TitleStyle,
             color = BlePalette.Ink,
             textAlign = TextAlign.Center,
             modifier = Modifier.wave().semantics { liveRegion = LiveRegionMode.Polite },
         )
-        Body("Cela prend en général moins d’une minute.")
+        Body(stringResource(R.string.onboarding_configuring_body))
         WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                TipRow(R.drawable.ic_watch_24, "Gardez la montre allumée, près du téléphone.")
-                TipRow(R.drawable.ic_wifi_24, "Restez sur le même Wi-Fi.")
-                TipRow(R.drawable.ic_phonelink_lock_24, "Laissez le débogage sans fil activé sur la montre.")
+                TipRow(R.drawable.ic_watch_24, stringResource(R.string.onboarding_tip_watch_on))
+                TipRow(R.drawable.ic_wifi_24, stringResource(R.string.onboarding_tip_same_wifi))
+                TipRow(R.drawable.ic_phonelink_lock_24, stringResource(R.string.onboarding_tip_wireless_debug))
             }
         }
     }
@@ -595,11 +607,11 @@ private fun WatchDoneScreen(state: OnboardingUiState, actions: OnboardingActions
     OnboardingPage(
         stepLabel = state.step.stepLabel,
         onBack = actions.onBack,
-        bottom = { WideButton("Continuer", actions.onWatchDone) },
+        bottom = { WideButton(stringResource(R.string.common_continue), actions.onWatchDone) },
     ) {
         ValidatedBadge()
-        Title("Configuration de votre montre terminée")
-        Text("Votre montre est prête.", style = BodyStyle, color = BlePalette.Ink, textAlign = TextAlign.Center, modifier = Modifier.wave())
+        Title(stringResource(R.string.onboarding_watch_done_title))
+        Text(stringResource(R.string.onboarding_watch_done_body), style = BodyStyle, color = BlePalette.Ink, textAlign = TextAlign.Center, modifier = Modifier.wave())
         WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
@@ -611,15 +623,12 @@ private fun WatchDoneScreen(state: OnboardingUiState, actions: OnboardingActions
                     Text(state.doneWatchName, style = TextStyle(fontSize = 22.sp, lineHeight = 28.sp), color = BlePalette.Ink)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Box(Modifier.size(8.dp).background(BlePalette.Connected, CircleShape))
-                        Text("Montre connectée", style = BodySmall, color = BlePalette.InkSecondary)
+                        Text(stringResource(R.string.onboarding_watch_connected), style = BodySmall, color = BlePalette.InkSecondary)
                     }
                 }
             }
         }
-        Body(
-            "Ajoutez la tuile ou la complication Glucose For Watch sur votre cadran pour voir la valeur d’un coup d’œil.",
-            small = true,
-        )
+        Body(stringResource(R.string.onboarding_add_tile))
         state.message?.let { Message(it, state.messageIsError) }
     }
 }
@@ -631,17 +640,17 @@ private fun BluetoothPermissionScreen(state: OnboardingUiState, actions: Onboard
         onBack = actions.onBack,
         bottom = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                WideButton("Autoriser", actions.onAllowBluetooth)
-                WideButton("Plus tard", actions.onBluetoothLater)
+                WideButton(stringResource(R.string.action_allow), actions.onAllowBluetooth)
+                WideButton(stringResource(R.string.action_later), actions.onBluetoothLater)
             }
         },
     ) {
         HeroDisc(R.drawable.ic_bluetooth_searching_24)
-        Title("Autoriser la recherche du capteur")
-        Body("Android va vous demander l’autorisation « Appareils à proximité ». Elle sert uniquement à :")
+        Title(stringResource(R.string.onboarding_bluetooth_title))
+        Body(stringResource(R.string.onboarding_bluetooth_body))
         Column(Modifier.fillMaxWidth().wave(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            BulletRow(R.drawable.ic_sensors_24, "trouver le capteur déjà appairé par l’appli Dexcom")
-            BulletRow(R.drawable.ic_watch_24, "envoyer ses lectures à votre montre")
+            BulletRow(R.drawable.ic_sensors_24, stringResource(R.string.onboarding_bluetooth_use_sensor))
+            BulletRow(R.drawable.ic_watch_24, stringResource(R.string.onboarding_bluetooth_use_watch))
         }
         state.message?.let { Message(it, state.messageIsError) }
     }
@@ -652,21 +661,21 @@ private fun SearchingScreen(actions: OnboardingActions) {
     OnboardingPage(
         stepLabel = OnboardingStep.SEARCHING.stepLabel,
         onBack = actions.onBack,
-        bottom = { WideButton("Annuler", actions.onCancelSearch) },
+        bottom = { WideButton(stringResource(R.string.action_cancel), actions.onCancelSearch) },
     ) {
         Spinner()
         Text(
-            "Recherche du capteur…",
+            stringResource(R.string.sensor_status_searching),
             style = TitleStyle,
             color = BlePalette.Ink,
             modifier = Modifier.wave().semantics { liveRegion = LiveRegionMode.Polite },
         )
-        Body("Cela peut prendre jusqu’à 5 minutes : le capteur apparaît quand l’appli Dexcom s’y connecte.")
+        Body(stringResource(R.string.onboarding_search_body))
         WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                TipRow(R.drawable.ic_smartphone_24, "Gardez le téléphone près du capteur.")
-                TipRow(R.drawable.ic_apps_24, "Laissez l’appli Dexcom installée et active.")
-                TipRow(R.drawable.ic_bluetooth_24, "Gardez le Bluetooth activé.")
+                TipRow(R.drawable.ic_smartphone_24, stringResource(R.string.onboarding_tip_phone_near))
+                TipRow(R.drawable.ic_apps_24, stringResource(R.string.onboarding_tip_dexcom_app))
+                TipRow(R.drawable.ic_bluetooth_24, stringResource(R.string.onboarding_tip_bluetooth_on))
             }
         }
     }
@@ -677,10 +686,10 @@ private fun SensorFoundScreen(state: OnboardingUiState, actions: OnboardingActio
     OnboardingPage(
         stepLabel = state.step.stepLabel,
         onBack = actions.onBack,
-        bottom = { WideButton("Continuer", actions.onSensorContinue) },
+        bottom = { WideButton(stringResource(R.string.common_continue), actions.onSensorContinue) },
     ) {
         ValidatedBadge()
-        Title("Capteur trouvé")
+        Title(stringResource(R.string.onboarding_sensor_found))
         WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Row(
                 modifier = Modifier.padding(16.dp),
@@ -690,14 +699,100 @@ private fun SensorFoundScreen(state: OnboardingUiState, actions: OnboardingActio
                 SmallDisc(R.drawable.ic_sensors_24, BlePalette.Connected)
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(state.sensorTitle, style = TextStyle(fontSize = 22.sp, lineHeight = 28.sp), color = BlePalette.Ink)
-                    Text("${state.sensorSerial} · appairé par l’appli Dexcom", style = BodySmall, color = BlePalette.InkSecondary)
+                    Text(stringResource(R.string.onboarding_sensor_paired, state.sensorSerial.orEmpty()), style = BodySmall, color = BlePalette.InkSecondary)
                 }
             }
         }
         IconNote(
             R.drawable.ic_info_24,
-            "Seul le capteur en service est retenu. Les anciens capteurs encore enregistrés sur le téléphone sont ignorés.",
+            stringResource(R.string.onboarding_sensor_only_current),
         )
+    }
+}
+
+/**
+ * Background sending (mockup 2026-12-07): auto-send switch and battery exemption, explained here
+ * once so the Réglages page stays short. « Autoriser » opens Android's dialog for this app.
+ */
+@Composable
+private fun BackgroundSendScreen(state: OnboardingUiState, actions: OnboardingActions) {
+    OnboardingPage(
+        stepLabel = state.step.stepLabel,
+        onBack = actions.onBack,
+        bottom = { WideButton(stringResource(R.string.common_continue), actions.onBackgroundContinue) },
+    ) {
+        SendingDisc()
+        Title(stringResource(R.string.onboarding_background_title))
+        Body(stringResource(R.string.onboarding_background_body))
+        SettingsCard(Modifier.wave()) {
+            AutoSendRow(state.autoSendEnabled, actions.onAutoSendChange)
+            CardDivider()
+            SettingsRow(
+                icon = R.drawable.ic_battery_full_24,
+                title = stringResource(R.string.battery_title),
+                subtitle = stringResource(if (state.batteryUnrestricted) R.string.battery_unrestricted else R.string.battery_restricted),
+                dot = stateDot(state.batteryUnrestricted),
+                trailing = if (state.batteryUnrestricted) null else { { WhiteActionButton(stringResource(R.string.action_allow), actions.onAllowBattery, inCard = true) } },
+            )
+        }
+        Text(
+            stringResource(R.string.onboarding_background_notification),
+            style = BodySmall.copy(textAlign = TextAlign.Center),
+            color = BlePalette.InkSecondary,
+            modifier = Modifier.wave(),
+        )
+    }
+}
+
+/** 120 dp disc that floats; inside, the send icon flies out to the right and comes back from the left. */
+@Composable
+private fun SendingDisc() {
+    val motion = LocalMotion.current
+    val clock =
+        if (motion) {
+            rememberInfiniteTransition(label = "send")
+                .animateFloat(0f, SEND_LOOP_MS, infiniteRepeatable(tween(SEND_LOOP_MS.toInt(), easing = LinearEasing)), label = "t")
+        } else {
+            null
+        }
+    val travel = with(LocalDensity.current) { 58.dp.toPx() }
+    Box(
+        modifier =
+            Modifier
+                .wave(Entrance.POP)
+                .floating()
+                .size(HeroSize)
+                .glow(CircleShape, BlePalette.Glow)
+                .clip(CircleShape)
+                .background(BlePalette.Fill, CircleShape)
+                .border(1.5.dp, BlePalette.Rim, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painterResource(R.drawable.ic_send_24),
+            contentDescription = null,
+            tint = BlePalette.Icon,
+            modifier =
+                Modifier.size(HeroIcon).graphicsLayer {
+                    val (shift, visible) = sendFlight(clock?.value ?: 0f)
+                    translationX = shift * travel
+                    alpha = visible
+                },
+        )
+    }
+}
+
+private const val SEND_LOOP_MS = 3_600f
+
+/** Mockup keyframes (3.6 s): still until 50 %, out to the right by 66 %, back in from the left by 86 %. */
+private fun sendFlight(t: Float): Pair<Float, Float> {
+    val p = t / SEND_LOOP_MS
+    return when {
+        p < 0.50f -> 0f to 1f
+        p < 0.66f -> FastOutSlowInEasing.transform((p - 0.50f) / 0.16f).let { it to 1f - it }
+        p < 0.67f -> -1f to 0f
+        p < 0.86f -> FastOutSlowInEasing.transform((p - 0.67f) / 0.19f).let { (it - 1f) to it }
+        else -> 0f to 1f
     }
 }
 
@@ -709,30 +804,35 @@ private fun DexcomShareScreen(actions: OnboardingActions) {
         onBack = actions.onBack,
         bottom = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                WideButton("Connecter mon compte", actions.onConnectDexcom)
-                WideButton("Passer", actions.onSkipDexcom)
+                WideButton(stringResource(R.string.onboarding_connect_account), actions.onConnectDexcom)
+                WideButton(stringResource(R.string.action_skip), actions.onSkipDexcom)
             }
         },
     ) {
         HeroDisc(R.drawable.ic_cloud_24)
         Title("Dexcom Share")
-        Body("Facultatif. Une deuxième source si le capteur est hors de portée du téléphone.")
+        Body(stringResource(R.string.onboarding_share_body))
     }
 }
 
 // --- Shared layout -------------------------------------------------------------------------
 
-private val TitleStyle = TextStyle(fontSize = 28.sp, lineHeight = 36.sp, textAlign = TextAlign.Center)
+private val TitleStyle = TextStyle(fontSize = 32.sp, lineHeight = 40.sp, textAlign = TextAlign.Center)
 private val BodyStyle = TextStyle(fontSize = 16.sp, lineHeight = 24.sp, textAlign = TextAlign.Center)
 private val BodySmall = TextStyle(fontSize = 14.sp, lineHeight = 20.sp)
+private val RowText = TextStyle(fontSize = 16.sp, lineHeight = 24.sp)
+private val HeroSize = 120.dp
+private val HeroIcon = 60.dp
 
 /**
- * Mockup page: "Étape x sur 3" on top, centered content, main button at the bottom of the
- * content, round Retour bubble at the very bottom. Welcome has neither label nor Retour.
+ * Mockup page (2026-12-07, denser): "Étape x sur 3" on top, content centered in the free space,
+ * main button at the bottom, round Retour bubble at the very bottom. Welcome has neither label nor Retour.
+ * Scrolls only when the content is taller than the screen.
  */
 @Composable
 private fun OnboardingPage(
-    stepLabel: String?,
+    @StringRes stepLabel: Int?,
+
     onBack: (() -> Unit)?,
     bottom: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
@@ -742,28 +842,33 @@ private fun OnboardingPage(
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             if (stepLabel != null) {
                 Box(Modifier.fillMaxWidth().height(64.dp), contentAlignment = Alignment.Center) {
-                    Text(stepLabel, style = BodySmall, color = BlePalette.InkSecondary, modifier = Modifier.enter(0, Entrance.DROP))
+                    Text(stringResource(stepLabel), style = BodySmall, color = BlePalette.InkSecondary, modifier = Modifier.enter(0, Entrance.DROP))
                 }
             }
-            Column(
-                modifier =
-                    Modifier
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState())
-                        .padding(start = 24.dp, end = 24.dp, top = if (stepLabel == null) 72.dp else 16.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
-            ) {
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
-                    content = content,
-                )
-                Box(Modifier.padding(top = 24.dp).wave()) { bottom() }
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .heightIn(min = maxHeight)
+                            .padding(start = 20.dp, end = 20.dp, top = if (stepLabel == null) 16.dp else 8.dp, bottom = 24.dp),
+                ) {
+                    // The two spacers share the free space (none when the content is taller: it scrolls).
+                    Spacer(Modifier.weight(1f))
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(24.dp),
+                        content = content,
+                    )
+                    Spacer(Modifier.weight(1f))
+                    Box(Modifier.padding(top = 24.dp).wave()) { bottom() }
+                }
             }
             if (onBack != null) {
                 Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 24.dp), contentAlignment = Alignment.Center) {
-                    GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = "Retour", onClick = onBack, modifier = Modifier.wave())
+                    GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = stringResource(R.string.common_back), onClick = onBack, modifier = Modifier.wave())
                 }
             }
         }
@@ -775,7 +880,7 @@ private fun WideButton(text: String, onClick: () -> Unit, enabled: Boolean = tru
     WhiteActionButton(text = text, onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp))
 }
 
-/** 96 dp disc with a white rim and glow (mockup 2026-12-07). [alive]: the disc floats and the watch buzzes. */
+/** 120 dp disc with a white rim and glow (mockup 2026-12-07). [alive]: the disc floats and the watch buzzes. */
 @Composable
 private fun HeroDisc(@DrawableRes icon: Int, alive: Boolean = false) {
     Box(
@@ -783,7 +888,7 @@ private fun HeroDisc(@DrawableRes icon: Int, alive: Boolean = false) {
             Modifier
                 .wave(Entrance.POP)
                 .then(if (alive) Modifier.floating() else Modifier)
-                .size(96.dp)
+                .size(HeroSize)
                 .glow(CircleShape, BlePalette.Glow)
                 .background(BlePalette.Fill, CircleShape)
                 .border(1.5.dp, BlePalette.Rim, CircleShape),
@@ -793,7 +898,7 @@ private fun HeroDisc(@DrawableRes icon: Int, alive: Boolean = false) {
             painterResource(icon),
             contentDescription = null,
             tint = BlePalette.Icon,
-            modifier = Modifier.size(48.dp).then(if (alive) Modifier.buzz() else Modifier),
+            modifier = Modifier.size(HeroIcon).then(if (alive) Modifier.buzz() else Modifier),
         )
     }
 }
@@ -806,15 +911,15 @@ private fun ValidatedBadge() {
         modifier =
             Modifier
                 .wave(Entrance.POP)
-                .size(112.dp)
+                .size(136.dp)
                 .background(BlePalette.Connected, MaterialShapes.Cookie12Sided.toShape()),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(R.drawable.ic_check_circle_24), contentDescription = null, tint = Color.White, modifier = Modifier.size(56.dp).enter(450, Entrance.POP))
+        Icon(painterResource(R.drawable.ic_check_circle_24), contentDescription = null, tint = Color.White, modifier = Modifier.size(68.dp).enter(450, Entrance.POP))
     }
 }
 
-/** White 96 dp disc and its icon, with a thin arc turning around it while the work runs. */
+/** White 120 dp disc and its icon, with a thin arc turning around it while the work runs. */
 @Composable
 private fun WorkingDisc(@DrawableRes icon: Int) {
     val motion = LocalMotion.current
@@ -826,8 +931,8 @@ private fun WorkingDisc(@DrawableRes icon: Int) {
             0f
         }
     val ink = BlePalette.Icon
-    Box(Modifier.wave(Entrance.POP).size(112.dp), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.size(112.dp)) {
+    Box(Modifier.wave(Entrance.POP).size(136.dp), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(136.dp)) {
             val stroke = 2.dp.toPx()
             drawArc(
                 color = ink,
@@ -841,13 +946,13 @@ private fun WorkingDisc(@DrawableRes icon: Int) {
         }
         Box(
             Modifier
-                .size(96.dp)
+                .size(HeroSize)
                 .glow(CircleShape, BlePalette.Glow)
                 .background(BlePalette.Fill, CircleShape)
                 .border(1.5.dp, BlePalette.Rim, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(48.dp))
+            Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(HeroIcon))
         }
     }
 }
@@ -878,35 +983,47 @@ private fun SubTitle(text: String) {
 }
 
 @Composable
-private fun Body(text: String, small: Boolean = false) {
+private fun Body(text: String) {
     Text(
         brandText(text),
-        style = if (small) BodySmall.copy(textAlign = TextAlign.Center) else BodyStyle,
+        style = BodyStyle,
         color = BlePalette.InkSecondary,
         modifier = Modifier.wave(),
     )
 }
 
+/** Help note. [inline]: icon and one short line side by side; otherwise icon above a centered paragraph. */
 @Composable
-private fun IconNote(@DrawableRes icon: Int, text: String, centered: Boolean = false) {
-    Row(
-        modifier = (if (centered) Modifier else Modifier.fillMaxWidth()).wave(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = if (centered) Alignment.CenterVertically else Alignment.Top,
-    ) {
-        Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(20.dp))
-        Text(text, style = BodySmall, color = BlePalette.InkSecondary)
+private fun IconNote(@DrawableRes icon: Int, text: String, inline: Boolean = false) {
+    if (inline) {
+        Row(
+            modifier = Modifier.wave(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(20.dp))
+            Text(text, style = BodySmall, color = BlePalette.InkSecondary)
+        }
+    } else {
+        Column(
+            modifier = Modifier.fillMaxWidth().wave(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon)
+            Text(text, style = BodyStyle, color = BlePalette.InkSecondary)
+        }
     }
 }
 
 @Composable
 private fun NumberedStep(number: Int, before: String, bold: String, after: String) {
     Row(
-        modifier = Modifier.fillMaxWidth().wave().padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().wave().padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
-            modifier = Modifier.size(28.dp).background(BlePalette.Surface, CircleShape).border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
+            modifier = Modifier.size(32.dp).background(BlePalette.Surface, CircleShape).border(2.dp, BlePalette.Ink.copy(alpha = 0.12f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Text("$number", style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Medium), color = BlePalette.Ink)
@@ -919,7 +1036,7 @@ private fun NumberedStep(number: Int, before: String, bold: String, after: Strin
                 pop()
                 append(after)
             },
-            style = TextStyle(fontSize = 15.sp, lineHeight = 22.sp),
+            style = RowText,
             color = BlePalette.Ink,
         )
     }
@@ -927,12 +1044,12 @@ private fun NumberedStep(number: Int, before: String, bold: String, after: Strin
 
 @Composable
 private fun Spinner() {
-    Box(Modifier.wave(Entrance.POP).size(96.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.wave(Entrance.POP).size(HeroSize), contentAlignment = Alignment.Center) {
         CircularProgressIndicator(
             color = BlePalette.Ink,
             trackColor = BlePalette.Surface.copy(alpha = BlePalette.Surface.alpha * 0.6f),
             strokeWidth = 6.dp,
-            modifier = Modifier.size(72.dp),
+            modifier = Modifier.size(90.dp),
         )
     }
 }
@@ -948,12 +1065,12 @@ private fun BulletRow(@DrawableRes icon: Int, text: String) {
 @Composable
 private fun TipRow(@DrawableRes icon: Int, text: String) {
     Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Icon(painterResource(icon), contentDescription = null, tint = BlePalette.Icon)
-        Text(text, style = BodySmall, color = BlePalette.Ink)
+        Text(text, style = RowText, color = BlePalette.Ink)
     }
 }
 

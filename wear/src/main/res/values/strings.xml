@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Glucose For Watch</string>
+    <string name="app_name" translatable="false">Glucose For Watch</string>
     <string name="wear_status_sync_now">↻ Synchro</string>
     <string name="wear_status_phone_hint">Configurez Dexcom Share sur le téléphone.</string>
     <string name="wear_status_stale">Donnée périmée</string>
@@ -11,6 +11,9 @@
     <string name="tile_glucose_v2_description">Taux, unité et tendance (v2)</string>
     <string name="tile_sync_action">sync</string>
     <string name="tile_sync_in_progress">sync…</string>
+    <string name="tile_age_now">À l\'instant</string>
+    <string name="tile_age_minutes">Il y a %1$d min</string>
+
     <string name="complication_provider_label">Glycémie</string>
     <string name="wear_complication_not_linked">Complication non liée au cadran</string>
     <string name="wear_complication_setup_hint">Cadran → Personnaliser → slot → Glycémie (Glucose For Watch)</string>

@@ -72,6 +72,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Per-app language (Android 13+): French by default, English.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }

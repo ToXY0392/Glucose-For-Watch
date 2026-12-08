@@ -2,6 +2,8 @@ package com.glucoseforwatch.mobile.ui.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.glucoseforwatch.mobile.R
 
 /** Politique de confidentialité; same text as docs/legal/privacy-policy.md. */
 @Composable
@@ -10,9 +12,10 @@ fun PrivacyPolicyScreen(
     modifier: Modifier = Modifier,
 ) {
     LegalPageScreen(
-        title = "Politique de confidentialité",
-        sections = PRIVACY_SECTIONS,
-        footnote = "Version du 5 décembre 2026.",
+        title = stringResource(R.string.legal_privacy),
+        sections = privacySections(),
+        footnote = stringResource(R.string.legal_version_footnote),
+
         onBack = onBackClick,
         modifier = modifier,
     )

@@ -1,5 +1,6 @@
 package com.glucoseforwatch.mobile.ui
 
+import androidx.test.core.app.ApplicationProvider
 import com.glucoseforwatch.core.model.GlucoseReading
 import com.glucoseforwatch.mobile.ble.SensorLinkState
 import org.junit.Assert.assertEquals
@@ -7,7 +8,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(manifest = Config.NONE, sdk = [28], qualifiers = "fr")
 class BleHomeStateTest {
     private val now = 1_700_000_000_000L
 
@@ -26,7 +32,9 @@ class BleHomeStateTest {
         watchPushPending: Boolean = false,
         shareMinutesAgo: Int? = null,
     ) = BleHomeStateMapper.map(
+        res = ApplicationProvider.getApplicationContext<android.content.Context>().resources,
         sensor = sensor,
+
         watchConnected = watchConnected,
         watchName = "Pixel Watch 2",
         watchBatteryPercent = watchBatteryPercent,
