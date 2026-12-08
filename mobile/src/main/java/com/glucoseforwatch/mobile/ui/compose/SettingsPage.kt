@@ -227,7 +227,7 @@ internal fun SettingsScaffold(
     title: String,
     onBack: () -> Unit,
     motionEnabled: Boolean = true,
-    /** Small control at the right of the title (the language pill on Réglages). */
+    /** Small control centered under the title (the language pill on Réglages). */
     headerAction: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -241,15 +241,19 @@ internal fun SettingsScaffold(
             val scale = minOf(maxWidth / MOCKUP_WIDTH, maxHeight / MOCKUP_HEIGHT).coerceAtLeast(1f)
             CompositionLocalProvider(LocalDensity provides Density(density.density * scale, density.fontScale)) {
                 Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxWidth().height(56.dp)) {
-                        Text(
-                            title,
-                            style = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, textAlign = TextAlign.Center),
-                            color = BlePalette.Ink,
-                            modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp).semantics { heading() },
-                        )
-                        if (headerAction != null) {
-                            Box(Modifier.align(Alignment.CenterEnd).padding(end = 6.dp)) { headerAction() }
+                    if (headerAction == null) {
+                        Box(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 56.dp), contentAlignment = Alignment.Center) {
+                            HeaderTitle(title)
+                        }
+                    } else {
+                        // Réglages: the language pill sits centered under the title.
+                        Column(
+                            Modifier.fillMaxWidth().padding(start = 56.dp, top = 10.dp, end = 56.dp, bottom = 6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(14.dp),
+                        ) {
+                            HeaderTitle(title)
+                            headerAction()
                         }
                     }
                     Column(
@@ -269,6 +273,16 @@ internal fun SettingsScaffold(
             }
         }
     }
+}
+
+@Composable
+private fun HeaderTitle(title: String) {
+    Text(
+        title,
+        style = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, textAlign = TextAlign.Center),
+        color = BlePalette.Ink,
+        modifier = Modifier.semantics { heading() },
+    )
 }
 
 @Composable
@@ -436,8 +450,8 @@ private fun Pill(text: String, onClick: () -> Unit, description: String) {
 }
 
 /**
- * Language pill (mockup 2026-12-08): shows FR / EN, opens a menu Français / English with a check
- * on the language in use.
+ * Language pill (mockup 2026-12-08): flag and FR / EN, opens a menu Français / English with
+ * their flags and a check on the language in use.
  */
 @Composable
 private fun LanguagePill(onSelect: (String) -> Unit) {
@@ -450,19 +464,32 @@ private fun LanguagePill(onSelect: (String) -> Unit) {
             modifier =
                 Modifier
                     .heightIn(min = 32.dp)
+                    // Same glass, rim, glow and shadow as the settings cards.
+                    .glow(shape, BlePalette.Glow)
+                    .then(
+                        if (BlePalette.Elevated) {
+                            Modifier.shadow(12.dp, shape, ambientColor = BlePalette.Shadow, spotColor = BlePalette.ShadowSpot)
+                        } else {
+                            Modifier
+                        },
+                    )
+                    .background(BlePalette.Glass, shape)
+                    .border(1.5.dp, BlePalette.Rim, shape)
                     .clip(shape)
-                    .border(1.5.dp, BlePalette.Icon, shape)
                     .clickable(role = Role.Button) { open = true }
                     .semantics { contentDescription = description }
+                    .padding(horizontal = 12.dp),
 
-                    .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                current.uppercase(),
-                style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
-                color = BlePalette.Icon,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(flagOf(current), style = TextStyle(fontSize = 16.sp, lineHeight = 18.sp))
+                Text(
+                    current.uppercase(),
+                    style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
+                    color = BlePalette.Icon,
+                )
+            }
         }
         DropdownMenu(
             expanded = open,
@@ -472,6 +499,7 @@ private fun LanguagePill(onSelect: (String) -> Unit) {
         ) {
             listOf("fr" to "Français", "en" to "English").forEach { (tag, name) ->
                 DropdownMenuItem(
+                    leadingIcon = { Text(flagOf(tag), style = TextStyle(fontSize = 18.sp, lineHeight = 20.sp)) },
                     text = { Text(name, style = RowTitle, color = BlePalette.Ink) },
                     trailingIcon = {
                         if (tag == current) {
@@ -488,8 +516,10 @@ private fun LanguagePill(onSelect: (String) -> Unit) {
     }
 }
 
-/** Mockup frame the settings pages were drawn for. */
+/** Flag emoji of a language tag: France for French, United Kingdom for English. */
+private fun flagOf(tag: String): String = if (tag == "en") "\uD83C\uDDEC\uD83C\uDDE7" else "\uD83C\uDDEB\uD83C\uDDF7"
 
+/** Mockup frame the settings pages were drawn for. */
 private val MOCKUP_WIDTH = 390.dp
 private val MOCKUP_HEIGHT = 844.dp
 
