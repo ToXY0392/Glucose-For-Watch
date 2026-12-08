@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Logo · propositions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Outfit:wght@500;600&amp;display=block">
+<style>
+body{margin:0}
+.lp{width:400px;height:844px;box-sizing:border-box;padding:28px;background:#F4F6F1;font-family:Roboto,system-ui,sans-serif;color:#1D1B20;display:flex;flex-direction:column;gap:20px}
+.lp h1{margin:0;white-space:nowrap;font:600 22px/28px Outfit,Roboto,sans-serif;letter-spacing:-.4px}
+.lp>p{margin:-14px 0 0;font-size:14px;color:#49454F}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;flex:1;min-height:0}
+.card{background:#FFFFFF;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(29,27,32,.08)}
+.card h2{margin:0;font:600 18px/24px Outfit,Roboto,sans-serif}
+.card p{margin:0;font-size:13px;line-height:18px;color:#49454F;min-height:36px}
+.icons{display:flex;gap:10px}
+.pad{flex:1;display:flex;align-items:center;justify-content:center;height:150px;border-radius:18px}
+.pl{background:linear-gradient(180deg,#A6D9A0 0%,#DDF0D2 34%,#FBFBF2 52%,#FFF0A8 78%,#FFE57A 100%)}
+.pd{background:#121412}
+.pad svg{filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.small{display:flex;gap:8px}
+.small span{flex:1;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.lock{display:flex;align-items:center;gap:10px;height:64px;padding:0 14px;border-radius:16px}
+.lk-l{background:#FFFFFF;border:1px solid rgba(29,27,32,.1)}
+.lk-d{background:#121412}
+.wm{font:600 19px/24px Outfit,Roboto,sans-serif;letter-spacing:-.4px;white-space:nowrap}
+.wm i{font-style:normal;font-weight:500;-webkit-background-clip:text;background-clip:text;color:transparent}
+.lk-l .wm{color:#1D1B20}.lk-l .wm i{background-image:linear-gradient(90deg,#1E7B3A,#7A6A00)}
+.lp .dr{stroke-dasharray:100;stroke-dashoffset:100;animation:var(--dr) 1s cubic-bezier(.6,0,.2,1) var(--d,0s) forwards}
+.lp .pp,.lp .sd,.lp .su{transform-box:fill-box;transform-origin:center;animation:var(--pp) .55s cubic-bezier(.34,1.56,.64,1) var(--d,0s) backwards}
+.lp .sd{animation-name:var(--sd)}.lp .su{animation-name:var(--su)}
+.r0{--dr:dr0;--pp:pp0;--sd:sd0;--su:su0}.r1{--dr:dr1;--pp:pp1;--sd:sd1;--su:su1}
+@keyframes dr0{to{stroke-dashoffset:0}}@keyframes dr1{to{stroke-dashoffset:0}}
+@keyframes pp0{from{opacity:0;transform:scale(.3)}}@keyframes pp1{from{opacity:0;transform:scale(.3)}}
+@keyframes sd0{from{opacity:0;transform:translateY(10px)}}@keyframes sd1{from{opacity:0;transform:translateY(10px)}}
+@keyframes su0{from{opacity:0;transform:translateY(-10px)}}@keyframes su1{from{opacity:0;transform:translateY(-10px)}}
+.replay{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #1D1B20;background:#FFFFFF;color:#1D1B20;font:500 14px/20px Roboto,sans-serif;cursor:pointer}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media (prefers-reduced-motion: reduce){.lp .dr{animation:none;stroke-dashoffset:0}.lp .pp,.lp .sd,.lp .su{animation:none}}
+.lk-d .wm{color:#E6E1E5}.lk-d .wm i{background-image:linear-gradient(90deg,#7FD08F,#F2D35B)}
+</style>
+</helmet>
+<div class="lp {{run}}">
+<div class="head"><h1>Logo · G-signal</h1><button type="button" class="replay" onClick="{{replay}}">↻ Rejouer l’animation</button></div>
+
+<div class="grid"><section class="card"><h2>C · G-signal</h2><p>Lettre G d’un seul trait en dégradé vert → or. Proposition retenue.</p><div class="icons"><div class="pad pl"><svg width="112" height="112" viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="o1" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="#34A853"/><stop offset="1" stop-color="#B39E00"/></linearGradient><linearGradient id="e2" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="#34A853"/><stop offset="1" stop-color="#B39E00"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="#FFFFFF"/><rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#e2)" stroke-width="3"/><path class="dr" pathLength="100" style="--d:0.15s" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="url(#o1)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pad pd"><svg width="112" height="112" viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="o3" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="#5BB974"/><stop offset="1" stop-color="#F2D35B"/></linearGradient><linearGradient id="e4" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="#5BB974"/><stop offset="1" stop-color="#F2D35B"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="#1D1B20"/><rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#e4)" stroke-width="3"/><path class="dr" pathLength="100" style="--d:0.15s" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="url(#o3)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="small"><span class="pl"><svg width="40" height="40" viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="o5" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="#34A853"/><stop offset="1" stop-color="#B39E00"/></linearGradient><linearGradient id="e6" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="#34A853"/><stop offset="1" stop-color="#B39E00"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="#FFFFFF"/><rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#e6)" stroke-width="3"/><path class="dr" pathLength="100" style="--d:0.15s" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="url(#o5)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl"><svg width="24" height="24" viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="o7" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="#34A853"/><stop offset="1" stop-color="#B39E00"/></linearGradient><linearGradient id="e8" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="#34A853"/><stop offset="1" stop-color="#B39E00"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="#FFFFFF"/><rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#e8)" stroke-width="3"/><path class="dr" pathLength="100" style="--d:0.15s" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="url(#o7)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pd"><svg width="40" height="40" viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="o9" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="#5BB974"/><stop offset="1" stop-color="#F2D35B"/></linearGradient><linearGradient id="e10" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="#5BB974"/><stop offset="1" stop-color="#F2D35B"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="#1D1B20"/><rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#e10)" stroke-width="3"/><path class="dr" pathLength="100" style="--d:0.15s" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="url(#o9)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pd"><svg width="24" height="24" viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="o11" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="#5BB974"/><stop offset="1" stop-color="#F2D35B"/></linearGradient><linearGradient id="e12" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="#5BB974"/><stop offset="1" stop-color="#F2D35B"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="#1D1B20"/><rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#e12)" stroke-width="3"/><path class="dr" pathLength="100" style="--d:0.15s" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="url(#o11)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="lock lk-l"><svg width="44" height="44" viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="o13" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="#34A853"/><stop offset="1" stop-color="#B39E00"/></linearGradient><linearGradient id="e14" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="#34A853"/><stop offset="1" stop-color="#B39E00"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="#FFFFFF"/><rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#e14)" stroke-width="3"/><path class="dr" pathLength="100" style="--d:0.15s" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="url(#o13)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">Glucose <i>For Watch</i></span></div><div class="lock lk-d"><svg width="44" height="44" viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="o15" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="#5BB974"/><stop offset="1" stop-color="#F2D35B"/></linearGradient><linearGradient id="e16" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="#5BB974"/><stop offset="1" stop-color="#F2D35B"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="#1D1B20"/><rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="url(#e16)" stroke-width="3"/><path class="dr" pathLength="100" style="--d:0.15s" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="url(#o15)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">Glucose <i>For Watch</i></span></div></section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":400,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const n = (this.state || {}).n || 0;
+    return { run: 'r' + (n % 2), replay: () => this.setState({ n: n + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

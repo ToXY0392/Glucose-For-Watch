@@ -1,0 +1,466 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T10:00:00Z"
+  },
+  "title": "Glucose For Watch — Material 3 Bluetooth first",
+  "launch": {
+    "view": "canvas",
+    "page": "maquette"
+  },
+  "pages": [
+    {
+      "id": "maquette",
+      "name": "Maquette"
+    },
+    {
+      "id": "planches",
+      "name": "Toutes les planches"
+    }
+  ],
+  "boards": {
+    "Montre-associer-bon.dc.html": {
+      "x": 4700,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "4 · code bon",
+      "page": "planches"
+    },
+    "Montre-associer-erreur.dc.html": {
+      "x": 5170,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "4 · code incorrect",
+      "page": "planches"
+    },
+    "Bienvenue.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Bienvenue",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Montre-choisir.dc.html": {
+      "x": 470,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Choisir ma montre",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Montre-preparer.dc.html": {
+      "x": 940,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Configurer la montre · préparer",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Montre-associer.dc.html": {
+      "x": 1410,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Configurer la montre · lire le code",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Montre-config.dc.html": {
+      "x": 1880,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Configuration de la montre…",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Onboarding-montre.dc.html": {
+      "x": 2350,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "6 · Montre installée",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Autorisation.dc.html": {
+      "x": 2820,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Autorisation Bluetooth",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Recherche.dc.html": {
+      "x": 3290,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "8 · Recherche du capteur",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Capteur-trouve.dc.html": {
+      "x": 3760,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "9 · Capteur trouvé",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Dexcom-share.dc.html": {
+      "x": 4230,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "11 · Dexcom Share (facultatif)",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Doc-avertissement.dc.html": {
+      "x": 0,
+      "y": 2708,
+      "w": 390,
+      "h": 844,
+      "title": "Avertissement médical",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Doc-notice.dc.html": {
+      "x": 470,
+      "y": 2708,
+      "w": 390,
+      "h": 844,
+      "title": "Notice d’utilisation",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Doc-conditions.dc.html": {
+      "x": 940,
+      "y": 2708,
+      "w": 390,
+      "h": 844,
+      "title": "Conditions d’utilisation",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Doc-confidentialite.dc.html": {
+      "x": 1410,
+      "y": 2708,
+      "w": 390,
+      "h": 844,
+      "title": "Politique de confidentialité",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Main.dc.html": {
+      "x": 0,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · tout fonctionne",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Accueil-attente.dc.html": {
+      "x": 470,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · envoi en attente",
+      "page": "planches"
+    },
+    "Accueil-montre-off.dc.html": {
+      "x": 940,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · montre non connectée",
+      "page": "planches"
+    },
+    "Accueil-capteur-perdu.dc.html": {
+      "x": 1410,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · capteur hors de portée",
+      "page": "planches"
+    },
+    "Accueil-bluetooth-off.dc.html": {
+      "x": 1880,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · Bluetooth désactivé",
+      "page": "planches"
+    },
+    "Accueil-autorisation.dc.html": {
+      "x": 2350,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · autorisation manquante",
+      "page": "planches"
+    },
+    "Accueil-tiroir.dc.html": {
+      "x": 2820,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · tiroir Réglages",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Accueil-sombre.dc.html": {
+      "x": 0,
+      "y": 3932,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · sombre",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Accueil-tiroir-sombre.dc.html": {
+      "x": 470,
+      "y": 3932,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · tiroir sombre (Apparence)",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Galerie-clair.dc.html": {
+      "x": 0,
+      "y": 260,
+      "w": 760,
+      "h": 844,
+      "title": "Mode clair · tous les écrans",
+      "is_interactive": true,
+      "page": "maquette"
+    },
+    "Intro.dc.html": {
+      "x": 2160,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "Intro · clair",
+      "is_interactive": true,
+      "page": "maquette"
+    },
+    "Dexcom-connexion.dc.html": {
+      "x": 6110,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "12 · Connexion Dexcom Share",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Intro-sombre.dc.html": {
+      "x": 2630,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "Intro · sombre",
+      "is_interactive": true,
+      "page": "maquette"
+    },
+    "Logo-propositions.dc.html": {
+      "x": 1680,
+      "y": 260,
+      "w": 400,
+      "h": 844,
+      "title": "Logo · G-signal (retenu)",
+      "is_interactive": true,
+      "page": "maquette"
+    },
+    "Galerie-sombre.dc.html": {
+      "x": 840,
+      "y": 260,
+      "w": 760,
+      "h": 844,
+      "title": "Mode sombre · tous les écrans",
+      "is_interactive": true,
+      "page": "maquette"
+    },
+    "Accueil-recherche.dc.html": {
+      "x": 3290,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · recherche du capteur",
+      "page": "planches"
+    },
+    "Accueil-trouve.dc.html": {
+      "x": 3760,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · capteur trouvé, en attente",
+      "page": "planches"
+    },
+    "Accueil-recherche-sombre.dc.html": {
+      "x": 940,
+      "y": 3932,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · recherche du capteur · sombre",
+      "page": "planches"
+    },
+    "Accueil-trouve-sombre.dc.html": {
+      "x": 1410,
+      "y": 3932,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · capteur trouvé · sombre",
+      "page": "planches"
+    },
+    "Accueil-relais-share.dc.html": {
+      "x": 4230,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · relais Dexcom Share",
+      "page": "planches"
+    },
+    "Accueil-relais-share-sombre.dc.html": {
+      "x": 1880,
+      "y": 3932,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil · relais Dexcom Share · sombre",
+      "page": "planches"
+    },
+    "Reglages.dc.html": {
+      "x": 4700,
+      "y": 1484,
+      "w": 390,
+      "h": 844,
+      "title": "Réglages",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Arriere-plan.dc.html": {
+      "x": 5640,
+      "y": 260,
+      "w": 390,
+      "h": 844,
+      "title": "10 · Envoi en arrière-plan",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "A-propos.dc.html": {
+      "x": 1880,
+      "y": 2708,
+      "w": 390,
+      "h": 844,
+      "title": "À propos",
+      "is_interactive": true,
+      "page": "planches"
+    },
+    "Licences.dc.html": {
+      "x": 2350,
+      "y": 2708,
+      "w": 390,
+      "h": 844,
+      "title": "Licences open source",
+      "is_interactive": true,
+      "page": "planches"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Bienvenue.dc.html",
+    "Montre-choisir.dc.html",
+    "Montre-preparer.dc.html",
+    "Montre-associer.dc.html",
+    "Montre-associer-bon.dc.html",
+    "Montre-associer-erreur.dc.html",
+    "Montre-config.dc.html",
+    "Onboarding-montre.dc.html",
+    "Autorisation.dc.html",
+    "Recherche.dc.html",
+    "Capteur-trouve.dc.html",
+    "Arriere-plan.dc.html",
+    "Dexcom-share.dc.html",
+    "Accueil-attente.dc.html",
+    "Accueil-montre-off.dc.html",
+    "Accueil-recherche.dc.html",
+    "Accueil-trouve.dc.html",
+    "Accueil-capteur-perdu.dc.html",
+    "Accueil-relais-share.dc.html",
+    "Accueil-bluetooth-off.dc.html",
+    "Accueil-autorisation.dc.html",
+    "Accueil-tiroir.dc.html",
+    "Reglages.dc.html",
+    "A-propos.dc.html",
+    "Doc-avertissement.dc.html",
+    "Doc-notice.dc.html",
+    "Doc-conditions.dc.html",
+    "Doc-confidentialite.dc.html",
+    "Licences.dc.html",
+    "Accueil-sombre.dc.html",
+    "Accueil-tiroir-sombre.dc.html",
+    "Accueil-recherche-sombre.dc.html",
+    "Accueil-trouve-sombre.dc.html",
+    "Accueil-relais-share-sombre.dc.html",
+    "Galerie-clair.dc.html",
+    "Galerie-sombre.dc.html",
+    "Logo-propositions.dc.html",
+    "Intro.dc.html",
+    "Intro-sombre.dc.html",
+    "Dexcom-connexion.dc.html"
+  ],
+  "notes": {
+    "t3": {
+      "x": 0,
+      "y": 2448,
+      "text": "À propos",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "planches"
+    },
+    "t1": {
+      "x": 0,
+      "y": 0,
+      "text": "Premier lancement",
+      "kind": "title1",
+      "maxW": 6030,
+      "page": "planches"
+    },
+    "t2": {
+      "x": 0,
+      "y": 1224,
+      "text": "Accueil · états",
+      "kind": "title1",
+      "maxW": 4620,
+      "page": "planches"
+    },
+    "t4": {
+      "x": 0,
+      "y": 3672,
+      "text": "Mode sombre",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "planches"
+    },
+    "t5": {
+      "x": 0,
+      "y": 0,
+      "text": "Glucose For Watch",
+      "kind": "title1",
+      "maxW": 3020,
+      "page": "maquette"
+    }
+  },
+  "designSystems": []
+}

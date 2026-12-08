@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+@property --gfw-po{syntax:"<length>";inherits:true;initial-value:0px}@property --gfw-pc{syntax:"<color>";inherits:true;initial-value:rgba(255,255,255,0)}.gfw-wmi{font-style:normal;background:linear-gradient(90deg,var(--gfw-wma),var(--gfw-wmb));-webkit-background-clip:text;background-clip:text;color:transparent}.gfw-pulse-root{--gfw-po:0px;--gfw-pc:var(--gfw-pulsec)}
+.gfw-sub-head{display:flex;align-items:center;gap:14px;min-height:48px;padding:4px 0;cursor:pointer;color:var(--gfw-ink);font-size:15px;line-height:20px}.gfw-acc-in:checked + .gfw-sub-head .gfw-chev{transform:rotate(180deg)}.gfw-acc-in:focus-visible + .gfw-sub-head{outline:2px solid var(--gfw-ink);outline-offset:2px;border-radius:8px}.gfw-doc{margin:0 0 12px 38px;padding:12px 14px;border-radius:12px;background:var(--gfw-line04);font-size:13px;line-height:19px;color:var(--gfw-ink);display:flex;flex-direction:column;gap:8px}.gfw-doc p,.gfw-doc ul{margin:0}.gfw-doc ul{padding-left:18px}
+.gfw-card{flex-shrink:0;border-radius:20px;background:var(--gfw-surf);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:var(--gfw-cardb);box-shadow:0 0 12px var(--gfw-haloc),var(--gfw-cards);outline:1.5px solid var(--gfw-pc);outline-offset:var(--gfw-po);overflow:hidden}.gfw-toggle:checked ~ .gfw-drawer .gfw-card{animation:gfw-card-in .5s cubic-bezier(.2,.9,.25,1) both}.gfw-toggle:checked ~ .gfw-drawer .gfw-card:nth-of-type(1){animation-delay:.08s}.gfw-toggle:checked ~ .gfw-drawer .gfw-card:nth-of-type(2){animation-delay:.14s}.gfw-toggle:checked ~ .gfw-drawer .gfw-card:nth-of-type(3){animation-delay:.20s}.gfw-toggle:checked ~ .gfw-drawer .gfw-card:nth-of-type(4){animation-delay:.26s}.gfw-toggle:checked ~ .gfw-drawer .gfw-card:nth-of-type(5){animation-delay:.32s}.gfw-toggle:checked ~ .gfw-drawer .gfw-card:nth-of-type(6){animation-delay:.38s}.gfw-toggle:checked ~ .gfw-drawer .gfw-card:nth-of-type(7){animation-delay:.44s}@keyframes gfw-card-in{from{opacity:0;transform:translateX(-24px) scale(.97)}to{opacity:1;transform:none}}.gfw-acc-in{position:absolute;opacity:0;pointer-events:none}.gfw-acc-head{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;cursor:pointer}.gfw-acc-in:focus-visible + .gfw-acc-head{outline:2px solid var(--gfw-ink);outline-offset:-4px;border-radius:20px}.gfw-chev{transition:transform .35s cubic-bezier(.2,.9,.25,1)}.gfw-acc-in:checked + .gfw-acc-head .gfw-chev{transform:rotate(180deg)}.gfw-acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.9,.25,1)}.gfw-acc-in:checked ~ .gfw-acc-body{grid-template-rows:1fr}.gfw-acc-inner{min-height:0;overflow:hidden;opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .35s ease}.gfw-acc-in:checked ~ .gfw-acc-body .gfw-acc-inner{opacity:1;transform:none;transition-delay:.08s}.gfw-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:22px;background:var(--gfw-glsurf);color:var(--gfw-btn);border:1.5px solid var(--gfw-btn);box-shadow:0 4px 12px var(--gfw-sh08);font:500 14px/20px Roboto,system-ui,sans-serif;cursor:pointer}@media (prefers-reduced-motion: reduce){.gfw-card,.gfw-chev,.gfw-acc-body,.gfw-acc-inner{animation:none!important;transition:none!important}}
+.gfw-unit{display:flex;padding:3px;border-radius:20px;background:var(--gfw-line08)}.gfw-swl{flex-shrink:0;font-size:14px;line-height:20px;color:var(--gfw-ink2)}.gfw-swl.on{color:var(--gfw-ink);font-weight:500}.gfw-sw{position:relative;flex-shrink:0;width:52px;height:32px;border-radius:16px;box-sizing:border-box;padding:0;cursor:pointer;background:var(--gfw-surf);border:2px solid var(--gfw-ink2)}.gfw-sw .gfw-sw-k{position:absolute;left:4px;top:50%;width:20px;height:20px;border-radius:10px;background:var(--gfw-ink2);transform:translate(0,-50%);transition:transform .2s ease}.gfw-sw.on .gfw-sw-k{transform:translate(20px,-50%)}.gfw-unit label{flex:1;position:relative;cursor:pointer}.gfw-unit input{position:absolute;opacity:0;pointer-events:none}.gfw-unit.gfw-3 span{font-size:13px}.gfw-unit span{display:flex;align-items:center;justify-content:center;height:34px;border-radius:17px;font-size:14px;line-height:20px;font-weight:500;color:var(--gfw-ink2);transition:background .2s ease,color .2s ease}.gfw-unit input:checked+span{background:var(--gfw-seg);color:var(--gfw-ink);box-shadow:0 1px 4px var(--gfw-sh15)}.gfw-unit input:focus-visible+span{outline:2px solid var(--gfw-ink);outline-offset:2px}
+.gfw-seg{flex:1;height:10px;border-radius:5px;transform-origin:left center;animation:gfw-seg-in .5s cubic-bezier(.2,.8,.2,1) both}.gfw-seg-now{animation:gfw-seg-in .5s cubic-bezier(.2,.8,.2,1) both,gfw-seg-pulse 1.6s ease-in-out .9s infinite}@keyframes gfw-seg-in{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}@keyframes gfw-seg-pulse{0%,100%{opacity:1}50%{opacity:.45}}.gfw-life-chip{animation:gfw-chip-in .4s ease-out .2s both}@keyframes gfw-chip-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){.gfw-seg,.gfw-seg-now,.gfw-life-chip{animation:none}}
+.gfw-toggle{position:absolute;opacity:0;pointer-events:none}.gfw-scrim{position:absolute;inset:0;z-index:5;background:var(--gfw-scrim);opacity:0;pointer-events:none;transition:opacity .25s ease}.gfw-drawer{position:absolute;top:0;left:0;bottom:0;z-index:6;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 12px 24px;overflow-y:auto;border-radius:0;background:var(--gfw-drawer);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:0;box-shadow:none;transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}.gfw-toggle:checked ~ .gfw-scrim{opacity:1;pointer-events:auto}.gfw-toggle:checked ~ .gfw-drawer{transform:none}@media (prefers-reduced-motion: reduce){.gfw-scrim,.gfw-drawer{transition:none}}
+.gfw-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--gfw-grad);background-size:100% 125%}.gfw-blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.6}.gfw-b1{background:var(--gfw-halo1);top:-140px;left:-150px}.gfw-b2{background:var(--gfw-halo2);bottom:-150px;right:-160px}
+.gfw-hd{animation:gfw-hd-in .55s cubic-bezier(.2,.9,.25,1) backwards}@keyframes gfw-hd-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.gfw-hc{--d:0s;animation:gfw-hc-in .75s cubic-bezier(.2,.9,.25,1) var(--d) backwards}.gfw-hc2{--d:.12s}@keyframes gfw-hc-in{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
+.gfw-pop{animation:gfw-pop .6s cubic-bezier(.34,1.56,.64,1) calc(var(--d,0s) + .3s) backwards}@keyframes gfw-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.gfw-rise{animation:gfw-rise .5s cubic-bezier(.2,.9,.25,1) calc(var(--d,0s) + .42s + var(--k,0s)) backwards}@keyframes gfw-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gfw-st{animation:gfw-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--d,0s) + .6s) backwards}.gfw-st-bad{animation:gfw-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--d,0s) + .6s) backwards,gfw-beat 1.8s ease-in-out calc(var(--d,0s) + 1.4s) infinite}@keyframes gfw-beat{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.22)}}
+.gfw-live{position:relative}.gfw-live::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid;border-color:inherit;opacity:0;pointer-events:none;animation:gfw-ring 2.8s cubic-bezier(.2,.6,.3,1) calc(var(--d,0s) + 1.2s) infinite}.gfw-live-bad::after{animation-duration:1.4s}@keyframes gfw-ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.gfw-press,.gfw-pill{transition:transform .2s cubic-bezier(.2,.9,.25,1),box-shadow .2s ease}.gfw-press:hover,.gfw-pill:hover{transform:translateY(-2px);box-shadow:0 8px 18px var(--gfw-sh15)}.gfw-press:active,.gfw-pill:active{transform:scale(.94);transition-duration:.08s}
+.gfw-spin{display:inline-block;animation:gfw-spin .8s linear infinite}@keyframes gfw-spin{to{transform:rotate(-360deg)}}.gfw-done{display:inline-block;animation:gfw-pop .45s cubic-bezier(.34,1.56,.64,1) backwards}.gfw-fade{animation:gfw-rise .3s ease backwards}
+.gfw-toggle:checked ~ .gfw-drawer .gfw-dr-title{animation:gfw-rise .45s cubic-bezier(.2,.9,.25,1) .05s backwards}
+.gfw-acc-in:checked ~ .gfw-acc-body .gfw-acc-inner>div>*{animation:gfw-rise .4s cubic-bezier(.2,.9,.25,1) backwards}.gfw-acc-inner>div>:nth-child(1){animation-delay:.1s}.gfw-acc-inner>div>:nth-child(2){animation-delay:.16s}.gfw-acc-inner>div>:nth-child(3){animation-delay:.22s}.gfw-acc-inner>div>:nth-child(4){animation-delay:.28s}.gfw-acc-inner>div>:nth-child(5){animation-delay:.34s}
+@media (prefers-reduced-motion: reduce){.gfw-dr-title,.gfw-acc-inner>div>*{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.gfw-hd,.gfw-hc,.gfw-pop,.gfw-rise,.gfw-st,.gfw-st-bad,.gfw-live::after,.gfw-spin,.gfw-done,.gfw-fade{animation:none!important}.gfw-press,.gfw-pill{transition:none}}
+</style>
+</helmet>
+<div class="gfw-pulse-root" style="--gfw-grad: {{t_grad}}; --gfw-halo1: {{t_halo1}}; --gfw-halo2: {{t_halo2}}; --gfw-surf: {{t_surf}}; --gfw-edge90: {{t_edge90}}; --gfw-edge65: {{t_edge65}}; --gfw-drawer: {{t_drawer}}; --gfw-scrim: {{t_scrim}}; --gfw-line15: {{t_line15}}; --gfw-line12: {{t_line12}}; --gfw-line08: {{t_line08}}; --gfw-line04: {{t_line04}}; --gfw-sh08: {{t_sh08}}; --gfw-sh10: {{t_sh10}}; --gfw-sh15: {{t_sh15}}; --gfw-solid: {{t_solid}}; --gfw-glass: {{t_glass}}; --gfw-glsurf: {{t_glsurf}}; --gfw-ink: {{t_ink}}; --gfw-ink2: {{t_ink2}}; --gfw-btn: {{t_btn}}; --gfw-ok: {{t_ok}}; --gfw-seg: {{t_seg}}; --gfw-thumb: {{t_thumb}}; --gfw-thumbink: {{t_thumbink}}; --gfw-cardb: {{drawerCardBorder}}; --gfw-cards: {{drawerCardShadow}}; --gfw-pulsec: {{t_pulse}}; --gfw-haloc: {{t_haloc}}; --gfw-mint: {{t_mint}}; --gfw-wma: {{t_wma}}; --gfw-wmb: {{t_wmb}}; width: 390px; height: 844px; box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; font-family: Roboto, system-ui, sans-serif; color: var(--gfw-ink); display: flex; flex-direction: column; overflow: hidden">
+  <div class="gfw-bg" aria-hidden="true"><div class="gfw-blob gfw-b1"></div><div class="gfw-blob gfw-b2"></div></div>
+  <input type="checkbox" id="gfw-drawer" class="gfw-toggle" checked="{{drawerIsOpen}}" onChange="{{toggleDrawer}}">
+  <header class="gfw-hd" style="display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 4px; padding: 16px 16px 8px; flex-shrink: 0">
+    <h1 style="grid-column: 2; grid-row: 1; margin: 0; text-align: center; font-size: 22px; line-height: 28px; font-weight: 400">Glucose <i class="gfw-wmi">For Watch</i></h1>
+    <a href="Reglages.dc.html" aria-label="Réglages" class="gfw-press" style="grid-column: 3; grid-row: 1;width: 48px; height: 48px; border-radius: 24px; background: var(--gfw-glsurf); border: 1px solid var(--gfw-edge90); box-sizing: border-box; box-shadow: 0 4px 12px var(--gfw-sh08); display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); text-decoration: none; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 24px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; cursor: pointer">settings</a>
+  </header>
+  <main style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 8px 16px 8px">
+    <section aria-label="Montre : {{watchTitle}}, {{watchStatus}}" class="gfw-hc" style="flex: 1; position: relative; justify-content: center; align-items: center; text-align: center; display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 16px; background: var(--gfw-surf); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: {{cardBorder}}; box-shadow: 0 0 12px var(--gfw-haloc), {{cardShadow}}; outline: 1.5px solid var(--gfw-pc); outline-offset: var(--gfw-po); color: var(--gfw-ink); text-decoration: none">
+      <div style="display: flex; justify-content: center">
+        <span aria-hidden="true" class="gfw-pop {{watchRing}}" style="width: 72px; height: 72px; border-radius: 36px; background: {{watchIconBg}}; color: {{watchIconFg}}; border: 1.5px solid {{watchIconBorder}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 36px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">{{watchIcon}}</span>
+        <span aria-hidden="true" class="{{watchStateCls}}" style="position: absolute; top: 20px; right: 20px; color: {{watchStateColor}}; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 24px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">{{watchStateIcon}}</span>
+      </div>
+      <div class="gfw-rise" style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: var(--gfw-ink2)">Montre</span>
+        <span style="font-size: 22px; line-height: 28px">{{watchTitle}}</span>
+        <span style="font-size: 14px; line-height: 20px; color: var(--gfw-ink2)">{{watchStatus}}</span>
+      </div>
+      <sc-if value="{{showBattery}}" hint-placeholder-val="{{ true }}">
+        <span role="img" aria-label="Batterie de la montre : {{batteryPct}} %" class="gfw-rise" style="--k: .1s; display: inline-flex; align-items: center; gap: 2px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--gfw-ink)"><span aria-hidden="true" style="color: {{batteryColor}}; font-size: 22px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">{{batteryIcon}}</span>{{batteryPct}} %</span>
+      </sc-if>
+      <sc-if value="{{showBattery}}" hint-placeholder-val="{{ true }}">
+        <button type="button" class="gfw-rise gfw-press" onClick="{{testSend}}" aria-live="polite" style="--k: .2s; align-self: center; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; min-width: 108px; padding: 0 20px; border-radius: 20px; background: var(--gfw-glsurf); color: var(--gfw-btn); border: 1.5px solid var(--gfw-btn); box-shadow: 0 2px 8px var(--gfw-sh10); font: 500 14px/20px Roboto, system-ui, sans-serif; cursor: pointer"><sc-if value="{{sendIdle}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 18px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">sync</span>Sync</sc-if><sc-if value="{{sendGoing}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="gfw-spin" style="font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 18px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">sync</span><span>Sync</span></sc-if><sc-if value="{{sendDone}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="gfw-done" style="color: var(--gfw-ok); font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 18px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">check_circle</span><span>Sync</span></sc-if></button>
+      </sc-if>
+    </section>
+
+    <section aria-label="Capteur" class="gfw-hc gfw-hc2" style="flex: 1; position: relative; justify-content: center; align-items: center; text-align: center; display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 16px; background: var(--gfw-surf); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: {{cardBorder}}; box-shadow: 0 0 12px var(--gfw-haloc), {{cardShadow}}; outline: 1.5px solid var(--gfw-pc); outline-offset: var(--gfw-po)">
+      <div style="display: flex; justify-content: center">
+        <span aria-hidden="true" class="gfw-pop {{sensorRing}}" style="width: 72px; height: 72px; border-radius: 36px; background: {{sensorIconBg}}; color: {{sensorIconFg}}; border: 1.5px solid {{sensorIconBorder}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 36px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">{{sensorIcon}}</span>
+        <span role="img" aria-label="{{sensorStateLabel}}" class="{{sensorStateCls}}" style="position: absolute; top: 20px; right: 20px; color: {{sensorStateColor}}; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 24px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">{{sensorStateIcon}}</span>
+      </div>
+      <div class="gfw-rise" style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: var(--gfw-ink2)">Capteur</span>
+        <span style="font-size: 22px; line-height: 28px">{{sensorTitle}}</span>
+        <sc-if value="{{hasSerial}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: var(--gfw-ink2)">N° {{sensorSerial}}</span></sc-if>
+        <span style="font-size: 14px; line-height: 20px; color: var(--gfw-ink2)">{{sensorStatus}}</span>
+      </div>
+      <sc-if value="{{hasRelay}}" hint-placeholder-val="{{ false }}">
+        <span role="status" class="gfw-rise" style="--k: .12s; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 16px; background: var(--gfw-solid); border: 1px solid var(--gfw-line15); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--gfw-ink)"><span aria-hidden="true" style="color: var(--gfw-ok); font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 20px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">cloud_done</span><span style="display: flex; flex-direction: column; text-align: left"><span>Relais Dexcom Share</span><span style="font-size: 12px; line-height: 16px; font-weight: 400; color: var(--gfw-ink2)">{{relayAge}}</span></span></span>
+      </sc-if>
+      <sc-if value="{{showLife}}" hint-placeholder-val="{{ false }}">
+        <div role="group" aria-label="Durée de vie du capteur : {{sensorLifeLabel}}" style="align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding: 0 4px">
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <span style="font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: var(--gfw-ink2)">Durée de vie</span>
+            <span class="gfw-life-chip" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 12px; background: {{lifeTint}}; color: var(--gfw-ink); font-size: 13px; line-height: 16px; font-weight: 500"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: {{lifeColor}}"></span>{{sensorLifeLabel}}</span>
+          </div>
+          <div aria-hidden="true" style="display: flex; gap: 4px">
+            <sc-for list="{{lifeSegments}}" as="seg" hint-placeholder-count="10">
+              <span class="{{seg.cls}}" style="background: {{seg.bg}}; animation-delay: {{seg.delay}}"></span>
+            </sc-for>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--gfw-ink2)"><span>Posé le {{sensorStart}}</span><span>Fin le {{sensorEnd}}</span></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasAction}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="gfw-rise gfw-press" style="--k: .12s; align-self: center; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; border-radius: 22px; background: var(--gfw-glsurf); color: var(--gfw-btn); border: 1.5px solid var(--gfw-mint); box-shadow: 0 0 12px var(--gfw-haloc), 0 4px 12px var(--gfw-sh08); font: 500 14px/20px Roboto, system-ui, sans-serif; letter-spacing: 0.1px; cursor: pointer">{{actionLabel}}</button>
+      </sc-if>
+    </section>
+  </main>
+  <label for="gfw-drawer" class="gfw-scrim" aria-hidden="true"></label>
+  <aside class="gfw-drawer" aria-label="Réglages">
+    <div style="display: grid; grid-template-columns: 1fr 48px; align-items: center; padding: 0 4px 4px 8px; flex-shrink: 0">
+      <h2 class="gfw-dr-title" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 400">Réglages</h2>
+      <label for="gfw-drawer" role="button" aria-label="Fermer les réglages" class="gfw-press" style="width: 48px; height: 48px; border-radius: 24px; background: var(--gfw-glsurf); border: 1px solid var(--gfw-edge90); box-sizing: border-box; box-shadow: 0 4px 12px var(--gfw-sh08); display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); cursor: pointer; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 24px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">close</label>
+    </div>
+    <section class="gfw-card" aria-label="Capteur">
+      <input type="checkbox" id="gfw-acc-capteur" class="gfw-acc-in" checked="{{open_capteur}}" onChange="{{toggle_capteur}}">
+      <label for="gfw-acc-capteur" class="gfw-acc-head"><span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--gfw-glass); border: 1px solid var(--gfw-line12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); font-size: 22px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">sensors</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 16px; line-height: 22px; color: var(--gfw-ink)">Capteur</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--gfw-ink2)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; flex-shrink: 0; background: {{sensorStateColor}}"></span>{{sensorTitle}} · N° {{sensorSerial}}</span></span><span aria-hidden="true" class="gfw-chev" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">expand_more</span></label>
+      <div class="gfw-acc-body"><div class="gfw-acc-inner"><div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 16px; border-top: 1px solid var(--gfw-line08)">
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 8px"><a href="Recherche.dc.html" class="gfw-pill" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center">Nouveau capteur</a></div>
+      </div></div></div>
+    </section>
+    <section class="gfw-card" aria-label="Montre">
+      <input type="checkbox" id="gfw-acc-montre" class="gfw-acc-in" checked="{{open_montre}}" onChange="{{toggle_montre}}">
+      <label for="gfw-acc-montre" class="gfw-acc-head"><span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--gfw-glass); border: 1px solid var(--gfw-line12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); font-size: 22px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">watch</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 16px; line-height: 22px; color: var(--gfw-ink)">Montre</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--gfw-ink2)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; flex-shrink: 0; background: var(--gfw-ok)"></span>Pixel Watch 2 · Connectée</span></span><span aria-hidden="true" class="gfw-chev" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">expand_more</span></label>
+      <div class="gfw-acc-body"><div class="gfw-acc-inner"><div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 16px; border-top: 1px solid var(--gfw-line08)">
+        <p style="margin: 12px 0 4px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: var(--gfw-ink2)">Montre qui reçoit le capteur</p>
+        <label style="display: flex; align-items: center; gap: 14px; padding: 10px 0; font-size: 15px; line-height: 20px; color: var(--gfw-ink); cursor: pointer"><span aria-hidden="true" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">watch</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span>Pixel Watch 2</span><span style="font-size: 13px; line-height: 18px; color: var(--gfw-ink2)">Reliée au téléphone</span></span><input type="radio" name="gfw-watch" checked style="width: 20px; height: 20px; margin: 0; accent-color: var(--gfw-ink)"></label>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; font-size: 15px; line-height: 20px; color: var(--gfw-ink)"><span aria-hidden="true" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">widgets</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span>Tuile et complication</span><span style="font-size: 13px; line-height: 18px; color: var(--gfw-ink2)">À ajouter depuis le cadran de la montre</span></span></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px"><button type="button" class="gfw-pill">Reconfigurer la montre</button></div>
+      </div></div></div>
+    </section>
+    <section class="gfw-card" aria-label="Arrière-plan">
+      <input type="checkbox" id="gfw-acc-bg" class="gfw-acc-in" checked="{{open_bg}}" onChange="{{toggle_bg}}">
+      <label for="gfw-acc-bg" class="gfw-acc-head"><span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--gfw-glass); border: 1px solid var(--gfw-line12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); font-size: 22px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">battery_full</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 16px; line-height: 22px; color: var(--gfw-ink)">Arrière-plan</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--gfw-ink2)">{{autoSummary}}</span></span><span aria-hidden="true" class="gfw-chev" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">expand_more</span></label>
+      <div class="gfw-acc-body"><div class="gfw-acc-inner"><div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 16px; border-top: 1px solid var(--gfw-line08)">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; font-size: 15px; line-height: 20px; color: var(--gfw-ink); padding-top: 14px; cursor: pointer" onClick="{{flipAuto}}"><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span id="gfw-auto-label">Envoi automatique</span><span style="font-size: 13px; line-height: 18px; color: var(--gfw-ink2)">Chaque nouvelle lecture part vers la montre, même écran éteint.</span></span><button type="button" role="switch" aria-labelledby="gfw-auto-label" class="{{autoSwCls}}"><span aria-hidden="true" class="gfw-sw-k"></span></button></div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; font-size: 15px; line-height: 20px; color: var(--gfw-ink)"><span aria-hidden="true" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">battery_full</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span>Batterie : non restreinte</span><span style="font-size: 13px; line-height: 18px; color: var(--gfw-ink2)">Android ne met pas l’appli en veille.</span></span><span role="img" aria-label="Réglage correct" style="color: var(--gfw-ok); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">check_circle</span></div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; font-size: 15px; line-height: 20px; color: var(--gfw-ink)"><span aria-hidden="true" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">notifications</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span>Notification permanente</span><span style="font-size: 13px; line-height: 18px; color: var(--gfw-ink2)">Obligatoire tant que l’envoi automatique tourne.</span></span></div>
+        <div style="padding-top: 8px"><button type="button" class="gfw-pill">Ouvrir les réglages batterie</button></div>
+      </div></div></div>
+    </section>
+    <section class="gfw-card" aria-label="Unité de glycémie">
+      <div class="gfw-acc-head" style="cursor: pointer" onClick="{{flipUnit}}"><span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--gfw-glass); border: 1px solid var(--gfw-line12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); font-size: 22px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">straighten</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span id="gfw-unit-label" style="font-size: 16px; line-height: 22px; color: var(--gfw-ink)">Unité de glycémie :</span></span><span class="{{unitOffCls}}">mg/dL</span><button type="button" role="switch" aria-labelledby="gfw-unit-label" class="{{unitSwCls}}"><span aria-hidden="true" class="gfw-sw-k"></span></button><span class="{{unitOnCls}}">mmol/L</span></div>
+    </section>
+    <section class="gfw-card" aria-label="Apparence">
+      <div class="gfw-acc-head" style="cursor: pointer" onClick="{{flipTheme}}"><span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--gfw-glass); border: 1px solid var(--gfw-line12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); font-size: 22px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">contrast</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span id="gfw-theme-label" style="font-size: 16px; line-height: 22px; color: var(--gfw-ink)">Apparence :</span></span><span class="{{themeOffCls}}">Clair</span><button type="button" role="switch" aria-labelledby="gfw-theme-label" class="{{themeSwCls}}"><span aria-hidden="true" class="gfw-sw-k"></span></button><span class="{{themeOnCls}}">Sombre</span></div>
+    </section>
+    <section class="gfw-card" aria-label="Dexcom Share">
+      <input type="checkbox" id="gfw-acc-dex" class="gfw-acc-in" checked="{{open_dex}}" onChange="{{toggle_dex}}">
+      <label for="gfw-acc-dex" class="gfw-acc-head"><span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--gfw-glass); border: 1px solid var(--gfw-line12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); font-size: 22px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">cloud</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 16px; line-height: 22px; color: var(--gfw-ink)">Dexcom Share</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--gfw-ink2)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; flex-shrink: 0; background: {{shareColor}}"></span>{{shareStatus}}</span></span><span aria-hidden="true" class="gfw-chev" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">expand_more</span></label>
+      <div class="gfw-acc-body"><div class="gfw-acc-inner"><div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 16px; border-top: 1px solid var(--gfw-line08)">
+        <p style="margin: 0; padding: 14px 0 4px; font-size: 13px; line-height: 18px; color: var(--gfw-ink2)">Deuxième source si le capteur est hors de portée du téléphone.</p>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: var(--gfw-ink2); padding-top: 6px">Identifiant Dexcom<input type="text" readonly aria-label="Identifiant Dexcom" value="utilisateur" style="height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid var(--gfw-line15); background: var(--gfw-solid); font: 400 15px/22px Roboto, system-ui, sans-serif; color: var(--gfw-ink)"></label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: var(--gfw-ink2); padding-top: 8px">Mot de passe<input type="text" readonly aria-label="Mot de passe masqué" value="••••••••" style="letter-spacing: 2px; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid var(--gfw-line15); background: var(--gfw-solid); font: 400 15px/22px Roboto, system-ui, sans-serif; color: var(--gfw-ink)"></label>
+        <div style="padding-top: 12px"><button type="button" class="gfw-pill">Se déconnecter</button></div>
+      </div></div></div>
+    </section>
+    <section class="gfw-card" aria-label="À propos">
+      <input type="checkbox" id="gfw-acc-about" class="gfw-acc-in" checked="{{open_about}}" onChange="{{toggle_about}}">
+      <label for="gfw-acc-about" class="gfw-acc-head"><span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--gfw-glass); border: 1px solid var(--gfw-line12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); font-size: 22px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">info</span><span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 16px; line-height: 22px; color: var(--gfw-ink)">À propos</span></span><span aria-hidden="true" class="gfw-chev" style="color: var(--gfw-btn); font-size: 24px; font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">expand_more</span></label>
+      <div class="gfw-acc-body"><div class="gfw-acc-inner"><div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 16px; border-top: 1px solid var(--gfw-line08); padding-top: 6px">
+        <a href="Doc-avertissement.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 0; text-decoration: none; color: var(--gfw-ink); font-size: 15px; line-height: 20px"><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 24px; color: var(--gfw-btn)">health_and_safety</span><span style="flex: 1">Avertissement médical</span><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 24px; color: var(--gfw-btn); color: var(--gfw-ink2)">chevron_right</span></a>
+        <a href="Doc-notice.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 0; text-decoration: none; color: var(--gfw-ink); font-size: 15px; line-height: 20px"><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 24px; color: var(--gfw-btn)">menu_book</span><span style="flex: 1">Notice d’utilisation</span><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 24px; color: var(--gfw-btn); color: var(--gfw-ink2)">chevron_right</span></a>
+        <a href="Doc-conditions.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 0; text-decoration: none; color: var(--gfw-ink); font-size: 15px; line-height: 20px"><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 24px; color: var(--gfw-btn)">gavel</span><span style="flex: 1">Conditions d’utilisation</span><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 24px; color: var(--gfw-btn); color: var(--gfw-ink2)">chevron_right</span></a>
+        <a href="Doc-confidentialite.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 0; text-decoration: none; color: var(--gfw-ink); font-size: 15px; line-height: 20px"><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 24px; color: var(--gfw-btn)">policy</span><span style="flex: 1">Politique de confidentialité</span><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 24px; color: var(--gfw-btn); color: var(--gfw-ink2)">chevron_right</span></a>
+      </div></div></div>
+    </section>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["receiving","pending","watchOffline","searching","found","sensorLost","shareRelay","bluetoothOff","permission"],"default":"receiving"},"drawer":{"editor":"enum","options":["closed","open"],"default":"closed"},"section":{"editor":"enum","options":["none","montre","apparence","arriere-plan","dexcom"],"default":"none"},"theme":{"editor":"enum","options":["clair","sombre","telephone"],"default":"clair"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  pickUnit(u) {
+    this.setState({ unit: u });
+    clearTimeout(this.unitTimer);
+    this.unitTimer = setTimeout(() => this.setState({ unitOpen: false }), 320);
+  }
+  pickTheme(t) {
+    this.setState({ theme: t });
+    clearTimeout(this.themeTimer);
+    this.themeTimer = setTimeout(() => this.setState({ themeOpen: false }), 320);
+  }
+  testSend() {
+    if ((this.state || {}).send) return;
+    this.setState({ send: "going" });
+    clearTimeout(this.sendTimer);
+    this.sendTimer = setTimeout(() => {
+      this.setState({ send: "done" });
+      this.sendTimer = setTimeout(() => this.setState({ send: null }), 1600);
+    }, 900);
+  }
+  componentWillUnmount() { clearTimeout(this.unitTimer); clearTimeout(this.themeTimer); clearTimeout(this.sendTimer); }
+  toggleSection(key) {
+    const st = this.state || {};
+    const cur = st.sections || this.initialSections();
+    this.setState({ sections: Object.assign({}, cur, { [key]: !cur[key] }) });
+  }
+  initialSections() {
+    const sec = this.props.section;
+    return { montre: sec === "montre", capteur: sec === "capteur", bg: sec === "arriere-plan", dex: sec === "dexcom", about: false };
+  }
+  renderVals() {
+    const st = this.state || {};
+    const theme = st.theme || this.props.theme || "clair";
+    const phoneDark = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = theme === "sombre" || (theme === "telephone" && phoneDark);
+    const T = dark ? { grad: "linear-gradient(180deg,#121412 0%,#121412 100%)", halo1: "radial-gradient(circle,#3A8F3F 0%,rgba(58,143,63,0) 70%)", halo2: "radial-gradient(circle,#9C7A00 0%,rgba(156,122,0,0) 70%)", surf: "rgba(255,255,255,0.07)", edge90: "rgba(255,255,255,0.16)", edge65: "rgba(255,255,255,0.14)", drawer: "rgba(12,14,12,0.45)", scrim: "rgba(0,0,0,0.5)", line15: "rgba(230,225,229,0.22)", line12: "rgba(230,225,229,0.18)", line08: "rgba(230,225,229,0.10)", line04: "rgba(230,225,229,0.06)", sh08: "rgba(0,0,0,0.35)", sh10: "rgba(0,0,0,0.40)", sh15: "rgba(0,0,0,0.45)", solid: "rgba(255,255,255,0.10)", glass: "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))", ink: "#E6E1E5", ink2: "#CAC4D0", btn: "#FFFFFF", ok: "#5BB974", seg: "rgba(255,255,255,0.24)", okTint: "rgba(91,185,116,0.18)", warn: "#FCAD70", warnTint: "rgba(252,173,112,0.18)", bad: "#F28B82", badTint: "rgba(242,139,130,0.18)", thumb: "#121412", thumbink: "#E6E1E5" } : { grad: "linear-gradient(180deg,#A6D9A0 0%,#B9E0AE 18%,#DDF0D2 34%,#FBFBF2 48%,#FFF8DC 56%,#FFF0A8 70%,#FFEB8C 86%,#FFE57A 100%)", halo1: "radial-gradient(circle,#8FCF86 0%,rgba(143,207,134,0) 70%)", halo2: "radial-gradient(circle,#FFE066 0%,rgba(255,224,102,0) 70%)", surf: "rgba(255,255,255,0.92)", edge90: "rgba(255,255,255,0.9)", edge65: "rgba(255,255,255,0.65)", drawer: "rgba(255,255,255,0.38)", scrim: "rgba(29,27,32,0.25)", line15: "rgba(29,27,32,0.15)", line12: "rgba(29,27,32,0.12)", line08: "rgba(29,27,32,0.08)", line04: "rgba(29,27,32,0.04)", sh08: "rgba(29,27,32,0.08)", sh10: "rgba(29,27,32,0.10)", sh15: "rgba(29,27,32,0.15)", solid: "#FFFFFF", glass: "#FFFFFF", ink: "#1D1B20", ink2: "#49454F", btn: "#45494E", ok: "#34A853", seg: "#FFFFFF", thumb: "#FFFFFF", thumbink: "#1D1B20", okTint: "rgba(52,168,83,0.14)", warn: "#F29900", warnTint: "rgba(242,153,0,0.16)", bad: "#D93025", badTint: "rgba(217,48,37,0.14)" };
+    const unit = st.unit || "mg";
+    const base = {
+      watchTitle: "Pixel Watch 2",
+      watchStatus: "Connectée",
+      batteryPct: 80,
+      showBattery: true,
+      shareOk: true,
+      watchOk: true,
+      sensorTitle: "Dexcom G7",
+      sensorSerial: "DXCMSIM",
+      sensorStatus: "Connecté · lecture il y a 2 min",
+      sensorIcon: "sensors",
+      sensorOk: true,
+      actionLabel: "",
+      showLife: false,
+      lifeHours: 148,
+      sensorStart: "28 nov.",
+      sensorEnd: "8 déc."
+    };
+    const variants = {
+      receiving: {},
+      pending: { watchStatus: "Connectée · ne répond pas", watchOk: false, batteryPct: 23, lifeHours: 51, sensorStart: "26 nov.", sensorEnd: "6 déc." },
+      watchOffline: { watchTitle: "Montre", watchStatus: "Non connectée", watchOk: false, showBattery: false, lifeHours: 14, sensorStart: "24 nov.", sensorEnd: "4 déc." },
+      searching: { sensorTitle: "Capteur", sensorSerial: "", sensorStatus: "Recherche du capteur…", sensorIcon: "sensors", sensorOk: false },
+      found: { sensorStatus: "Trouvé · en attente de la première lecture", sensorIcon: "sensors", sensorOk: false },
+      sensorLost: { batteryPct: 9, sensorStatus: "Hors de portée · il y a 20 min", sensorIcon: "sensors_off", sensorOk: false },
+      shareRelay: { sensorStatus: "Hors de portée · il y a 20 min", sensorIcon: "sensors_off", sensorOk: false, relayAge: "lecture il y a 2 min" },
+      bluetoothOff: { showLife: false, sensorTitle: "Capteur", sensorSerial: "", sensorStatus: "Bluetooth désactivé", sensorIcon: "bluetooth_disabled", sensorOk: false, actionLabel: "Activer le Bluetooth" },
+      permission: { showLife: false, sensorTitle: "Capteur", sensorSerial: "", sensorStatus: "Autorisation Bluetooth nécessaire", sensorIcon: "bluetooth_searching", sensorOk: false, actionLabel: "Autoriser" }
+    };
+    const v = Object.assign({}, base, variants[this.props.variant ?? "receiving"] || {});
+    const okIcon = { bg: T.glass, fg: T.btn, border: T.ok };
+    const badIcon = { bg: T.glass, fg: T.btn, border: T.bad };
+    const total = 240;
+    const left = Math.max(0, Math.min(total, v.lifeHours));
+    const life = left > 72 ? { color: T.ok, tint: T.okTint }
+      : left > 24 ? { color: T.warn, tint: T.warnTint }
+      : { color: T.bad, tint: T.badTint };
+    const days = Math.floor(left / 24);
+    const hours = left % 24;
+    const lifeLabel = days > 0 ? `${days} j ${hours} h restants` : `${hours} h restantes`;
+    const firstLeft = Math.floor((total - left) / 24);
+    const segments = Array.from({ length: 10 }, (_, i) => ({
+      bg: i < firstLeft ? T.line12 : life.color,
+      cls: i === firstLeft ? "gfw-seg gfw-seg-now" : "gfw-seg",
+      delay: `${i * 60}ms`
+    }));
+    const pct = Math.max(0, Math.min(100, v.batteryPct));
+    const bat = pct >= 20 ? { color: T.ok, tint: T.okTint }
+      : { color: T.bad, tint: T.badTint };
+    const batteryIcon = pct < 20 ? "battery_alert" : pct >= 95 ? "battery_full" : `battery_${Math.max(1, Math.min(6, Math.round(pct / 100 * 6)))}_bar`;
+    const w = v.watchOk ? okIcon : badIcon;
+    const s = v.sensorOk ? okIcon : badIcon;
+    const edgeC = dark ? "#FFFFFF" : "#FFFFFF";
+    const pulseC = dark ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.95)";
+    const haloC = dark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.4)";
+    const cardBorder = `1.5px solid ${edgeC}`;
+    const cardShadow = `0 8px 24px ${T.sh08}`;
+    const drawerCardBorder = `1.5px solid ${edgeC}`;
+    const drawerCardShadow = `0 6px 18px ${T.sh08}`;
+    return {
+      watchTitle: v.watchTitle,
+      watchStatus: v.watchStatus,
+      watchIcon: v.watchOk ? "watch" : "watch_off",
+      watchIconBg: w.bg,
+      watchIconFg: w.fg,
+      watchIconBorder: w.border,
+      showBattery: v.showBattery,
+      shareStatus: v.shareOk ? "Connecté" : "Non connecté",
+      shareColor: v.shareOk ? T.ok : T.bad,
+      batteryPct: pct,
+      batteryColor: bat.color,
+      batteryTint: bat.tint,
+      batteryIcon: batteryIcon,
+      watchStateIcon: v.watchOk ? "check_circle" : "error",
+      watchStateCls: v.watchOk ? "gfw-st" : "gfw-st-bad",
+      sensorStateCls: v.sensorOk ? "gfw-st" : "gfw-st-bad",
+      watchRing: v.watchOk ? "gfw-live" : "gfw-live gfw-live-bad",
+      sensorRing: v.sensorOk ? "gfw-live" : "gfw-live gfw-live-bad",
+      sendIdle: !st.send,
+      sendGoing: st.send === "going",
+      sendDone: st.send === "done",
+      testSend: () => this.testSend(),
+      watchStateColor: v.watchOk ? T.ok : T.bad,
+      sensorTitle: v.sensorTitle,
+      sensorSerial: v.sensorSerial,
+      hasSerial: !!v.sensorSerial,
+      sensorStatus: v.sensorStatus,
+      sensorIcon: v.sensorIcon,
+      sensorIconBg: s.bg,
+      sensorIconFg: s.fg,
+      sensorIconBorder: s.border,
+      sensorStateIcon: v.sensorOk ? "check_circle" : "error",
+      sensorStateColor: v.sensorOk ? T.ok : T.bad,
+      sensorStateLabel: v.sensorOk ? "OK" : "Problème",
+      hasRelay: !!v.relayAge,
+      relayAge: v.relayAge || "",
+      hasAction: v.actionLabel !== "",
+      actionLabel: v.actionLabel,
+      showLife: v.showLife,
+      sensorLifeLabel: lifeLabel,
+      lifeColor: life.color,
+      lifeTint: life.tint,
+      lifeSegments: segments,
+      sensorStart: v.sensorStart,
+      sensorEnd: v.sensorEnd,
+      drawerIsOpen: st.drawerOpen ?? (this.props.drawer === "open"),
+      toggleDrawer: () => {
+        const open = !(st.drawerOpen ?? (this.props.drawer === "open"));
+        clearTimeout(this.unitTimer);
+        this.setState({ drawerOpen: open, unitOpen: false, themeOpen: false, sections: { montre: false, capteur: false, bg: false, dex: false, about: false } });
+      },
+      unitOpen: !!st.unitOpen,
+      toggleUnit: () => this.setState({ unitOpen: !st.unitOpen }),
+      isMg: unit === "mg",
+      isMmol: unit === "mmol",
+      unitLabel: unit === "mg" ? "mg/dL" : "mmol/L",
+      pickMg: () => this.pickUnit("mg"),
+      pickMmol: () => this.pickUnit("mmol"),
+      unitSwCls: unit === "mmol" ? "gfw-sw on" : "gfw-sw",
+      unitOffCls: unit === "mmol" ? "gfw-swl" : "gfw-swl on",
+      unitOnCls: unit === "mmol" ? "gfw-swl on" : "gfw-swl",
+      flipUnit: () => this.setState({ unit: unit === "mmol" ? "mg" : "mmol" }),
+      open_montre: !!(st.sections || this.initialSections()).montre,
+      open_bg: !!(st.sections || this.initialSections()).bg,
+      open_dex: !!(st.sections || this.initialSections()).dex,
+      open_about: !!(st.sections || this.initialSections()).about,
+      toggle_montre: () => this.toggleSection("montre"),
+      open_capteur: !!(st.sections || this.initialSections()).capteur,
+      toggle_capteur: () => this.toggleSection("capteur"),
+      toggle_bg: () => this.toggleSection("bg"),
+      toggle_dex: () => this.toggleSection("dex"),
+      toggle_about: () => this.toggleSection("about"),
+      t_grad: T.grad,
+      t_halo1: T.halo1,
+      t_halo2: T.halo2,
+      t_surf: T.surf,
+      t_edge90: T.edge90,
+      t_edge65: T.edge65,
+      t_drawer: T.drawer,
+      t_scrim: T.scrim,
+      t_line15: T.line15,
+      t_line12: T.line12,
+      t_line08: T.line08,
+      t_line04: T.line04,
+      t_sh08: T.sh08,
+      t_sh10: T.sh10,
+      t_sh15: T.sh15,
+      t_solid: T.solid, t_glsurf: dark ? "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))" : T.surf, t_glass: T.glass,
+      t_ink: T.ink,
+      t_ink2: T.ink2, t_btn: T.btn,
+      t_ok: T.ok, t_seg: T.seg, t_thumb: T.thumb, t_thumbink: T.thumbink,
+      cardBorder: cardBorder, cardShadow: cardShadow, drawerCardBorder: drawerCardBorder, drawerCardShadow: drawerCardShadow, t_pulse: pulseC, t_haloc: haloC, t_mint: edgeC, t_wma: dark ? "#7FD08F" : "#1E8E3E", t_wmb: dark ? "#F2D35B" : "#A68B00",
+      themeOpen: st.themeOpen ?? (this.props.section === "apparence"),
+      toggleTheme: () => this.setState({ themeOpen: !(st.themeOpen ?? (this.props.section === "apparence")) }),
+      themeLabel: theme === "sombre" ? "Sombre" : "Clair",
+      isClair: theme === "clair",
+      isSombre: theme === "sombre",
+      isTel: theme === "telephone",
+      pickClair: () => this.pickTheme("clair"),
+      pickSombre: () => this.pickTheme("sombre"),
+      pickTel: () => this.pickTheme("telephone"),
+      themeSwCls: dark ? "gfw-sw on" : "gfw-sw",
+      themeOffCls: dark ? "gfw-swl" : "gfw-swl on",
+      themeOnCls: dark ? "gfw-swl on" : "gfw-swl",
+      flipTheme: () => this.setState({ theme: dark ? "clair" : "sombre" }),
+      autoSwCls: st.autoOff ? "gfw-sw" : "gfw-sw on",
+      autoSummary: st.autoOff ? "Envoi automatique désactivé" : "Envoi automatique activé",
+      flipAuto: () => this.setState({ autoOff: !st.autoOff }),
+      drawerClosed: this.props.drawer !== "open"
+    };
+  }
+}
+</script>
+</body>
+</html>

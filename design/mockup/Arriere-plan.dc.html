@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Envoi en arrière-plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+.gfw-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--gfw-grad);background-size:100% 125%}.gfw-blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.6}.gfw-b1{background:var(--gfw-halo1);top:-140px;left:-150px}.gfw-b2{background:var(--gfw-halo2);bottom:-150px;right:-160px}
+.gfw-hd{animation:gfw-hd-in .55s cubic-bezier(.2,.9,.25,1) backwards}@keyframes gfw-hd-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.gfw-pop{animation:gfw-pop .6s cubic-bezier(.34,1.56,.64,1) var(--k,0s) backwards}@keyframes gfw-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.gfw-rise{animation:gfw-rise .55s cubic-bezier(.2,.9,.25,1) var(--k,0s) backwards}@keyframes gfw-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gfw-press{transition:transform .2s cubic-bezier(.2,.9,.25,1),box-shadow .2s ease}.gfw-press:hover{transform:translateY(-2px);box-shadow:0 8px 18px var(--gfw-sh15)}.gfw-press:active{transform:scale(.94);transition-duration:.08s}
+.ap-card{align-self:stretch;border-radius:16px;background:var(--gfw-surf);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1.5px solid var(--gfw-mint);box-shadow:0 0 12px var(--gfw-haloc),0 8px 24px var(--gfw-sh08);overflow:hidden;text-align:left}
+.ap-row{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin:0;padding:14px 16px;box-sizing:border-box;border:0;background:transparent;color:var(--gfw-ink);font:400 16px/22px Roboto,system-ui,sans-serif;text-align:left}
+.ap-row+.ap-row{border-top:1px solid var(--gfw-line08)}
+button.ap-row{cursor:pointer}button.ap-row:focus-visible{outline:2px solid var(--gfw-ink);outline-offset:-2px}
+.ap-ic{flex-shrink:0;color:var(--gfw-btn);font-family:'Material Symbols Rounded';font-weight:400;font-size:24px;line-height:1;white-space:nowrap;font-feature-settings:'liga'}
+.ap-txt{display:flex;flex-direction:column;flex:1;min-width:0}
+.ap-sub{display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:var(--gfw-ink2)}
+.ap-dot{width:8px;height:8px;border-radius:4px;flex-shrink:0}
+.m3-sw{position:relative;flex-shrink:0;width:52px;height:32px;border-radius:16px;box-sizing:border-box;border:2px solid var(--gfw-ink2);background:transparent;transition:background .2s ease,border-color .2s ease}.m3-sw .m3-k{position:absolute;top:50%;left:6px;width:16px;height:16px;border-radius:8px;background:var(--gfw-ink2);transform:translateY(-50%);transition:left .2s ease,width .2s ease,height .2s ease,background .2s ease}.m3-sw.on{background:var(--gfw-btn);border-color:var(--gfw-btn)}.m3-sw.on .m3-k{left:22px;width:24px;height:24px;border-radius:12px;background:var(--gfw-thumb)}
+.ap-pill{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:20px;background:var(--gfw-glsurf);color:var(--gfw-btn);border:1.5px solid var(--gfw-btn);font:500 14px/20px Roboto,system-ui,sans-serif;cursor:pointer}
+.ap-float{display:inline-flex;animation:ap-float 3.2s ease-in-out 1s infinite}@keyframes ap-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ap-fly{display:inline-block;animation:ap-fly 3.6s cubic-bezier(.4,0,.2,1) 1.4s infinite}@keyframes ap-fly{0%,50%{transform:none;opacity:1}66%{transform:translateX(46px);opacity:0}67%{transform:translateX(-46px);opacity:0}86%,100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.gfw-hd,.gfw-pop,.gfw-rise,.ap-float,.ap-fly{animation:none!important}.gfw-press,.m3-sw,.m3-sw .m3-k{transition:none}}
+</style>
+</helmet>
+<div style="--gfw-grad: {{t_grad}}; --gfw-halo1: {{t_halo1}}; --gfw-halo2: {{t_halo2}}; --gfw-surf: {{t_surf}}; --gfw-edge90: {{t_edge90}}; --gfw-line08: {{t_line08}}; --gfw-sh08: {{t_sh08}}; --gfw-sh15: {{t_sh15}}; --gfw-ink: {{t_ink}}; --gfw-ink2: {{t_ink2}}; --gfw-mint: {{t_mint}}; --gfw-haloc: {{t_haloc}}; --gfw-btn: {{t_btn}}; --gfw-glass: {{t_glass}}; --gfw-glsurf: {{t_glsurf}}; --gfw-thumb: {{t_thumb}}; width: 390px; height: 844px; box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; font-family: Roboto, system-ui, sans-serif; color: var(--gfw-ink); display: flex; flex-direction: column">
+  <div class="gfw-bg" aria-hidden="true"><div class="gfw-blob gfw-b1"></div><div class="gfw-blob gfw-b2"></div></div>
+  <header class="gfw-hd" style="height: 64px; flex-shrink: 0"></header>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 8px 20px 24px">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center">
+      <span aria-hidden="true" class="ap-float"><span class="gfw-pop" style="--k: .1s; width: 120px; height: 120px; border-radius: 60px; overflow: hidden; background: var(--gfw-glass); color: var(--gfw-btn); border: 1.5px solid var(--gfw-mint); box-shadow: 0 0 12px var(--gfw-haloc); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 60px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'"><span class="ap-fly">send</span></span></span>
+      <h1 class="gfw-rise" style="--k: .25s; margin: 0; font-size: 32px; line-height: 40px; font-weight: 400">Envoi en arrière-plan</h1>
+      <p class="gfw-rise" style="--k: .32s; margin: 0; font-size: 16px; line-height: 24px; color: var(--gfw-ink2)">Chaque nouvelle lecture part vers la montre, même téléphone en poche et écran éteint.</p>
+      <section class="ap-card gfw-rise" aria-label="Réglages de l’envoi" style="--k: .42s">
+        <button type="button" role="switch" aria-checked="{{autoOn}}" class="ap-row" onClick="{{flipAuto}}"><span aria-hidden="true" class="ap-ic">send</span><span class="ap-txt"><span>Envoi automatique</span><span class="ap-sub"><span aria-hidden="true" class="ap-dot" style="background: {{autoDot}}"></span>{{autoSub}}</span></span><span aria-hidden="true" class="{{autoSwCls}}"><span class="m3-k"></span></span></button>
+        <div class="ap-row"><span aria-hidden="true" class="ap-ic">battery_full</span><span class="ap-txt"><span>Batterie</span><span class="ap-sub"><span aria-hidden="true" class="ap-dot" style="background: {{batDot}}"></span>{{batSub}}</span></span><sc-if value="{{batRestricted}}" hint-placeholder-val="{{ true }}"><button type="button" class="ap-pill gfw-press" onClick="{{allowBattery}}">Autoriser</button></sc-if></div>
+      </section>
+      <p class="gfw-rise" style="--k: .5s; margin: 0; font-size: 14px; line-height: 20px; color: var(--gfw-ink2)">Android affiche une notification pendant l’envoi.</p>
+    </div>
+    <a href="Dexcom-share.dc.html" class="gfw-press gfw-rise" style="--k: .62s; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 24px; background: var(--gfw-glsurf); color: var(--gfw-btn); border: 1.5px solid var(--gfw-mint); box-shadow: 0 0 12px var(--gfw-haloc), 0 4px 12px var(--gfw-sh08); font: 500 14px/20px Roboto, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">Continuer</a>
+  </div>
+  <div style="margin-top: auto; display: flex; justify-content: center; padding: 8px 0 24px; flex-shrink: 0">
+    <a href="Capteur-trouve.dc.html" aria-label="Retour" class="gfw-press gfw-rise" style="--k: .7s; width: 48px; height: 48px; border-radius: 24px; background: var(--gfw-glsurf); border: 1px solid var(--gfw-edge90); box-sizing: border-box; box-shadow: 0 4px 12px var(--gfw-sh08); display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); text-decoration: none; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 24px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">arrow_back</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["clair","sombre"],"default":"clair"},"batterie":{"editor":"enum","options":["restreinte","sans-restriction"],"default":"restreinte"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const dark = (this.props.theme || "clair") === "sombre";
+    const autoOn = !st.autoOff;
+    const batOk = st.batOk ?? (this.props.batterie === "sans-restriction");
+    const T = dark ? { grad: "linear-gradient(180deg,#121412 0%,#121412 100%)", halo1: "radial-gradient(circle,#3A8F3F 0%,rgba(58,143,63,0) 70%)", halo2: "radial-gradient(circle,#9C7A00 0%,rgba(156,122,0,0) 70%)", surf: "rgba(255,255,255,0.07)", edge90: "rgba(255,255,255,0.16)", line08: "rgba(230,225,229,0.10)", sh08: "rgba(0,0,0,0.35)", sh15: "rgba(0,0,0,0.45)", ink: "#E6E1E5", ink2: "#CAC4D0", ok: "#5BB974", bad: "#F28B82", mint: "#FFFFFF", haloc: "rgba(255,255,255,0.12)", btn: "#FFFFFF", glass: "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))", glsurf: "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))", thumb: "#121412" } : { grad: "linear-gradient(180deg,#A6D9A0 0%,#B9E0AE 18%,#DDF0D2 34%,#FBFBF2 48%,#FFF8DC 56%,#FFF0A8 70%,#FFEB8C 86%,#FFE57A 100%)", halo1: "radial-gradient(circle,#8FCF86 0%,rgba(143,207,134,0) 70%)", halo2: "radial-gradient(circle,#FFE066 0%,rgba(255,224,102,0) 70%)", surf: "rgba(255,255,255,0.92)", edge90: "rgba(255,255,255,0.9)", line08: "rgba(29,27,32,0.08)", sh08: "rgba(29,27,32,0.08)", sh15: "rgba(29,27,32,0.15)", ink: "#1D1B20", ink2: "#49454F", ok: "#34A853", bad: "#D93025", mint: "#FFFFFF", haloc: "rgba(255,255,255,0.4)", btn: "#45494E", glass: "#FFFFFF", glsurf: "rgba(255,255,255,0.92)", thumb: "#FFFFFF" };
+    return {
+      t_grad: T.grad, t_halo1: T.halo1, t_halo2: T.halo2, t_surf: T.surf, t_edge90: T.edge90, t_line08: T.line08,
+      t_sh08: T.sh08, t_sh15: T.sh15, t_ink: T.ink, t_ink2: T.ink2, t_mint: T.mint, t_haloc: T.haloc,
+      t_btn: T.btn, t_glass: T.glass, t_glsurf: T.glsurf, t_thumb: T.thumb,
+      autoOn: autoOn ? "true" : "false",
+      autoSwCls: autoOn ? "m3-sw on" : "m3-sw",
+      autoSub: autoOn ? "Activé" : "Désactivé",
+      autoDot: autoOn ? T.ok : T.bad,
+      flipAuto: () => this.setState({ autoOff: autoOn }),
+      batRestricted: !batOk,
+      batSub: batOk ? "Sans restriction" : "Restreinte",
+      batDot: batOk ? T.ok : T.bad,
+      allowBattery: () => this.setState({ batOk: true })
+    };
+  }
+}
+</script>
+</body>
+</html>
