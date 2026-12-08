@@ -4,11 +4,11 @@
 
 ## Today
 
-[AppSettingsStore.kt](../../mobile/src/main/java/com/glucoseforwatch/mobile/settings/AppSettingsStore.kt) keeps the Dexcom Share sign-in (account name, secret, server) and the auto-send switch in `EncryptedSharedPreferences` (file `widget_g7_settings`), key from `MasterKey` (AES256-GCM, Android Keystore). Library: `androidx.security:security-crypto` 1.1.0, whose APIs AndroidX has deprecated with no direct replacement.
+[AppSettingsStore.kt](../../mobile/src/main/java/com/glucoseforwatch/mobile/settings/AppSettingsStore.kt) keeps the Dexcom Share sign-in (account name, secret, server) and the auto-send switch in `EncryptedSharedPreferences` (file `widget_g7_settings`), key from `MasterKey` (AES256-GCM, Android Keystore). Library: `androidx.security:security-crypto` 1.1.0, listed as maintenance debt in [V1-RELEASE-READINESS.md](V1-RELEASE-READINESS.md) (the 2026-12-08 build shows no deprecation warning for it, but the library gets no new features).
 
 ## Target
 
-Same protection, no deprecated library:
+Same protection, without the library:
 
 1. A non-exportable **AES-256-GCM key in the Android Keystore** (`KeyGenParameterSpec`, `PURPOSE_ENCRYPT | PURPOSE_DECRYPT`), created once.
 2. A small `CredentialCipher` (encrypt / decrypt a string, random IV stored with the ciphertext, Base64).
