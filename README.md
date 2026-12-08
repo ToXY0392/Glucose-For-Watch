@@ -38,7 +38,7 @@ in a tile and in watch-face complications.
 - ⌚ **Phone → watch**: each reading goes to the watch over the Wear OS Data Layer, with a delivery receipt.
 - 🧩 **On the watch**: a tile and short-text, long-text and ranged-value complications. `HI` above 400 mg/dL, `LOW` below 40.
 - 🛠️ **Guided setup**: choose the watch, install the watch app from the phone over wireless debugging, find the sensor.
-- 🎨 **mg/dL or mmol/L**, light or dark theme.
+- 🎨 **mg/dL or mmol/L**, light or dark theme, **French or English** (follows the phone; switch in Settings on Android 13+).
 - 🔒 **Private by design**: no server, no account with us, no analytics, no ads, no Android cloud backup.
 
 The phone app does not show glucose: it shows whether the watch and the sensor are connected.
@@ -77,9 +77,11 @@ More in the [architecture guide](docs/dev/architecture.md).
 
 1. Install the phone APK from the [latest release](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (allow installs from your browser or file manager when Android asks).
 2. Open **Glucose For Watch**, read the warning, accept the terms of use and read the privacy policy.
-3. Follow the setup: choose your watch, enable developer options and *Wireless debugging* on the watch, type the pairing code shown on the watch. The phone installs the watch app.
+3. Follow the setup: choose your watch, enable developer options and *Wireless debugging* on the watch, type the 6-digit pairing code shown on the watch. The phone installs the watch app (about 1 minute).
 4. Allow Bluetooth (nearby devices): the app finds the sensor used by the Dexcom app.
-5. On the watch, add the **Glucose For Watch** tile or a complication.
+5. Allow background sending, so readings keep reaching the watch with the screen off.
+6. Optional: sign in to **Dexcom Share** as a second source, or skip.
+7. On the watch, add the **Glucose For Watch** tile or a complication.
 
 > [!TIP]
 > Run the setup on a trusted Wi-Fi network only. The app turns off the watch's *Wireless debugging* once the install is done; check it is off.

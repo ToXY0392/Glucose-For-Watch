@@ -146,7 +146,6 @@
     <string name="onboarding_done">Done</string>
     <string name="onboarding_configure_title">Set up the watch</string>
     <string name="onboarding_prepare_subtitle">1. Prepare the watch</string>
-    <string name="onboarding_prepare_body">Only once, on the watch.</string>
     <string name="onboarding_prepare_step1_a">"Settings › System › About › Versions: tap "</string>
     <string name="onboarding_prepare_step1_b">Build number</string>
     <string name="onboarding_prepare_step1_c">" 7 times"</string>
@@ -157,15 +156,14 @@
     <string name="onboarding_prepare_step3_b">Pair new device</string>
     <string name="onboarding_same_wifi">Watch and phone on the same Wi-Fi</string>
     <string name="onboarding_configure">Set up</string>
-    <string name="onboarding_code_subtitle">2. Enter the watch code</string>
-    <string name="onboarding_code_body">On the watch, tap “Pair new device”, then enter the 6-digit code it shows here.</string>
+    <string name="onboarding_code_subtitle">2. Enter the 6-digit code</string>
     <string name="onboarding_code_label">Pairing code</string>
     <string name="onboarding_code_description">Pairing code, 6 digits</string>
     <string name="onboarding_watch_found_wifi">%1$s found on Wi-Fi</string>
     <string name="onboarding_watch_not_found">Watch not found: same Wi-Fi? Wireless debugging on? Code shown on the watch?</string>
     <string name="onboarding_watch_searching_wifi">Looking for the watch on Wi-Fi…</string>
     <string name="onboarding_configuring">Setting up the watch…</string>
-    <string name="onboarding_configuring_body">This usually takes less than a minute.</string>
+    <string name="onboarding_configuring_body">This takes about 1 minute.</string>
     <string name="onboarding_tip_watch_on">Keep the watch on, near the phone.</string>
     <string name="onboarding_tip_same_wifi">Stay on the same Wi-Fi.</string>
     <string name="onboarding_tip_wireless_debug">Leave wireless debugging on, on the watch.</string>

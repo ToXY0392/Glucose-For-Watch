@@ -450,7 +450,6 @@ private fun PrepareWatchScreen(actions: OnboardingActions) {
         HeroDisc(R.drawable.ic_watch_24, alive = true)
         Title(stringResource(R.string.onboarding_configure_title))
         SubTitle(stringResource(R.string.onboarding_prepare_subtitle))
-        Body(stringResource(R.string.onboarding_prepare_body))
         WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(vertical = 8.dp)) {
                 NumberedStep(1, stringResource(R.string.onboarding_prepare_step1_a), stringResource(R.string.onboarding_prepare_step1_b), stringResource(R.string.onboarding_prepare_step1_c))
@@ -472,7 +471,6 @@ private fun ReadCodeScreen(state: OnboardingUiState, actions: OnboardingActions)
         HeroDisc(R.drawable.ic_watch_24, alive = true)
         Title(stringResource(R.string.onboarding_configure_title))
         SubTitle(stringResource(R.string.onboarding_code_subtitle))
-        Body(stringResource(R.string.onboarding_code_body))
         WhiteGlassCard(Modifier.fillMaxWidth().wave()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 WatchSearchLine(state)
