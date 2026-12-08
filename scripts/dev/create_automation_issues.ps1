@@ -99,20 +99,6 @@ Defer post v0.5 unless C.1 flaky.
 "@
     },
     @{
-        title = "[bloc-s] AUTO-7 - Project workflow: PR opened -> In Review"
-        labels = "bloc-s,area:infra"
-        milestone = "v0.5.0 Stable sideload"
-        body = @"
-Effort: 1h
-
-GitHub Project built-in workflow:
-- When PR linked to issue -> move card to In Review
-- When merged -> Done
-
-Configure in Project Settings > Workflows.
-"@
-    },
-    @{
         title = "[bloc-d] AUTO-8 - Architecture diagram export on architecture.md change"
         labels = "bloc-d,area:infra,docs-only"
         milestone = "v0.5.0 Stable sideload"
