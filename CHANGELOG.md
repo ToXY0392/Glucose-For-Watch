@@ -58,6 +58,7 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 - Kit ToXY (`toxy-ux-kit/`), déconnecté de l'app ; règles AGP et surfaces dans `docs/design/`.
 - Code d'authentification par jeton jamais utilisé, dépendances et 131 ressources non référencées, Material Components.
+- Prototype de lecture du capteur directement par la montre (`wear/.../direct/`, jamais branché) et son plan `docs/plan/DIRECT-SENSOR-MIGRATION.md` : le Bluetooth reste côté téléphone.
 
 ---
 
