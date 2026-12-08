@@ -26,6 +26,7 @@ Permanent branches and flow — see **[docs/plan/WORKSPACE.md](docs/plan/WORKSPA
 |--------|---------|
 | `sandbox/design` | Mockup (`design/`) and design rules (`docs/design/`) |
 | `sandbox/documentation` | All other documentation and agent configuration |
+| `sandbox/updates` | Dependency, toolchain, SDK and CI action bumps (Dependabot target); one batch PR a week |
 
 1. Code goes on a short-lived `{feat|fix|chore|docs|test|qa}/bloc-*` branch from `develop/integration`, with its doc update
 2. Use `@glucose-for-watch-sandbox-guard` at session start

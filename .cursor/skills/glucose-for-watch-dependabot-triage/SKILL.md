@@ -7,7 +7,7 @@ description: Triages Dependabot PRs for Glucose For Watch: classifies patch/mino
 
 ## Config
 
-[.github/dependabot.yml](../../../.github/dependabot.yml) — Gradle + GitHub Actions, weekly, max 2 open PRs, labels `area:infra` + `bloc-s`.
+[.github/dependabot.yml](../../../.github/dependabot.yml) — Gradle + GitHub Actions, weekly, labels `area:infra` + `bloc-s`. PRs target **`sandbox/updates`**: [updates-sandbox.yml](../../../.github/workflows/updates-sandbox.yml) runs CI and merges **patch** updates on its own; triage the rest. The sandbox reaches `develop/integration` in the weekly batch PR (`glucose-for-watch-updates-scope`).
 
 ## Rules
 

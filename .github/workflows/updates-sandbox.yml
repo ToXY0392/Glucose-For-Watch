@@ -1,0 +1,39 @@
+name: Updates sandbox
+
+# Pull requests into sandbox/updates (Dependabot and manual bumps): run the full CI,
+# then merge Dependabot patch updates on their own. Minor and major updates wait for a person.
+# Merging here needs no repository setting: the job merges directly once CI has passed.
+on:
+  pull_request:
+    branches:
+      - sandbox/updates
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  merge-patch:
+    name: Merge Dependabot patch
+    needs: ci
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Merge patch update
+        if: steps.meta.outputs.update-type == 'version-update:semver-patch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --merge "$PR_URL"
