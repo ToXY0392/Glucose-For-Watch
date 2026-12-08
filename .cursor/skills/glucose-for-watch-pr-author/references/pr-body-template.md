@@ -60,7 +60,6 @@ Loaded by [glucose-for-watch-pr-author](../SKILL.md) step 6. Copy the gate secti
 ## After merge (author todo)
 
 - [ ] PROGRESS.md scoreboard
-- [ ] GitHub Project → Done
 - [ ] Close incident issue if applicable
 ```
 

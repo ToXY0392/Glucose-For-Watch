@@ -30,7 +30,6 @@ Hub for all project documentation. Repository entry: [README.md](../README.md).
 | [../AGENTS.md](../AGENTS.md) | Agent guide (Claude Code + Cursor) · skills catalogue |
 | [plan/GITHUB-SETUP.md](plan/GITHUB-SETUP.md) | GitHub repo + Project configuration plan |
 | [plan/GITHUB-IMPORT-ISSUES.md](plan/GITHUB-IMPORT-ISSUES.md) | P0 issues + labels import checklist |
-| [plan/GITHUB-PROJECT-UI-GUIDE.md](plan/GITHUB-PROJECT-UI-GUIDE.md) | Project board setup (UI step-by-step) |
 | [plan/AUTOMATION-BACKLOG.md](plan/AUTOMATION-BACKLOG.md) | Doc/CI automation backlog (Showkase, previews) |
 | [plan/DOC-BACKLOG.md](plan/DOC-BACKLOG.md) | Documentation backlog (living checklist · `@glucose-for-watch-doc-backlog-sync`) |
 | [plan/DOCS-BRANCH.md](plan/DOCS-BRANCH.md) | Retired docs-only branch model (historical note) |
