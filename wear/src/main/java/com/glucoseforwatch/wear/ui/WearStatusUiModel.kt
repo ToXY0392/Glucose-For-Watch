@@ -34,7 +34,7 @@ object WearStatusUiModelFactory {
 
         val syncStatusText =
             when {
-                refreshStatus != null -> refreshStatus.displayText(nowEpochMs)
+                refreshStatus != null -> refreshStatus.displayText(context, nowEpochMs)
                 display.stale && display.valueText != "--" ->
                     context.getString(R.string.wear_status_stale)
                 display.valueText != "--" -> context.getString(R.string.wear_status_refresh_ok)
@@ -50,8 +50,16 @@ object WearStatusUiModelFactory {
             } else {
                 null
             }
+        // health.message stays French: it is also reported to the phone. Translate for display only.
         val healthMessage =
-            health.message.takeIf { it.isNotBlank() && it != "RAS" }
+            when (health.message) {
+                "", "RAS" -> null
+                "Batterie faible, sync limitée" -> context.getString(R.string.wear_health_sync_limited)
+                "Batterie faible" -> context.getString(R.string.wear_health_low_battery)
+                "Batterie faible (en charge)" -> context.getString(R.string.wear_health_low_battery_charging)
+                "Mode economie d'energie actif" -> context.getString(R.string.wear_health_power_saver)
+                else -> health.message
+            }
 
         return WearStatusUiModel(
             valueText = display.valueText,

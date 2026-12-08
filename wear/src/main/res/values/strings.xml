@@ -6,6 +6,15 @@
     <string name="wear_status_stale">Donnée périmée</string>
     <string name="wear_status_refresh_ok">À jour</string>
     <string name="wear_status_battery">Batterie %1$d%%</string>
+    <string name="wear_refresh_in_progress">Actualisation…</string>
+    <string name="wear_refresh_failed">Échec de synchro</string>
+    <string name="wear_refresh_timeout">Délai dépassé</string>
+    <string name="wear_phone_unavailable">Téléphone indisponible</string>
+    <string name="wear_health_sync_limited">Batterie faible, sync limitée</string>
+    <string name="wear_health_low_battery">Batterie faible</string>
+    <string name="wear_health_low_battery_charging">Batterie faible (en charge)</string>
+    <string name="wear_health_power_saver">Mode économie d\'énergie actif</string>
+    <string name="complication_content_description">Glycémie actuelle</string>
     <!-- V2 tile identity; this label is separate from the complication provider label below. -->
     <string name="tile_glucose_v2_label">Glycémie</string>
     <string name="tile_glucose_v2_description">Taux, unité et tendance (v2)</string>

@@ -10,6 +10,7 @@ import androidx.wear.watchface.complications.data.ComplicationType
 import androidx.wear.watchface.complications.datasource.ComplicationDataSourceService
 import androidx.wear.watchface.complications.datasource.ComplicationRequest
 import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
+import com.glucoseforwatch.wear.R
 import com.glucoseforwatch.wear.WearMainActivity
 import com.glucoseforwatch.wear.data.GlucoseCache
 import java.util.concurrent.TimeUnit
@@ -95,7 +96,12 @@ class GlucoseComplicationServiceV2 : ComplicationDataSourceService() {
         tapAction: PendingIntent?,
     ): ComplicationData? {
         val payload = GlucoseComplicationDataFactory.fromSnapshot(snapshot)
-        return GlucoseComplicationDataFactory.buildData(type, payload, tapAction)
+        return GlucoseComplicationDataFactory.buildData(
+            type,
+            payload,
+            tapAction,
+            getString(R.string.complication_content_description),
+        )
     }
 
     private fun buildTapAction(instanceId: Int): PendingIntent {

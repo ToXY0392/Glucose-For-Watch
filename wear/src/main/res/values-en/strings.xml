@@ -5,6 +5,15 @@
     <string name="wear_status_stale">Old reading</string>
     <string name="wear_status_refresh_ok">Up to date</string>
     <string name="wear_status_battery">Battery %1$d%%</string>
+    <string name="wear_refresh_in_progress">Refreshing…</string>
+    <string name="wear_refresh_failed">Sync failed</string>
+    <string name="wear_refresh_timeout">Timed out</string>
+    <string name="wear_phone_unavailable">Phone unavailable</string>
+    <string name="wear_health_sync_limited">Low battery, sync limited</string>
+    <string name="wear_health_low_battery">Low battery</string>
+    <string name="wear_health_low_battery_charging">Low battery (charging)</string>
+    <string name="wear_health_power_saver">Battery saver on</string>
+    <string name="complication_content_description">Current glucose</string>
     <string name="tile_glucose_v2_label">Glucose</string>
     <string name="tile_glucose_v2_description">Value, unit and trend (v2)</string>
     <string name="tile_sync_action">sync</string>

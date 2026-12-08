@@ -87,14 +87,15 @@ internal object GlucoseComplicationDataFactory {
         type: ComplicationType,
         payload: RequestPayload,
         tapAction: PendingIntent?,
+        contentDescription: String,
     ): ComplicationData? =
         when (type) {
             ComplicationType.SHORT_TEXT ->
-                buildShortTextData(payload, tapAction)
+                buildShortTextData(payload, tapAction, contentDescription)
             ComplicationType.LONG_TEXT ->
-                buildLongTextData(payload, tapAction)
+                buildLongTextData(payload, tapAction, contentDescription)
             ComplicationType.RANGED_VALUE ->
-                buildRangedValueData(payload, tapAction)
+                buildRangedValueData(payload, tapAction, contentDescription)
             else -> null
         }
 
@@ -111,10 +112,11 @@ internal object GlucoseComplicationDataFactory {
     private fun buildShortTextData(
         payload: RequestPayload,
         tapAction: PendingIntent?,
+        contentDescription: String,
     ): ShortTextComplicationData {
         return ShortTextComplicationData.Builder(
             text = plainText(payload.display.valueText),
-            contentDescription = PlainComplicationText.Builder("Glycémie actuelle").build(),
+            contentDescription = PlainComplicationText.Builder(contentDescription).build(),
         ).setTitle(plainText(payload.title))
             .setValidTimeRange(validityRange())
             .apply { tapAction?.let { setTapAction(it) } }
@@ -124,10 +126,11 @@ internal object GlucoseComplicationDataFactory {
     private fun buildLongTextData(
         payload: RequestPayload,
         tapAction: PendingIntent?,
+        contentDescription: String,
     ): LongTextComplicationData {
         return LongTextComplicationData.Builder(
             text = plainText("${payload.display.valueText} ${payload.title}"),
-            contentDescription = PlainComplicationText.Builder("Glycémie actuelle").build(),
+            contentDescription = PlainComplicationText.Builder(contentDescription).build(),
         ).setTitle(plainText(payload.display.valueText))
             .setValidTimeRange(validityRange())
             .apply { tapAction?.let { setTapAction(it) } }
@@ -137,6 +140,7 @@ internal object GlucoseComplicationDataFactory {
     private fun buildRangedValueData(
         payload: RequestPayload,
         tapAction: PendingIntent?,
+        contentDescription: String,
     ): RangedValueComplicationData {
         val stale = payload.display.stale || payload.disconnected
         val unit = payload.displayUnit
@@ -154,7 +158,7 @@ internal object GlucoseComplicationDataFactory {
             value = rangedValue,
             min = rangedMin,
             max = rangedMax,
-            contentDescription = PlainComplicationText.Builder("Glycémie actuelle").build(),
+            contentDescription = PlainComplicationText.Builder(contentDescription).build(),
         ).setText(plainText(payload.display.valueText))
             .setTitle(plainText(payload.title))
             .setValidTimeRange(validityRange())
