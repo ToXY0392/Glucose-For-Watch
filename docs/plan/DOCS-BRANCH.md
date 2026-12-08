@@ -1,6 +1,6 @@
 > **Retired 2026-05-27** — the read-only `docs` mirror branch was removed (no CI publish workflow).
 
-Documentation is edited on **`sandbox/documentation`** (or short-lived `docs/bloc-*` branches) and merged to **`develop/integration`**.
+Documentation is edited on **`sandbox/documentation`** (design docs on **`sandbox/design`**, or short-lived `docs/bloc-*` branches) and merged to **`develop/integration`**.
 
 Browse on GitHub:
 

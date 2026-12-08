@@ -28,16 +28,18 @@ Entry point for coding agents (Claude Code and Cursor) working on this repositor
 
 **Branch naming:** `{feat|fix|docs|test|chore|qa}/bloc-{id}-{slug}` (short-lived). Avoid the legacy `feature/` prefix.
 
-## Long-lived workspace sandboxes
+## Permanent branches
 
 | Branch | Role | Skill |
 |--------|------|-------|
-| `sandbox/mobile-app` | Phone app (`mobile/`) | `glucose-for-watch-mobile-app-scope` |
-| `sandbox/documentation` | Plan, guides, skills, rules | `glucose-for-watch-documentation-scope` |
+| `main` | Releases, fed by `release/…` PRs | — |
+| `develop/integration` | Hub: every change lands here first | — |
+| `sandbox/design` | All design: mockup (`design/mockup/`, saved at the end of each design session) + `docs/design/` | `glucose-for-watch-design-scope` |
+| `sandbox/documentation` | All other docs, skills, rules | `glucose-for-watch-documentation-scope` |
 
 Hub: [docs/plan/WORKSPACE.md](docs/plan/WORKSPACE.md) · Router: `glucose-for-watch-sandbox-guard`
 
-Only `sandbox/mobile-app` and `sandbox/documentation` are long-lived. Use the corresponding scope and skill for other areas on a short-lived `feat/`, `fix/`, `qa/`, or `docs/` branch; create another persistent sandbox only by explicit decision.
+Code goes on a short-lived `feat/`, `fix/`, `chore/`, `test/` or `qa/` branch with its doc update. After each merge into `develop/integration`, bring both sandboxes up to date (merge, never rebase or force-push). Create another permanent branch only by explicit decision.
 
 ## Rules (always apply)
 
@@ -80,8 +82,9 @@ Source: [.claude/skills/](.claude/skills/) · plan and policy: [docs/plan/SKILLS
 
 | Area | Skill |
 |------|-------|
-| `mobile/` · long-lived `sandbox/mobile-app` | `glucose-for-watch-mobile-app-scope` |
-| docs (incl. `docs/design/`) + agent config · long-lived `sandbox/documentation` | `glucose-for-watch-documentation-scope` |
+| `mobile/` | `glucose-for-watch-mobile-app-scope` |
+| `design/` + `docs/design/` · permanent `sandbox/design` | `glucose-for-watch-design-scope` |
+| docs + agent config · permanent `sandbox/documentation` | `glucose-for-watch-documentation-scope` |
 | `wear/` | `glucose-for-watch-wear-app-scope` |
 | `feature/sync`, datalayer contract, core model | `glucose-for-watch-sync-platform-scope` |
 | `docs/qa/`, `scripts/qa/` | `glucose-for-watch-qa-hardware-scope` |

@@ -7,7 +7,7 @@ description: Routes agent work in Glucose For Watch to the right scope skill fro
 
 ## Goal
 
-Keep every change inside one scope. Only two sandboxes are long-lived; the other scopes apply by **path** on short-lived branches.
+Keep every change inside one scope. Two sandboxes are permanent (`sandbox/design`, `sandbox/documentation`); the other scopes apply by **path** on short-lived branches. Model: [WORKSPACE.md](../../../docs/plan/WORKSPACE.md).
 
 ## Step 1 — Branch
 
@@ -17,9 +17,9 @@ git branch --show-current
 
 | Branch | Rule |
 |--------|------|
-| `sandbox/mobile-app` | Locked to `glucose-for-watch-mobile-app-scope` |
+| `sandbox/design` | Locked to `glucose-for-watch-design-scope` |
 | `sandbox/documentation` | Locked to `glucose-for-watch-documentation-scope` |
-| any other `sandbox/*` | Dormant — stop and ask; do not recreate without an explicit decision |
+| any other `sandbox/*` | Retired — stop and ask; do not recreate without an explicit decision |
 | `feat/`, `fix/`, `docs/`, `test/`, `chore/`, `qa/` (`{type}/bloc-{id}-{slug}`) | No branch lock — go to Step 2 |
 | `develop/integration`, `main` | Do not commit directly — create a short-lived branch |
 
@@ -35,7 +35,7 @@ git status --short
 | `mobile/**` | `glucose-for-watch-mobile-app-scope` |
 | `wear/**` | `glucose-for-watch-wear-app-scope` |
 | `feature/sync/**`, `core/datalayer-contract/**`, `core/model/**` | `glucose-for-watch-sync-platform-scope` |
-| `docs/design/**` | `glucose-for-watch-documentation-scope` |
+| `design/**`, `docs/design/**` | `glucose-for-watch-design-scope` |
 | `docs/qa/**`, `scripts/qa/**` | `glucose-for-watch-qa-hardware-scope` |
 | `docs/**` (other), `AGENTS.md`, `.claude/**`, `.cursor/**` | `glucose-for-watch-documentation-scope` |
 
@@ -55,11 +55,16 @@ Stop · name the right scope or branch · do not edit forbidden paths.
 
 Target **`develop/integration`** · `glucose-for-watch-pr-author` to draft · `glucose-for-watch-pr-gatekeeper` before merge · CI green.
 
-## Rebase long-lived sandboxes (weekly)
+## Bring sandboxes up to date (after each merge into `develop/integration`)
+
+No rebase, no force-push on a permanent branch:
 
 ```bash
 git fetch origin
-git rebase origin/develop/integration
+git switch sandbox/documentation
+git merge --ff-only origin/develop/integration || git merge origin/develop/integration
+git push origin sandbox/documentation
+# same for sandbox/design
 ```
 
 Hub: [docs/plan/WORKSPACE.md](../../../docs/plan/WORKSPACE.md)

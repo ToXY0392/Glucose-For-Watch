@@ -33,7 +33,7 @@ Hub for all project documentation. Repository entry: [README.md](../README.md).
 | [plan/AUTOMATION-BACKLOG.md](plan/AUTOMATION-BACKLOG.md) | Doc/CI automation backlog (Showkase, previews) |
 | [plan/DOC-BACKLOG.md](plan/DOC-BACKLOG.md) | Documentation backlog (living checklist · `@glucose-for-watch-doc-backlog-sync`) |
 | [plan/DOCS-BRANCH.md](plan/DOCS-BRANCH.md) | Retired docs-only branch model (historical note) |
-| [plan/WORKSPACE.md](plan/WORKSPACE.md) | Long-lived `sandbox/*` sandbox branches · scopes · backlog |
+| [plan/WORKSPACE.md](plan/WORKSPACE.md) | Branch model: `main`, `develop/integration`, `sandbox/design`, `sandbox/documentation` · flow · scopes |
 | [plan/SKILLS-PLAN.md](plan/SKILLS-PLAN.md) | Agent skills layout (`.claude/skills` + Cursor mirror), invocation policy, optimisation log |
 
 ## Design

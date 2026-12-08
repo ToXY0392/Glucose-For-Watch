@@ -1,25 +1,46 @@
 # Branch model — Glucose For Watch
 
-Keep the permanent branch set small. Short-lived work uses `{feat|fix|chore|docs|test|qa}/bloc-*` and targets **`develop/integration`**. Releases flow from **`develop/integration`** to **`main`**.
+Four permanent branches. Everything goes through **`develop/integration`** before it reaches **`main`**.
 
 ## Model
 
 | Branch | Role |
 |--------|------|
-| **`main`** | Tagged releases; protected |
-| **`develop/integration`** | Daily integration and CI; protected |
-| [`sandbox/mobile-app`](WORKSPACE-mobile-app.md) | Long-lived phone-app lane (`mobile/`) |
-| [`sandbox/documentation`](WORKSPACE-documentation.md) | Long-lived documentation lane |
+| **`main`** | Tagged releases; protected. Fed only by `release/…` PRs from `develop/integration` |
+| **`develop/integration`** | The hub: daily integration and CI; protected. Every change lands here first |
+| [`sandbox/design`](WORKSPACE-design.md) | All design: the mockup (`design/mockup/`) and the design rules (`docs/design/`) |
+| [`sandbox/documentation`](WORKSPACE-documentation.md) | All other documentation |
 
-Wear, sync, UI/UX, and QA scope guides remain available, but do not have permanent branches. Use a short-lived branch and the relevant scope guide/skill when that work is scheduled.
+Short-lived work uses `{feat|fix|chore|docs|test|qa}/bloc-*` from `develop/integration`. Mobile, wear, sync and QA have scope guides but no permanent branch.
 
-## Workflow
+Naming: a permanent branch never takes a bare short-lived prefix (`docs`, `feat`…): Git cannot hold `docs` next to `docs/bloc-…`.
 
-1. Start from an up-to-date `develop/integration`; use `sandbox/mobile-app` or `sandbox/documentation` only for continuing work in those lanes.
-2. Use a short-lived `{feat|fix|chore|docs|test|qa}/bloc-*` branch for other work and follow its scope guide.
-3. Run `@glucose-for-watch-sandbox-guard` when working in a sandbox and respect `.cursor/workspace-scopes/`.
-4. Open a PR to `develop/integration`; pass CI and `@glucose-for-watch-pr-gatekeeper`.
-5. Delete short-lived branches after merge. Do not delete or force-push protected branches.
+## Flow
+
+```text
+feat/… fix/… (code + its doc) ──PR──┐
+sandbox/documentation ─────────PR──┤
+sandbox/design ────────────────PR──┴─→ develop/integration ──release/… PR──→ main
+        ↑                                      │
+        └──── brought up to date after each merge
+```
+
+1. Start from an up-to-date `develop/integration`.
+2. A code PR carries its own doc update, so `develop/integration` is never behind the code.
+3. Documentation work happens on `sandbox/documentation`; design work on `sandbox/design`. Both open PRs to `develop/integration`.
+4. The mockup is exported to `sandbox/design` (`design/mockup/`) **at the end of each design session**, then sent to `develop/integration` by PR.
+5. After each merge into `develop/integration`, bring both sandboxes up to date (no rebase, no force-push):
+
+   ```bash
+   git fetch origin
+   git switch sandbox/documentation && git merge --ff-only origin/develop/integration || git merge origin/develop/integration
+   git push origin sandbox/documentation
+   # same for sandbox/design
+   ```
+
+6. Release: `release/…` from `develop/integration` → PR to `main` → then fast-forward `develop/integration` to `main`.
+7. Run `@glucose-for-watch-sandbox-guard` before editing; pass CI and `@glucose-for-watch-pr-gatekeeper` before merge.
+8. Delete short-lived branches after merge. Never delete or force-push the four permanent branches.
 
 ## GitHub Project
 

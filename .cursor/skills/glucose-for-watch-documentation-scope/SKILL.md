@@ -5,7 +5,9 @@ description: Path scope for documentation and agent-infra work in Glucose For Wa
 
 # Glucose For Watch — documentation scope
 
-Branch: **`sandbox/documentation`** (long-lived) or a short-lived `docs/` branch · PR target: **`develop/integration`**
+Branch: **`sandbox/documentation`** (permanent) or a short-lived `docs/` branch · PR target: **`develop/integration`**
+
+Design docs (`docs/design/**`) and the mockup (`design/**`) → `glucose-for-watch-design-scope` on `sandbox/design`.
 
 Read [.cursor/workspace-scopes/documentation.scope.md](../../../.cursor/workspace-scopes/documentation.scope.md).
 
