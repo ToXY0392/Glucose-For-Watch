@@ -11,8 +11,8 @@ import androidx.wear.watchface.complications.datasource.ComplicationDataSourceSe
 import androidx.wear.watchface.complications.datasource.ComplicationRequest
 import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
 import com.glucoseforwatch.wear.R
-import com.glucoseforwatch.wear.WearMainActivity
 import com.glucoseforwatch.wear.data.GlucoseCache
+import com.glucoseforwatch.wear.tile.GlucoseRefreshActivity
 import java.util.concurrent.TimeUnit
 import com.glucoseforwatch.wear.data.GlucoseSnapshot
 
@@ -105,7 +105,8 @@ class GlucoseComplicationServiceV2 : ComplicationDataSourceService() {
     }
 
     private fun buildTapAction(instanceId: Int): PendingIntent {
-        val launchIntent = Intent(this, WearMainActivity::class.java).apply {
+        // Tap = sync now (same as the tile button); the complication refreshes with the result.
+        val launchIntent = Intent(this, GlucoseRefreshActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         return PendingIntent.getActivity(
