@@ -15,7 +15,7 @@ in a tile and in watch-face complications.
 <img alt="Version 1.0.0 beta" src="https://img.shields.io/badge/version-1.0.0%20beta-FBBC04?style=flat-square">
 <img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B%20(API%2028)-3DDC84?style=flat-square&logo=android&logoColor=white">
 <img alt="Wear OS API 30+" src="https://img.shields.io/badge/Wear%20OS-API%2030%2B-4285F4?style=flat-square&logo=wearos&logoColor=white">
-<img alt="Kotlin 2.4.21" src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
+<img alt="Kotlin 2.5.0" src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
 <img alt="Jetpack Compose Material 3" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
 
 [Download](#download) · [Features](#features) · [How it works](#how-it-works) · [Install](#install) · [Build](#build-from-source) · [Docs](#documentation)
@@ -136,6 +136,11 @@ Details: [privacy policy](docs/legal/privacy-policy.md) (French) · [security po
 | 🛠️ [Developer setup](docs/dev/setup.md) | Toolchain and build commands |
 | 🧭 [Architecture](docs/dev/architecture.md) | Modules and synchronization flow |
 | 📚 [Documentation index](docs/index.md) | Everything else |
+
+## Coming next
+
+1. 🎨 **Visual upgrade**: a branch from `sandbox/design`, where the new look is drawn on the mockup first, then ported to the app.
+2. 🔄 **Update service**: one branch where every update of the app and its tools (libraries, Kotlin/AGP/Gradle, Android SDK, JDK, CI actions, agent skills) is gathered, tested and sent as one batch. Proposal: [docs/plan/UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md).
 
 ## Contributing
 

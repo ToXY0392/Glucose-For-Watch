@@ -15,7 +15,7 @@ dans une tuile et dans les complications du cadran.
 <img alt="Version 1.0.0 bêta" src="https://img.shields.io/badge/version-1.0.0%20b%C3%AAta-FBBC04?style=flat-square">
 <img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B%20(API%2028)-3DDC84?style=flat-square&logo=android&logoColor=white">
 <img alt="Wear OS API 30+" src="https://img.shields.io/badge/Wear%20OS-API%2030%2B-4285F4?style=flat-square&logo=wearos&logoColor=white">
-<img alt="Kotlin 2.4.21" src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
+<img alt="Kotlin 2.5.0" src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
 <img alt="Jetpack Compose Material 3" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
 
 [Télécharger](#télécharger) · [Fonctionnalités](#fonctionnalités) · [Fonctionnement](#fonctionnement) · [Installation](#installation) · [Compiler](#compiler-depuis-les-sources) · [Documentation](#documentation)
@@ -36,7 +36,7 @@ dans une tuile et dans les complications du cadran.
 - ⌚ **Téléphone → montre** : chaque lecture part vers la montre par la liaison Wear OS, avec accusé de réception.
 - 🧩 **Sur la montre** : une tuile et des complications (texte court, texte long, jauge). `HI` au-dessus de 400 mg/dL, `LOW` au-dessous de 40.
 - 🛠️ **Configuration guidée** : choix de la montre, installation de l’appli montre depuis le téléphone par débogage sans fil, recherche du capteur.
-- 🎨 **mg/dL ou mmol/L**, thème clair ou sombre.
+- 🎨 **mg/dL ou mmol/L**, thème clair ou sombre, **français ou anglais** (suit le téléphone ; réglable dans les Réglages sur Android 13+).
 - 🔒 **Confidentialité** : aucun serveur, aucun compte chez nous, aucune mesure d’audience, aucune publicité, aucune sauvegarde dans le cloud Android.
 
 L’appli téléphone n’affiche pas la glycémie : elle montre si la montre et le capteur sont connectés.
@@ -75,9 +75,11 @@ Plus de détails dans le [guide d’architecture](docs/dev/architecture.md) (en 
 
 1. Installez l’APK téléphone depuis la [dernière version](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (autorisez l’installation depuis votre navigateur ou votre gestionnaire de fichiers quand Android le demande).
 2. Ouvrez **Glucose For Watch**, lisez l’avertissement, acceptez les conditions d’utilisation et lisez la politique de confidentialité.
-3. Suivez la configuration : choisissez votre montre, activez les options pour les développeurs et le *Débogage sans fil* sur la montre, tapez le code d’association affiché sur la montre. Le téléphone installe l’appli montre.
+3. Suivez la configuration : choisissez votre montre, activez les options pour les développeurs et le *Débogage sans fil* sur la montre, tapez le code à 6 chiffres affiché sur la montre. Le téléphone installe l’appli montre (environ 1 minute).
 4. Autorisez le Bluetooth (appareils à proximité) : l’appli trouve le capteur utilisé par l’appli Dexcom.
-5. Sur la montre, ajoutez la tuile ou une complication **Glucose For Watch**.
+5. Autorisez l’envoi en arrière-plan, pour que les lectures arrivent sur la montre écran éteint.
+6. Facultatif : connectez-vous à **Dexcom Share** comme deuxième source, ou passez.
+7. Sur la montre, ajoutez la tuile ou une complication **Glucose For Watch**.
 
 > [!TIP]
 > Configurez uniquement sur un Wi-Fi de confiance. L’appli coupe le *Débogage sans fil* de la montre une fois l’installation faite ; vérifiez qu’il est bien désactivé.
@@ -132,6 +134,11 @@ Détails : [politique de confidentialité](docs/legal/privacy-policy.md) · [pol
 | 🛠️ [Configuration développeur](docs/dev/setup.md) | Outils et commandes de compilation (en anglais) |
 | 🧭 [Architecture](docs/dev/architecture.md) | Modules et flux de synchronisation (en anglais) |
 | 📚 [Index de la documentation](docs/index.md) | Tout le reste (en anglais) |
+
+## À venir
+
+1. 🎨 **Évolution visuelle** : une branche partie de `sandbox/design`, où le nouveau look est d’abord dessiné sur la maquette, puis porté dans l’appli.
+2. 🔄 **Service de mise à jour** : une branche où arrivent toutes les mises à jour de l’appli et de ses outils (bibliothèques, Kotlin/AGP/Gradle, SDK Android, JDK, actions CI, skills des agents), testées puis envoyées en un seul lot. Proposition : [docs/plan/UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md) (en anglais).
 
 ## Contribuer
 

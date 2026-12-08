@@ -7,7 +7,7 @@
 | Android Studio | Recent stable |
 | Gradle wrapper | 9.9.3 |
 | Android Gradle Plugin | 9.5.3 |
-| Kotlin | 2.4.21 |
+| Kotlin | 2.5.0 |
 | JDK (Gradle) | JBR 21 |
 | compileSdk / targetSdk | 37 / 37 (`:mobile` compileSdk 37.1) |
 
