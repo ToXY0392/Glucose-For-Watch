@@ -1,6 +1,6 @@
 # Automation backlog — Glucose For Watch
 
-> **Cross-cutting** tasks (bloc S) for docs, UI preview, CI, and GitHub Project.  
+> **Cross-cutting** tasks (bloc S) for docs, UI preview and CI.  
 > Android **Storybook** equivalent: `@Preview` + PNG export (XML phase) → **Showkase** (Compose v0.6 phase).
 
 ---
@@ -69,7 +69,6 @@ From [PROGRESS.md](PROGRESS.md):
 | Day | Action | Tool |
 |-----|--------|------|
 | Monday | DOC-BACKLOG + PROGRESS scoreboard | skill `glucose-for-watch-doc-backlog-sync` |
-| Monday | GitHub Project columns | skill `glucose-for-watch-github-project-sync` |
 | Monday | Doc drift check | skill `glucose-for-watch-doc-drift-checker` |
 | Each UI PR | export-app-preview / CI artifact | AUTO-1 ✅ · AUTO-2 ✅ |
 | Post-merge doc | Link check | AUTO-4 |
@@ -81,9 +80,6 @@ From [PROGRESS.md](PROGRESS.md):
 ```powershell
 # Doc backlog signals
 .\scripts\dev\sync_doc_backlog.ps1
-
-# Update Project #1 columns
-.\scripts\dev\update_github_project_board.ps1
 
 # Create AUTO issues (dry-run)
 .\scripts\dev\create_automation_issues.ps1 -DryRun

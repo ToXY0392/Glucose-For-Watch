@@ -44,8 +44,4 @@ sandbox/design ────────────────PR──┴─→
 7. Run `@glucose-for-watch-sandbox-guard` before editing; pass CI and `@glucose-for-watch-pr-gatekeeper` before merge.
 8. Delete short-lived branches after merge. Never delete or force-push the five permanent branches. A sandbox merged by PR may be deleted by GitHub's "delete head branch" setting: re-create it from `develop/integration` (`git push origin origin/develop/integration:refs/heads/sandbox/<name>`).
 
-## GitHub Project
-
-Single board: [Project #1](https://github.com/users/ToXY0392/projects/1) · ritual: `@glucose-for-watch-github-project-sync`
-
 See [GITHUB-SETUP.md](GITHUB-SETUP.md) · [AGENTS.md](../../AGENTS.md)

@@ -15,7 +15,7 @@ disable-model-invocation: true
 | [docs/plan/AUTOMATION-BACKLOG.md](../../../docs/plan/AUTOMATION-BACKLOG.md) | AUTO-* CI tasks — link only, don't merge tables |
 | `docs/qa/` | Evidence for P0/P1 completion |
 
-**Pair with:** `glucose-for-watch-github-project-sync` (Monday) · `glucose-for-watch-doc-drift-checker` (monthly)
+**Pair with:** `glucose-for-watch-doc-drift-checker` (monthly)
 
 ## Quick start
 
@@ -103,5 +103,4 @@ Write or update `.cursor/state/reports/doc-backlog-sync.md`:
 ## Weekly ritual (Monday, ~10 min)
 
 1. `@glucose-for-watch-doc-backlog-sync`
-2. `@glucose-for-watch-github-project-sync`
-3. Pick top **1** open P0, else **1** P1 for the week
+2. Pick top **1** open P0, else **1** P1 for the week

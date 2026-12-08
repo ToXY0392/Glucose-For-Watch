@@ -104,7 +104,6 @@ Use [references/pr-body-template.md](references/pr-body-template.md). Copy [PR-C
 
 ### 7. Post-open checklist
 
-- [ ] Move GitHub Project card → **In Review**
 - [ ] Labels: `bloc-*`, `sync-critical` / `hardware-qa` if applicable
 - [ ] CI green on `develop/integration` target
 - [ ] Request self-review with `glucose-for-watch-pr-gatekeeper` before merge
