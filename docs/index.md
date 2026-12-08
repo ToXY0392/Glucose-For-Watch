@@ -19,6 +19,7 @@ Hub for all project documentation. Repository entry: [README.md](../README.md).
 |----------|-------------|
 | [dev/setup.md](dev/setup.md) | Environment, build, QA scripts, dual IDE (WSL + Studio) |
 | [dev/architecture.md](dev/architecture.md) | Modules, sync flow, Data Layer contract |
+| [dev/vendor-references.md](dev/vendor-references.md) | Official Dexcom, Wear OS, Android and build documentation links |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | PR guidelines, sync tests, code style |
 | [plan/ACTION-PLAN.md](plan/ACTION-PLAN.md) | Historical implementation plan (v0.5 → v0.6) |
 | [plan/DIRECT-SENSOR-MIGRATION.md](plan/DIRECT-SENSOR-MIGRATION.md) | Audit and gated plan for direct G6/G7 collection with Share fallback |
