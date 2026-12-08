@@ -19,7 +19,7 @@ Scope reference: [.cursor/workspace-scopes/qa-hardware.scope.md](../../../.curso
 ## Forbidden (hard block)
 
 - Direct edits to `mobile/`, `wear/`, `feature/`, `core/`
-- If a session fails: document failure · open the fix on `sandbox/mobile-app` or a `fix/bloc-*` branch · re-run session
+- If a session fails: document failure · open the fix on a `fix/bloc-*` branch · re-run session
 
 ## PR strategy
 
