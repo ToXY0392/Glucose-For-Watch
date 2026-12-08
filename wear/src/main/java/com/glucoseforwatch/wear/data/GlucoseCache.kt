@@ -245,7 +245,7 @@ class GlucoseCache(context: Context) {
         )
     }
 
-    fun markRefreshPending(message: String = "Actualisation...") {
+    fun markRefreshPending(message: String = "") {
         prefs.edit()
             .putString(KEY_REFRESH_STATUS, GlucoseKeys.REFRESH_IN_PROGRESS)
             .putString(KEY_REFRESH_MESSAGE, message)
