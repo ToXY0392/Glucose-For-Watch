@@ -2,8 +2,8 @@
 
 | Field | Value |
 |-------|-------|
-| Upstream | [android/skills](https://github.com/android/skills/tree/7f7b21730a605d112ca9f79b6e40105ce7b670ee/testing/testing-setup) · `testing/testing-setup` |
-| Pinned commit | `7f7b21730a605d112ca9f79b6e40105ce7b670ee` |
+| Upstream | [android/skills](https://github.com/android/skills/tree/34c494c3338b336e14c8b7af7f64da7c119a7884/testing/testing-setup) · `testing/testing-setup` |
+| Pinned commit | `34c494c3338b336e14c8b7af7f64da7c119a7884` |
 | Licence | Apache-2.0 (file in this folder) |
 | Imported | 2026-11-26 · reviewed: SKILL.md read in full; references scanned |
 
