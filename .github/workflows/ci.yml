@@ -12,6 +12,8 @@ on:
       - main
       - develop/integration
   workflow_dispatch:
+  # Called by updates-sandbox.yml for pull requests into sandbox/updates.
+  workflow_call:
 
 # Read-only token: no job writes to the repository.
 permissions:

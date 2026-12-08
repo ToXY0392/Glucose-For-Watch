@@ -32,7 +32,7 @@ CI job **Verify agent skills** (`.github/workflows/ci.yml`) runs `--lint`, `--ch
 |--------------------------|-----------------------------------------------|
 | Guards, scopes, PR author/gatekeeper, repo hygiene, sync health, theme, Dependabot triage, third-party skills | Skills that hit the network, GitHub or ADB, or run long: dependency advisor, vendor/security watch, doc drift, doc backlog sync, GitHub project sync, maintenance run, USB handoff |
 
-**Scopes:** only `sandbox/design` and `sandbox/documentation` lock by branch. Every other scope applies by the paths a short-lived branch touches. `glucose-for-watch-sandbox-guard` routes.
+**Scopes:** only `sandbox/design`, `sandbox/documentation` and `sandbox/updates` lock by branch. Every other scope applies by the paths a short-lived branch touches. `glucose-for-watch-sandbox-guard` routes.
 
 **Hard constraint enforcement:** `installGlucoseForWatchDebug`, `adb install` and `adb uninstall` trigger a Claude Code confirmation prompt (PreToolUse hook). Cursor relies on the rule text.
 

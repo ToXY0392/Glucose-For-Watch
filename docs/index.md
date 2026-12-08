@@ -23,7 +23,7 @@ Hub for all project documentation. Repository entry: [README.md](../README.md).
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | PR guidelines, sync tests, code style |
 | [plan/ACTION-PLAN.md](plan/ACTION-PLAN.md) | Historical implementation plan (v0.5 → v0.6) |
 | [plan/DIRECT-SENSOR-MIGRATION.md](plan/DIRECT-SENSOR-MIGRATION.md) | Audit and gated plan for direct G6/G7 collection with Share fallback |
-| [plan/UPDATE-SERVICE.md](plan/UPDATE-SERVICE.md) | Proposal: one branch and weekly batch for every app and tool update |
+| [plan/UPDATE-SERVICE.md](plan/UPDATE-SERVICE.md) | Update service: `sandbox/updates`, weekly scan and batch for every app and tool update |
 | [plan/PROGRESS.md](plan/PROGRESS.md) | Block status and scoreboard |
 | [plan/STABILITY-GATES.md](plan/STABILITY-GATES.md) | Blocking release criteria |
 | [plan/PR-CHECKLIST.md](plan/PR-CHECKLIST.md) | Copy-paste PR checklist |
@@ -34,7 +34,7 @@ Hub for all project documentation. Repository entry: [README.md](../README.md).
 | [plan/AUTOMATION-BACKLOG.md](plan/AUTOMATION-BACKLOG.md) | Doc/CI automation backlog (Showkase, previews) |
 | [plan/DOC-BACKLOG.md](plan/DOC-BACKLOG.md) | Documentation backlog (living checklist · `@glucose-for-watch-doc-backlog-sync`) |
 | [plan/DOCS-BRANCH.md](plan/DOCS-BRANCH.md) | Retired docs-only branch model (historical note) |
-| [plan/WORKSPACE.md](plan/WORKSPACE.md) | Branch model: `main`, `develop/integration`, `sandbox/design`, `sandbox/documentation` · flow · scopes |
+| [plan/WORKSPACE.md](plan/WORKSPACE.md) | Branch model: `main`, `develop/integration`, `sandbox/design`, `sandbox/documentation`, `sandbox/updates` · flow · scopes |
 | [plan/SKILLS-PLAN.md](plan/SKILLS-PLAN.md) | Agent skills layout (`.claude/skills` + Cursor mirror), invocation policy, optimisation log |
 
 ## Design
