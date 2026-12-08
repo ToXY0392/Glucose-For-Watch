@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Intro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Outfit:wght@500;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+.ix-it{position:relative;isolation:isolate;overflow:hidden;width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 24px 40px;font-family:Roboto,system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.ix-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--grad);background-size:100% 125%}
+.ix-blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.6}.ix-b1{background:var(--h1);top:-140px;left:-150px}.ix-b2{background:var(--h2);bottom:-150px;right:-160px}
+.ix-ms{font-family:'Material Symbols Rounded';font-weight:400;line-height:1;white-space:nowrap;font-feature-settings:'liga'}
+.ix-tile{transform-origin:center;filter:drop-shadow(0 14px 26px var(--sh))}
+.ix-wm{font:600 32px/38px Outfit,Roboto,system-ui,sans-serif;letter-spacing:-.8px;color:var(--ink);white-space:nowrap}
+.ix-wm i{font-style:normal;font-weight:500;background:linear-gradient(90deg,var(--wa),var(--wb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ix-tag{margin:-18px 0 0;font-size:16px;line-height:24px;color:var(--ink2)}
+.ix-bar{position:absolute;left:50%;bottom:64px;width:120px;height:4px;margin-left:-60px;border-radius:2px;background:var(--line);overflow:hidden}
+.ix-bar span{display:block;height:100%;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--wa),var(--wb));transform-origin:left}
+.ix-replay{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:24px;border:1.5px solid var(--mint);background:var(--gls);color:var(--btn);font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 12px var(--halo),0 4px 12px var(--sh)}
+/* séquence unique à l'ouverture, une animation par élément ; r0/r1 = mêmes clés, pour « Rejouer » */
+.ix-r0{--k1:ixtl0;--k2:ixdr0;--k3:ixup0;--k4:ixbr0}.ix-r1{--k1:ixtl1;--k2:ixdr1;--k3:ixup1;--k4:ixbr1}
+.ix-tile{animation:var(--k1) .7s cubic-bezier(.34,1.56,.64,1) .15s backwards}
+.ix-g{stroke-dasharray:100;stroke-dashoffset:100;animation:var(--k2) 1.2s cubic-bezier(.6,0,.2,1) .55s forwards}
+.ix-wm{animation:var(--k3) .6s cubic-bezier(.2,.9,.25,1) 1.45s backwards}
+.ix-tag{animation:var(--k3) .6s cubic-bezier(.2,.9,.25,1) 1.65s backwards}
+.ix-bar{animation:var(--k3) .4s ease 1.9s backwards}.ix-bar span{animation:var(--k4) 1.4s cubic-bezier(.4,0,.2,1) 2s backwards}
+@keyframes ixtl0{from{opacity:0;transform:scale(.55)}}@keyframes ixtl1{from{opacity:0;transform:scale(.55)}}
+@keyframes ixdr0{to{stroke-dashoffset:0}}@keyframes ixdr1{to{stroke-dashoffset:0}}
+@keyframes ixup0{from{opacity:0;transform:translateY(14px)}}@keyframes ixup1{from{opacity:0;transform:translateY(14px)}}
+@keyframes ixbr0{from{transform:scaleX(0)}}@keyframes ixbr1{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion: reduce){.ix-tile,.ix-wm,.ix-tag,.ix-bar,.ix-bar span{animation:none}.ix-g{animation:none;stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; --grad: {{t.grad}}; --h1: {{t.h1}}; --h2: {{t.h2}}; --ink: {{t.ink}}; --ink2: {{t.ink2}}; --wa: {{t.wa}}; --wb: {{t.wb}}; --sh: {{t.sh}}; --line: {{t.line}}; --surf: {{t.surf}}; --edge: {{t.edge}}; --btn: {{t.btn}}; --mint: {{t.mint}}; --halo: {{t.halo}}; --gls: {{t.gls}}">
+  <a href="Bienvenue.dc.html" class="ix-it {{run}}" aria-label="Glucose For Watch, toucher pour commencer">
+    <div class="ix-bg" aria-hidden="true"><div class="ix-blob ix-b1"></div><div class="ix-blob ix-b2"></div></div>
+    <svg class="ix-tile" width="132" height="132" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><linearGradient id="{{gid}}" gradientUnits="userSpaceOnUse" x1="26" y1="74" x2="74" y2="26"><stop offset="0" stop-color="{{t.ga}}"/><stop offset="1" stop-color="{{t.gb}}"/></linearGradient><linearGradient id="{{eid}}" gradientUnits="userSpaceOnUse" x1="2" y1="98" x2="98" y2="2"><stop offset="0" stop-color="{{t.ga}}"/><stop offset="1" stop-color="{{t.gb}}"/></linearGradient></defs>
+      <rect x="2" y="2" width="96" height="96" rx="26" fill="{{t.tile}}"/>
+      <rect x="3.5" y="3.5" width="93" height="93" rx="24.5" fill="none" stroke="{{eurl}}" stroke-width="3"/>
+      <path class="ix-g" pathLength="100" d="M67 33 A24 24 0 1 0 74 50 L57 50" fill="none" stroke="{{gurl}}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="ix-wm">Glucose <i>For Watch</i></span>
+    <p class="ix-tag">Votre glycémie sur votre montre</p>
+    <div class="ix-bar" aria-hidden="true"><span></span></div>
+  </a>
+  <button type="button" class="ix-replay ix-ms" aria-label="Rejouer l’animation" onClick="{{replay}}">replay</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["clair","sombre"],"default":"clair"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const n = (this.state || {}).n || 0;
+    const dark = (this.props.theme || "clair") === "sombre";
+    const t = dark ? {
+      grad: "linear-gradient(180deg,#121412 0%,#121412 100%)",
+      h1: "radial-gradient(circle,#3A8F3F 0%,rgba(58,143,63,0) 70%)",
+      h2: "radial-gradient(circle,#9C7A00 0%,rgba(156,122,0,0) 70%)",
+      ink: "#E6E1E5", ink2: "#CAC4D0", wa: "#7FD08F", wb: "#F2D35B", btn: "#FFFFFF", mint: "#FFFFFF", halo: "rgba(255,255,255,0.12)", gls: "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))",
+      ga: "#5BB974", gb: "#F2D35B", tile: "#1D1B20", tileEdge: "rgba(255,255,255,0.14)",
+      sh: "rgba(0,0,0,0.45)", line: "rgba(230,225,229,0.18)", surf: "rgba(255,255,255,0.10)", edge: "rgba(255,255,255,0.16)"
+    } : {
+      grad: "linear-gradient(180deg,#A6D9A0 0%,#B9E0AE 18%,#DDF0D2 34%,#FBFBF2 48%,#FFF8DC 56%,#FFF0A8 70%,#FFEB8C 86%,#FFE57A 100%)",
+      h1: "radial-gradient(circle,#8FCF86 0%,rgba(143,207,134,0) 70%)",
+      h2: "radial-gradient(circle,#FFE066 0%,rgba(255,224,102,0) 70%)",
+      ink: "#1D1B20", ink2: "#49454F", wa: "#1E8E3E", wb: "#A68B00", btn: "#45494E", mint: "#FFFFFF", halo: "rgba(255,255,255,0.4)", gls: "rgba(255,255,255,0.92)",
+      ga: "#34A853", gb: "#B39E00", tile: "#FFFFFF", tileEdge: "rgba(29,27,32,0.08)",
+      sh: "rgba(29,27,32,0.15)", line: "rgba(29,27,32,0.12)", surf: "rgba(255,255,255,0.92)", edge: "rgba(255,255,255,0.9)"
+    };
+    if (!this.gid) this.gid = "intro-g-" + Math.random().toString(36).slice(2, 9);
+    return { t: t, gid: this.gid, gurl: "url(#" + this.gid + ")", eid: this.gid + "-e", eurl: "url(#" + this.gid + "-e)", run: "ix-r" + (n % 2), replay: () => this.setState({ n: n + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

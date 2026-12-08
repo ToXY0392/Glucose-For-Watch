@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mode sombre · tous les écrans</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+.gal-item{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:#E6E1E5;font:400 14px/20px Roboto,system-ui,sans-serif;text-align:left;cursor:pointer}
+.gal-item:hover{background:rgba(255,255,255,0.08)}
+.gal-item:focus-visible,.gal-btn:focus-visible{outline:2px solid #E6E1E5;outline-offset:2px}
+.gal-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.10);color:#E6E1E5;font:500 14px/20px Roboto,system-ui,sans-serif;cursor:pointer}
+.gal-list{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.9,.25,1)}
+.gal-list.open{grid-template-rows:1fr}
+.gal-chev{transition:transform .3s ease}
+.gal-chev.open{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.gal-list,.gal-chev{transition:none}}
+</style>
+</helmet>
+<div style="width: 760px; height: 844px; box-sizing: border-box; display: flex; gap: 24px; background: #121412; font-family: Roboto, system-ui, sans-serif; color: #E6E1E5">
+  <div style="width: 390px; height: 844px; flex-shrink: 0; position: relative; overflow: hidden">
+      <sc-if value="{{show0}}" hint-placeholder-val="{{ true }}"><dc-import name="Main" variant="receiving" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show1}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" variant="pending" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show2}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" variant="watchOffline" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show3}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" variant="searching" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show4}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" variant="found" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show5}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" variant="sensorLost" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show6}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" variant="shareRelay" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show7}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" variant="bluetoothOff" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show8}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" variant="permission" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show9}}" hint-placeholder-val="{{ false }}"><dc-import name="Reglages" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show10}}" hint-placeholder-val="{{ false }}"><dc-import name="Intro" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show11}}" hint-placeholder-val="{{ false }}"><dc-import name="Bienvenue" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show12}}" hint-placeholder-val="{{ false }}"><dc-import name="Montre-choisir" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show13}}" hint-placeholder-val="{{ false }}"><dc-import name="Montre-preparer" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show14}}" hint-placeholder-val="{{ false }}"><dc-import name="Montre-associer" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show15}}" hint-placeholder-val="{{ false }}"><dc-import name="Montre-config" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show16}}" hint-placeholder-val="{{ false }}"><dc-import name="Onboarding-montre" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show17}}" hint-placeholder-val="{{ false }}"><dc-import name="Autorisation" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show18}}" hint-placeholder-val="{{ false }}"><dc-import name="Recherche" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show19}}" hint-placeholder-val="{{ false }}"><dc-import name="Capteur-trouve" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show20}}" hint-placeholder-val="{{ false }}"><dc-import name="Arriere-plan" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show21}}" hint-placeholder-val="{{ false }}"><dc-import name="Dexcom-share" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show22}}" hint-placeholder-val="{{ false }}"><dc-import name="A-propos" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show23}}" hint-placeholder-val="{{ false }}"><dc-import name="Doc-avertissement" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show24}}" hint-placeholder-val="{{ false }}"><dc-import name="Doc-notice" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show25}}" hint-placeholder-val="{{ false }}"><dc-import name="Doc-conditions" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show26}}" hint-placeholder-val="{{ false }}"><dc-import name="Doc-confidentialite" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{show27}}" hint-placeholder-val="{{ false }}"><dc-import name="Licences" theme="sombre" hint-size="390px,844px"></dc-import></sc-if>
+  </div>
+  <aside aria-label="Mode sombre : écrans" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 24px 0">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 400">Mode sombre</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #CAC4D0">{{current}} · {{position}}</p>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button type="button" class="gal-btn" aria-label="Écran précédent" onClick="{{prev}}" style="width: 44px; padding: 0"><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 22px">chevron_left</span></button>
+      <button type="button" class="gal-btn" aria-label="Écran suivant" onClick="{{next}}" style="width: 44px; padding: 0"><span aria-hidden="true" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 22px">chevron_right</span></button>
+      <button type="button" class="gal-btn" aria-expanded="{{listOpenAttr}}" onClick="{{toggleList}}" style="flex: 1">Tous les écrans (28)<span aria-hidden="true" class="{{chevClass}}" style="font-family: 'Material Symbols Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; font-size: 22px">expand_more</span></button>
+    </div>
+    <div class="{{listClass}}">
+      <div style="min-height: 0; overflow: hidden"><div style="max-height: 620px; overflow-y: auto; box-sizing: border-box; border-radius: 16px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 8px">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="25">
+          <sc-if value="{{it.head}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 10px 10px 4px; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: #CAC4D0">{{it.g}}</p></sc-if>
+          <button type="button" class="gal-item" aria-current="{{it.cur}}" onClick="{{it.pick}}" style="background: {{it.bg}}">{{it.t}}</button>
+        </sc-for>
+      </div></div>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":844}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { const v = parseInt(window.localStorage.getItem("gfw-gal-sombre-27"), 10); if (!isNaN(v)) this.setState({ idx: v }); } catch (e) {}
+  }
+  setIdx(i) {
+    this.setState({ idx: i });
+    try { window.localStorage.setItem("gfw-gal-sombre-27", String(i)); } catch (e) {}
+  }
+  renderVals() {
+    const st = this.state || {};
+    const data = [{"g": "Accueil", "t": "Accueil · tout fonctionne"}, {"g": "Accueil", "t": "Accueil · envoi en attente"}, {"g": "Accueil", "t": "Accueil · montre non connectée"}, {"g": "Accueil", "t": "Accueil · recherche du capteur"}, {"g": "Accueil", "t": "Accueil · capteur trouvé, en attente"}, {"g": "Accueil", "t": "Accueil · capteur hors de portée"}, {"g": "Accueil", "t": "Accueil · relais Dexcom Share"}, {"g": "Accueil", "t": "Accueil · Bluetooth désactivé"}, {"g": "Accueil", "t": "Accueil · autorisation manquante"}, {"g": "Accueil", "t": "Réglages"}, {"g": "Premier lancement", "t": "0 · Intro"}, {"g": "Premier lancement", "t": "1 · Bienvenue"}, {"g": "Premier lancement", "t": "2 · Choisir ma montre"}, {"g": "Premier lancement", "t": "3 · Configurer · préparer"}, {"g": "Premier lancement", "t": "4 · Configurer · lire le code"}, {"g": "Premier lancement", "t": "5 · Configuration de la montre…"}, {"g": "Premier lancement", "t": "6 · Montre installée"}, {"g": "Premier lancement", "t": "7 · Autorisation Bluetooth"}, {"g": "Premier lancement", "t": "8 · Recherche du capteur"}, {"g": "Premier lancement", "t": "9 · Capteur trouvé"}, {"g": "Premier lancement", "t": "10 · Envoi en arrière-plan"}, {"g": "Premier lancement", "t": "11 · Dexcom Share (facultatif)"}, {"g": "À propos", "t": "Page À propos"}, {"g": "À propos", "t": "Avertissement médical"}, {"g": "À propos", "t": "Notice d’utilisation"}, {"g": "À propos", "t": "Conditions d’utilisation"}, {"g": "À propos", "t": "Politique de confidentialité"}, {"g": "À propos", "t": "Licences open source"}];
+    const n = data.length;
+    const START = 27;
+    const idx = Math.max(0, Math.min(n - 1, st.idx ?? START));
+    const open = !!st.open;
+    const vals = {
+      current: data[idx].t,
+      position: (idx + 1) + " / " + n,
+      prev: () => this.setIdx((idx - 1 + n) % n),
+      next: () => this.setIdx((idx + 1) % n),
+      toggleList: () => this.setState({ open: !open }),
+      listOpenAttr: open ? "true" : "false",
+      listClass: open ? "gal-list open" : "gal-list",
+      chevClass: open ? "gal-chev open" : "gal-chev",
+      items: data.map((d, i) => ({
+        g: d.g,
+        t: d.t,
+        head: i === 0 || data[i - 1].g !== d.g,
+        cur: i === idx ? "true" : "false",
+        bg: i === idx ? "rgba(255,255,255,0.20)" : "transparent",
+        pick: () => this.setIdx(i)
+      }))
+    };
+    for (let i = 0; i < n; i++) vals["show" + i] = i === idx;
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
