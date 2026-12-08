@@ -2,6 +2,8 @@
 
     <uses-feature android:name="android.hardware.type.watch" />
 
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:name="com.glucoseforwatch.wear.GlucoseForWatchWearApplication"
         android:allowBackup="false"
