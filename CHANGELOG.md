@@ -19,6 +19,10 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Bienvenue : conditions et politique de confidentialité lues en plein écran jusqu'au bout avant de les accepter.
 - Animations sobres sur l'accueil, le tiroir et le premier lancement (entrées en vague, anneaux synchronisés autour des pastilles, grand validé vert).
 
+### Dépendances
+
+- Lot 2026-W50 (service de mise à jour) : six skills d’agent android/skills mis à jour (`34c494c`).
+
 ### Modifié
 
 - Le téléphone et la montre utilisent une source commune pour le nom et le code de version dans `gradle.properties`.
