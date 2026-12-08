@@ -1,13 +1,13 @@
 ---
 name: glucose-for-watch-mobile-app-scope
-description: Path scope for phone app work in Glucose For Watch: mobile/ only, shared modules read-only, wear forbidden. Use when on sandbox/mobile-app, or when a change on any branch touches mobile/ only.
+description: Path scope for phone app work in Glucose For Watch: mobile/ only, shared modules read-only, wear forbidden. Use when a change on any branch touches mobile/ only.
 ---
 
 # Glucose For Watch Mobile App Scope
 
 ## Branch
 
-Long-lived: **`sandbox/mobile-app`**. Also applies on a short-lived branch whose changes touch `mobile/` only.
+Path scope: applies on a short-lived branch (`feat/`, `fix/`, …) whose changes touch `mobile/` only. `sandbox/mobile-app` was retired on 2026-12-08 — do not recreate it without an explicit decision.
 
 Scope reference: [.cursor/workspace-scopes/mobile-app.scope.md](../../../.cursor/workspace-scopes/mobile-app.scope.md)
 
@@ -27,7 +27,7 @@ Scope reference: [.cursor/workspace-scopes/mobile-app.scope.md](../../../.cursor
 
 ## Cross-boundary (B.4, sync)
 
-If `feature/sync/**` must change → stop · use `feat/bloc-b-*` or `workspace/sync-platform` (Phase B).
+If `feature/sync/**` must change → stop · use a `feat/bloc-*` branch with `glucose-for-watch-sync-platform-scope`.
 
 ## Verify
 

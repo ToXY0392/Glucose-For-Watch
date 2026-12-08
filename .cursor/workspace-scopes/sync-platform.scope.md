@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Branch** | `sandbox/sync-platform` |
+| **Branch** | short-lived `feat/bloc-*` / `fix/bloc-*` (no permanent sandbox) |
 | **Status** | active (sync-critical) |
 | **Skill** | `glucose-for-watch-sync-platform-scope` |
 
@@ -14,7 +14,7 @@
 
 ## Read-only
 
-- `mobile/**/sync/**`, `wear/**` — UI fixes on `sandbox/mobile-app` or `sandbox/wear-app`
+- `mobile/**/sync/**`, `wear/**` — UI fixes on a separate `feat/bloc-*` or `fix/bloc-*` branch
 
 ## Forbidden
 

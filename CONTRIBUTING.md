@@ -20,21 +20,18 @@ Dual IDE (WSL + Studio): [dev/setup.md#dual-ide-cursor--android-studio](docs/dev
 
 ## Workspace sandboxes
 
-Long-lived branches for parallel work — see **[docs/plan/WORKSPACE.md](docs/plan/WORKSPACE.md)**.
+Permanent branches and flow — see **[docs/plan/WORKSPACE.md](docs/plan/WORKSPACE.md)**.
 
 | Branch | Use for |
 |--------|---------|
-| `sandbox/qa-hardware` | Hardware QA, `docs/qa/`, `scripts/qa/` |
-| `sandbox/mobile-app` | `mobile/` module only |
-| `sandbox/wear-app` | `wear/` module only |
+| `sandbox/design` | Mockup (`design/`) and design rules (`docs/design/`) |
+| `sandbox/documentation` | All other documentation and agent configuration |
 
-1. Checkout the sandbox branch
+1. Code goes on a short-lived `{feat|fix|chore|docs|test|qa}/bloc-*` branch from `develop/integration`, with its doc update
 2. Use `@glucose-for-watch-sandbox-guard` at session start
-3. Rebase weekly: `git fetch && git rebase origin/develop/integration`
-4. Open PR to **`develop/integration`** (never direct to `main`)
-5. CI must pass · copy [PR-CHECKLIST.md](docs/plan/PR-CHECKLIST.md)
-
-Short-lived `{feat|fix|docs}/bloc-*` branches remain the default for single-bloc PRs from `develop/integration`.
+3. Open PR to **`develop/integration`** (never direct to `main`)
+4. CI must pass · copy [PR-CHECKLIST.md](docs/plan/PR-CHECKLIST.md)
+5. After the merge, the sandboxes are brought up to date from `develop/integration` (merge, never rebase)
 
 ### Pre-commit secrets hook (optional)
 

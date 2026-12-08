@@ -2,8 +2,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Branch** | `sandbox/mobile-app` |
-| **Status** | **ACTIVE** (post v0.6.0) |
+| **Branch** | short-lived `feat/bloc-*` / `fix/bloc-*` (`sandbox/mobile-app` retired 2026-12-08) |
+| **Status** | path scope |
 | **Skill** | `glucose-for-watch-mobile-app-scope` |
 
 ## Allowed paths

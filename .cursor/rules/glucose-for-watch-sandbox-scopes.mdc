@@ -13,6 +13,6 @@ Before editing files on any branch (branch lock on `sandbox/*`, path-based scope
 4. Before commit: `glucose-for-watch-repo-hygiene` (no secrets, no `local.properties`, no real glucose in docs/qa)
 5. PR to `develop/integration`: CI green + `glucose-for-watch-pr-gatekeeper`
 
-Post v0.6.0: **`sandbox/mobile-app`** and **`sandbox/documentation`** primary; rebase sandboxes weekly on `develop/integration`.
+Permanent sandboxes: **`sandbox/design`** and **`sandbox/documentation`**; bring them up to date after each merge into `develop/integration` (merge, never rebase or force-push).
 
 See [docs/plan/WORKSPACE.md](../../docs/plan/WORKSPACE.md).

@@ -31,9 +31,9 @@
 GitHub Repo (Glucose For Watch)
 ├── Branches
 │   ├── main                    ← tagged releases
-│   ├── develop/integration     ← daily integration and CI
-│   ├── sandbox/mobile-app      ← long-lived mobile lane
-│   ├── sandbox/documentation  ← long-lived documentation lane
+│   ├── develop/integration     ← hub: daily integration and CI
+│   ├── sandbox/design          ← permanent design lane (mockup + docs/design)
+│   ├── sandbox/documentation   ← permanent documentation lane
 │   └── {feat|fix|docs|qa}/bloc-* ← short-lived work branches
 ├── Issues                ← 1 issue = 1 atomic task (X.5a, C.7…)
 ├── Pull Requests         ← 1 PR = 1 block or measurable sub-goal
@@ -115,12 +115,12 @@ git rm --cached .android-user-home/debug.keystore.lock .tmp-protolayout-classes.
 |---------|------|------|------------|
 | `main` | protected | Tagged releases | — |
 | `develop/integration` | protected | Daily integration · CI | `main` (post-gate) |
-| `sandbox/mobile-app` | long-lived | Phone app (`mobile/`) | `develop/integration` |
-| `sandbox/documentation` | long-lived | Plans, guides, agent rules | `develop/integration` |
+| `sandbox/design` | permanent | Mockup (`design/`), design rules (`docs/design/`) | `develop/integration` |
+| `sandbox/documentation` | permanent | Plans, guides, agent rules | `develop/integration` |
 | `{type}/bloc-{id}-{slug}` | short-lived | Single-goal PR from integration | `develop/integration` |
 | `dependabot/*` | automated, temporary | Dependency update PRs | PR target |
 
-Wear, sync, UI/UX, and QA scopes are maintained as guides, not permanent branches. See [WORKSPACE.md](WORKSPACE.md) for scope routing and branch workflow.
+Mobile, wear, sync and QA scopes are maintained as guides, not permanent branches. See [WORKSPACE.md](WORKSPACE.md) for scope routing and branch workflow.
 
 **Allowed short-lived types:** `feat` · `fix` · `docs` · `test` · `chore` · `qa`. Use `feat/`, not the legacy `feature/` prefix.
 
@@ -148,10 +148,11 @@ The migration from `rebuild` is complete. `develop/integration` is the current i
 | Branch kind | Lifecycle |
 |----------------|----------|
 | `main`, `develop/integration` | Protected; changes only through pull requests and required CI |
-| `sandbox/mobile-app`, `sandbox/documentation` | Long-lived; keep aligned with `develop/integration` |
+| `sandbox/design`, `sandbox/documentation` | Permanent; brought up to date after each merge into `develop/integration` |
+| `release/…` | Short-lived; `develop/integration` → `main`, delete after merge |
 | `{type}/bloc-*` | Short-lived; delete after merge |
 | `dependabot/*` | Keep while its PR is open; delete after merge or closure |
-| Other scopes (Wear, sync, UI/UX, QA) | Use a short-lived branch when work is scheduled; no permanent sandbox |
+| Other scopes (mobile, wear, sync, QA) | Use a short-lived branch when work is scheduled; no permanent sandbox |
 
 ### 3.3.1 Workspace security
 

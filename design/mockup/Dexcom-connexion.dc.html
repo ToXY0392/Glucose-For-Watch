@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Connexion Dexcom Share</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+.gfw-root{transition:color .3s ease}
+.gfw-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--gfw-grad);background-size:100% 125%}.gfw-blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.6}.gfw-b1{background:var(--gfw-halo1);top:-140px;left:-150px}.gfw-b2{background:var(--gfw-halo2);bottom:-150px;right:-160px}
+.gfw-hd{animation:gfw-hd-in .55s cubic-bezier(.2,.9,.25,1) backwards}@keyframes gfw-hd-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.gfw-rise{animation:gfw-rise .55s cubic-bezier(.2,.9,.25,1) var(--k,0s) backwards}@keyframes gfw-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gfw-press{transition:transform .2s cubic-bezier(.2,.9,.25,1),box-shadow .2s ease}.gfw-press:hover{transform:translateY(-2px);box-shadow:0 8px 18px var(--gfw-sh15)}.gfw-press:active{transform:scale(.94);transition-duration:.08s}
+.ms{font-family:'Material Symbols Rounded';font-weight:400;line-height:1;white-space:nowrap;font-feature-settings:'liga'}
+.dx-card{align-self:stretch;text-align:left;border-radius:16px;background:var(--gfw-surf);border:1.5px solid var(--gfw-mint);box-shadow:0 0 12px var(--gfw-haloc),0 8px 24px var(--gfw-sh08);display:flex;flex-direction:column}
+.dx-field{display:flex;align-items:center;gap:8px;padding:6px 16px;min-height:56px;box-sizing:border-box}
+.dx-field+.dx-field{border-top:1px solid var(--gfw-line08)}
+.dx-lab{display:block;font-size:12px;line-height:16px;font-weight:500;color:var(--gfw-ink2)}
+.dx-in{display:block;width:100%;border:0;padding:2px 0 0;margin:0;background:transparent;color:var(--gfw-ink);font:400 16px/24px Roboto,system-ui,sans-serif;outline:none}
+.dx-in::placeholder{color:var(--gfw-ink2);opacity:.6}
+.dx-field:focus-within .dx-lab{color:var(--gfw-btn)}
+.dx-eye{width:40px;height:40px;margin-right:-8px;border:0;border-radius:20px;background:transparent;color:var(--gfw-btn);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px}
+.dx-seg{display:flex;gap:6px;padding:4px;border-radius:20px;background:var(--gfw-line08)}
+.dx-seg button{min-width:72px;min-height:32px;padding:0 12px;border-radius:16px;border:0;background:transparent;color:var(--gfw-ink2);font:500 14px/20px Roboto,system-ui,sans-serif;cursor:pointer;transition:background .2s ease,color .2s ease}
+.dx-seg button[aria-pressed="true"]{background:var(--gfw-glsurf);color:var(--gfw-btn);box-shadow:0 1px 3px var(--gfw-sh10)}
+.dx-check{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;cursor:pointer;font-size:15px;line-height:22px;color:var(--gfw-ink)}
+.dx-check+.dx-check{border-top:1px solid var(--gfw-line08)}
+.dx-box{width:22px;height:22px;flex-shrink:0;margin-top:0;box-sizing:border-box;border-radius:6px;border:2px solid var(--gfw-btn);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gfw-onbtn);transition:background .2s ease}
+.dx-box.on{background:var(--gfw-btn)}
+.dx-link{color:var(--gfw-btn);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.dx-go{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:var(--gfw-glsurf);color:var(--gfw-btn);border:1.5px solid var(--gfw-mint);box-shadow:0 0 12px var(--gfw-haloc),0 4px 12px var(--gfw-sh08);font:500 14px/20px Roboto,system-ui,sans-serif;letter-spacing:.1px;cursor:pointer;width:100%}
+.dx-go.off{opacity:.45;cursor:default;pointer-events:none}
+.dx-eye:focus-visible,.dx-seg button:focus-visible,.dx-check:focus-visible,.dx-go:focus-visible{outline:2px solid var(--gfw-ink);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.gfw-hd,.gfw-rise{animation:none!important}.gfw-press,.dx-seg button,.dx-box{transition:none}}
+</style>
+</helmet>
+<div class="gfw-root" style="--gfw-grad: {{t_grad}}; --gfw-halo1: {{t_halo1}}; --gfw-halo2: {{t_halo2}}; --gfw-surf: {{t_surf}}; --gfw-edge90: {{t_edge90}}; --gfw-line08: {{t_line08}}; --gfw-sh08: {{t_sh08}}; --gfw-sh10: {{t_sh10}}; --gfw-sh15: {{t_sh15}}; --gfw-ink: {{t_ink}}; --gfw-ink2: {{t_ink2}}; --gfw-mint: {{t_mint}}; --gfw-haloc: {{t_haloc}}; --gfw-btn: {{t_btn}}; --gfw-onbtn: {{t_onbtn}}; --gfw-glsurf: {{t_glsurf}}; width: 390px; height: 844px; box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; font-family: Roboto, system-ui, sans-serif; color: var(--gfw-ink); display: flex; flex-direction: column">
+  <div class="gfw-bg" aria-hidden="true"><div class="gfw-blob gfw-b1"></div><div class="gfw-blob gfw-b2"></div></div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 12px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+      <span class="gfw-hd" style="font-size: 14px; line-height: 20px; color: var(--gfw-ink2)">Dexcom Share</span>
+      <h1 class="gfw-rise" style="--k: .1s; margin: 0; font-size: 32px; line-height: 40px; font-weight: 400">Connexion</h1>
+      <p class="gfw-rise" style="--k: .16s; margin: 0; font-size: 16px; line-height: 24px; color: var(--gfw-ink2)">Utilisez vos identifiants Dexcom pour vous connecter.</p>
+    </div>
+    <div class="dx-card gfw-rise" style="--k: .24s">
+      <label class="dx-field"><span style="flex: 1"><span class="dx-lab">Identifiant</span><input class="dx-in" type="email" autocomplete="username" placeholder="nom@exemple.fr"></span></label>
+      <div class="dx-field"><label style="flex: 1"><span class="dx-lab">Mot de passe</span><input class="dx-in" type="{{pwType}}" autocomplete="current-password"></label><button type="button" class="dx-eye ms" aria-label="{{pwLabel}}" onClick="{{togglePw}}">{{pwIcon}}</button></div>
+      <div class="dx-field"><span style="flex: 1" class="dx-lab" id="dx-region">Région</span><span class="dx-seg" role="group" aria-labelledby="dx-region"><button type="button" aria-pressed="{{euOn}}" onClick="{{pickEu}}">Europe</button><button type="button" aria-pressed="{{usOn}}" onClick="{{pickUs}}">US</button></span></div>
+    </div>
+    <p class="gfw-rise" style="--k: .3s; margin: -4px 0 0; display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; color: var(--gfw-ink2)"><span aria-hidden="true" class="ms" style="font-size: 18px; color: var(--gfw-btn)">lock</span>Identifiants chiffrés sur ce téléphone.</p>
+    <div class="dx-card gfw-rise" style="--k: .36s">
+      <p style="margin: 0; padding: 12px 16px 4px; font-size: 14px; line-height: 20px; color: var(--gfw-ink2)">Lire les <span class="dx-link">CGU</span>, la <span class="dx-link">Politique de confidentialité</span> et l’<span class="dx-link">Avertissement médical</span>.</p>
+      <p style="margin: 0; padding: 2px 16px 6px; font-size: 12px; line-height: 16px; color: var(--gfw-ink2)">Vos identifiants Dexcom peuvent être stockés localement sur cet appareil afin de permettre le fonctionnement de l’application.</p>
+      <div class="dx-check" role="checkbox" tabindex="0" aria-checked="{{cguOn}}" onClick="{{toggleCgu}}"><span aria-hidden="true" class="{{cguCls}}"><span class="ms" style="font-size: 18px">{{cguIc}}</span></span><span>J’accepte les CGU et la Politique de confidentialité.</span></div>
+      <div class="dx-check" role="checkbox" tabindex="0" aria-checked="{{medOn}}" onClick="{{toggleMed}}"><span aria-hidden="true" class="{{medCls}}"><span class="ms" style="font-size: 18px">{{medIc}}</span></span><span>Je reconnais l’avertissement médical et je comprends que l’application ne remplace ni un dispositif médical ni un avis médical.</span></div>
+    </div>
+    <button type="button" class="{{goCls}}" aria-disabled="{{goAria}}" style="--k: .44s; flex-shrink: 0">Se connecter</button>
+  </div>
+  <div style="display: flex; justify-content: center; padding: 4px 0 12px; flex-shrink: 0">
+    <a href="Dexcom-share.dc.html" aria-label="Retour" class="gfw-press gfw-rise" style="--k: .5s; width: 48px; height: 48px; border-radius: 24px; background: var(--gfw-glsurf); border: 1px solid var(--gfw-edge90); box-sizing: border-box; box-shadow: 0 4px 12px var(--gfw-sh08); display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); text-decoration: none; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 24px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">arrow_back</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["clair","sombre","telephone"],"default":"clair"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const theme = st.theme || this.props.theme || "clair";
+    const phoneDark = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = theme === "sombre" || (theme === "telephone" && phoneDark);
+    const T = dark ? {"grad": "linear-gradient(180deg,#121412 0%,#121412 100%)", "halo1": "radial-gradient(circle,#3A8F3F 0%,rgba(58,143,63,0) 70%)", "halo2": "radial-gradient(circle,#9C7A00 0%,rgba(156,122,0,0) 70%)", "surf": "rgba(255,255,255,0.07)", "edge90": "rgba(255,255,255,0.16)", "line08": "rgba(230,225,229,0.10)", "sh08": "rgba(0,0,0,0.35)", "sh10": "rgba(0,0,0,0.40)", "sh15": "rgba(0,0,0,0.45)", "ink": "#E6E1E5", "ink2": "#CAC4D0", "mint": "#FFFFFF", "haloc": "rgba(255,255,255,0.12)", "btn": "#FFFFFF", "onbtn": "#45494E"} : {"grad": "linear-gradient(180deg,#A6D9A0 0%,#B9E0AE 18%,#DDF0D2 34%,#FBFBF2 48%,#FFF8DC 56%,#FFF0A8 70%,#FFEB8C 86%,#FFE57A 100%)", "halo1": "radial-gradient(circle,#8FCF86 0%,rgba(143,207,134,0) 70%)", "halo2": "radial-gradient(circle,#FFE066 0%,rgba(255,224,102,0) 70%)", "surf": "rgba(255,255,255,0.92)", "edge90": "rgba(255,255,255,0.9)", "line08": "rgba(29,27,32,0.08)", "sh08": "rgba(29,27,32,0.08)", "sh10": "rgba(29,27,32,0.10)", "sh15": "rgba(29,27,32,0.15)", "ink": "#1D1B20", "ink2": "#49454F", "mint": "#FFFFFF", "haloc": "rgba(255,255,255,0.4)", "btn": "#45494E", "onbtn": "#FFFFFF"};
+    const pw = !!st.pw, us = !!st.us, cgu = !!st.cgu, med = !!st.med;
+    return {
+      pwType: pw ? "text" : "password",
+      pwLabel: pw ? "Masquer" : "Afficher",
+      pwIcon: pw ? "visibility_off" : "visibility",
+      togglePw: () => this.setState({ pw: !pw }),
+      euOn: us ? "false" : "true",
+      usOn: us ? "true" : "false",
+      pickEu: () => this.setState({ us: false }),
+      pickUs: () => this.setState({ us: true }),
+      cguOn: cgu ? "true" : "false",
+      cguCls: cgu ? "dx-box on" : "dx-box",
+      cguIc: cgu ? "check" : "",
+      toggleCgu: () => this.setState({ cgu: !cgu }),
+      medOn: med ? "true" : "false",
+      medCls: med ? "dx-box on" : "dx-box",
+      medIc: med ? "check" : "",
+      toggleMed: () => this.setState({ med: !med }),
+      goCls: cgu && med ? "dx-go gfw-press gfw-rise" : "dx-go gfw-rise off",
+      goAria: cgu && med ? "false" : "true",
+      t_grad: T.grad, t_halo1: T.halo1, t_halo2: T.halo2, t_surf: T.surf, t_edge90: T.edge90, t_line08: T.line08,
+      t_sh08: T.sh08, t_sh10: T.sh10, t_sh15: T.sh15, t_ink: T.ink, t_ink2: T.ink2, t_mint: T.mint, t_haloc: T.haloc,
+      t_btn: T.btn, t_onbtn: T.onbtn, t_glsurf: dark ? "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))" : T.surf
+    };
+  }
+}
+</script>
+</body>
+</html>

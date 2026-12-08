@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bienvenue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Outfit:wght@300;400;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+.gfw-root{transition:color .3s ease}
+.gfw-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--gfw-grad);background-size:100% 125%}.gfw-blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.6}.gfw-b1{background:var(--gfw-halo1);top:-140px;left:-150px}.gfw-b2{background:var(--gfw-halo2);bottom:-150px;right:-160px}
+.gfw-ms{font-family:'Material Symbols Rounded';font-weight:400;line-height:1;white-space:nowrap;font-feature-settings:'liga'}
+.gfw-pop{animation:gfw-pop .6s cubic-bezier(.34,1.56,.64,1) var(--k,0s) backwards}@keyframes gfw-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.gfw-rise{animation:gfw-rise .55s cubic-bezier(.2,.9,.25,1) var(--k,0s) backwards}@keyframes gfw-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gfw-press{transition:transform .2s cubic-bezier(.2,.9,.25,1),box-shadow .2s ease,opacity .3s ease}.gfw-press:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 18px var(--gfw-sh15)}.gfw-press:not(:disabled):active{transform:scale(.96);transition-duration:.08s}
+.gfw-row{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 16px;box-sizing:border-box;border:0;background:transparent;color:var(--gfw-ink);font:400 15px/20px Roboto,system-ui,sans-serif;text-align:left;cursor:pointer;transition:background .2s ease}.gfw-row:hover{background:var(--gfw-line04)}.gfw-row:focus-visible{outline:2px solid var(--gfw-ink);outline-offset:-4px;border-radius:16px}
+.gfw-check{position:absolute;opacity:0;pointer-events:none}.gfw-check:focus-visible + .gfw-chip{outline:2px solid var(--gfw-ink);outline-offset:2px}
+.gfw-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:22px;border:1.5px solid var(--gfw-line15);background:var(--gfw-glass);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:border-color .25s ease,transform .2s ease}.gfw-chip:active{transform:scale(.96)}.gfw-check:checked + .gfw-chip{border-color:var(--gfw-ok)}.gfw-check:disabled + .gfw-chip{opacity:.45;cursor:not-allowed}.gfw-check:disabled + .gfw-chip:active{transform:none}
+.gfw-done{display:inline-block;animation:gfw-pop .45s cubic-bezier(.34,1.56,.64,1) backwards}
+.gfw-sheet{position:absolute;inset:0;z-index:10;isolation:isolate;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .5s cubic-bezier(.2,.9,.25,1);visibility:hidden}.gfw-sheet.is-open{transform:none;visibility:visible}.gfw-sheet.is-closing{visibility:visible}
+.gfw-bar{height:4px;border-radius:2px;background:var(--gfw-line12);overflow:hidden}.gfw-bar span{display:block;height:100%;background:var(--gfw-ink);border-radius:2px;transition:width .12s linear}.gfw-bar.is-end span{background:var(--gfw-ok)}
+.gfw-bounce{display:inline-block;animation:gfw-bounce 1.2s ease-in-out infinite}@keyframes gfw-bounce{0%,100%{transform:none}50%{transform:translateY(4px)}}
+.gfw-ready{animation:gfw-ready .5s cubic-bezier(.34,1.56,.64,1)}@keyframes gfw-ready{0%{transform:scale(.96)}60%{transform:scale(1.04)}100%{transform:none}}
+.gfw-wm{font-family:Outfit,Roboto,system-ui,sans-serif;font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.6px;color:var(--gfw-ink);white-space:nowrap}.gfw-wm i{font-style:normal;font-weight:500;background:linear-gradient(90deg,var(--gfw-wma),var(--gfw-wmb));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion: reduce){.gfw-pop,.gfw-rise,.gfw-done,.gfw-bounce,.gfw-ready{animation:none!important}.gfw-sheet,.gfw-press,.gfw-row,.gfw-chip,.gfw-bar span{transition:none}}
+@property --gfw-po{syntax:"<length>";inherits:true;initial-value:0px}@property --gfw-pc{syntax:"<color>";inherits:true;initial-value:rgba(255,255,255,0)}.gfw-wmi{font-style:normal;background:linear-gradient(90deg,var(--gfw-wma),var(--gfw-wmb));-webkit-background-clip:text;background-clip:text;color:transparent}.gfw-pulse-root{--gfw-po:0px;--gfw-pc:var(--gfw-pulsec)}
+</style>
+</helmet>
+<div class="gfw-root gfw-pulse-root" style="--gfw-grad: {{t_grad}}; --gfw-halo1: {{t_halo1}}; --gfw-halo2: {{t_halo2}}; --gfw-surf: {{t_surf}}; --gfw-edge90: {{t_edge90}}; --gfw-edge65: {{t_edge65}}; --gfw-mint: {{t_mint}}; --gfw-pulsec: {{t_pulse}}; --gfw-haloc: {{t_haloc}}; --gfw-line15: {{t_line15}}; --gfw-line12: {{t_line12}}; --gfw-line08: {{t_line08}}; --gfw-line04: {{t_line04}}; --gfw-sh08: {{t_sh08}}; --gfw-sh10: {{t_sh10}}; --gfw-sh15: {{t_sh15}}; --gfw-solid: {{t_solid}}; --gfw-glass: {{t_glass}}; --gfw-glsurf: {{t_glsurf}}; --gfw-ink: {{t_ink}}; --gfw-ink2: {{t_ink2}}; --gfw-btn: {{t_btn}}; --gfw-ok: {{t_ok}}; --gfw-wma: {{t_wma}}; --gfw-wmb: {{t_wmb}}; width: 390px; height: 844px; box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; font-family: Roboto, system-ui, sans-serif; color: var(--gfw-ink); display: flex; flex-direction: column; padding: 16px 20px 24px">
+  <div class="gfw-bg" aria-hidden="true"><div class="gfw-blob gfw-b1"></div><div class="gfw-blob gfw-b2"></div></div>
+
+  <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center">
+    <span class="gfw-wm gfw-rise" style="--k: .08s">Glucose <i>For Watch</i></span>
+    <div class="gfw-rise" style="--k: .2s; display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 400">Votre glycémie sur votre montre</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--gfw-ink2)">L’appli récupère les lectures de votre capteur Dexcom en Bluetooth et les envoie à votre montre.</p>
+    </div>
+
+    <section aria-label="Avertissement" class="gfw-rise" style="--k: .32s; align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 16px 16px; border-radius: 20px; background: var(--gfw-surf); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1.5px solid var(--gfw-mint); outline: 1.5px solid var(--gfw-pc); outline-offset: var(--gfw-po); box-shadow: 0 0 12px var(--gfw-haloc), 0 8px 24px var(--gfw-sh08)">
+      <span aria-hidden="true" class="gfw-ms" style="font-size: 28px; color: var(--gfw-ink)">health_and_safety</span>
+      <p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--gfw-ink2)">Glucose <i class="gfw-wmi">For Watch</i> ne remplace pas votre appli Dexcom. Ne prenez pas de décision de traitement à partir de la montre.</p>
+      <input type="checkbox" id="gfw-understood" class="gfw-check" checked="{{understood}}" onChange="{{toggleUnderstood}}">
+      <label for="gfw-understood" class="gfw-chip"><sc-if value="{{understood}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="gfw-ms gfw-done" style="font-size: 22px; color: var(--gfw-ok)">check_circle</span></sc-if><sc-if value="{{notUnderstood}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" class="gfw-ms" style="font-size: 22px; color: var(--gfw-ink2)">radio_button_unchecked</span></sc-if>J’ai compris</label>
+    </section>
+
+    <section aria-label="Documents à accepter" class="gfw-rise" style="--k: .44s; align-self: stretch; border-radius: 20px; overflow: hidden; background: var(--gfw-surf); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1.5px solid var(--gfw-mint); outline: 1.5px solid var(--gfw-pc); outline-offset: var(--gfw-po); box-shadow: 0 0 12px var(--gfw-haloc), 0 8px 24px var(--gfw-sh08)">
+      <sc-for list="{{docRows}}" as="row" hint-placeholder-count="2">
+        <button type="button" class="gfw-row" onClick="{{row.open}}" style="border-top: {{row.sep}}">
+          <span aria-hidden="true" class="gfw-ms" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 20px; background: var(--gfw-solid); border: 1px solid var(--gfw-line12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 22px">{{row.icon}}</span>
+          <span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 16px; line-height: 22px">{{row.title}}</span><span style="font-size: 13px; line-height: 18px; color: var(--gfw-ink2)">{{row.sub}}</span></span>
+          <sc-if value="{{row.accepted}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Accepté" class="gfw-ms gfw-done" style="font-size: 24px; color: var(--gfw-ok)">check_circle</span></sc-if>
+        </button>
+      </sc-for>
+    </section>
+  </div>
+
+  <div class="gfw-rise" style="--k: .56s; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 16px; flex-shrink: 0">
+    <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
+      <a href="Montre-choisir.dc.html" class="gfw-press gfw-ready" style="align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 24px; background: var(--gfw-glsurf); color: var(--gfw-btn); border: 1.5px solid var(--gfw-mint); box-shadow: 0 0 12px var(--gfw-haloc), 0 4px 12px var(--gfw-sh08); font: 500 14px/20px Roboto, system-ui, sans-serif; letter-spacing: 0.1px; text-decoration: none">Commencer</a>
+    </sc-if>
+    <sc-if value="{{notReady}}" hint-placeholder-val="{{ true }}">
+      <button type="button" disabled style="align-self: stretch; min-height: 48px; border-radius: 24px; background: var(--gfw-solid); color: var(--gfw-ink); border: 1.5px solid var(--gfw-line15); opacity: .5; font: 500 14px/20px Roboto, system-ui, sans-serif; letter-spacing: 0.1px">Commencer</button>
+    </sc-if>
+  </div>
+
+  <div role="dialog" aria-modal="true" aria-label="{{docTitle}}" class="gfw-sheet {{sheetCls}}">
+    <div class="gfw-bg" aria-hidden="true"><div class="gfw-blob gfw-b1"></div><div class="gfw-blob gfw-b2"></div></div>
+    <header style="display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 4px; padding: 16px 16px 8px; flex-shrink: 0">
+      <h2 style="grid-column: 2; margin: 0; text-align: center; font-size: 20px; line-height: 28px; font-weight: 400">{{docTitle}}</h2>
+      <button type="button" aria-label="Fermer" class="gfw-ms gfw-press" onClick="{{closeDoc}}" style="grid-column: 3; width: 48px; height: 48px; border-radius: 24px; background: var(--gfw-glsurf); border: 1px solid var(--gfw-edge90); box-sizing: border-box; box-shadow: 0 4px 12px var(--gfw-sh08); display: flex; align-items: center; justify-content: center; color: var(--gfw-ink); font-size: 24px; cursor: pointer">close</button>
+    </header>
+    <div style="padding: 0 24px 8px; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px">
+      <div class="gfw-bar {{barCls}}" role="progressbar" aria-label="Lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progress}}"><span style="width: {{progressPct}}"></span></div>
+      <span style="font-size: 12px; line-height: 16px; color: var(--gfw-ink2); text-align: center">{{docDate}}</span>
+    </div>
+    <sc-if value="{{showCgu}}" hint-placeholder-val="{{ false }}">
+      <div onScroll="{{onScroll}}" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 16px">
+        <sc-for list="{{cgu}}" as="sec" hint-placeholder-count="3">
+          <section style="flex-shrink: 0; border-radius: 16px; background: var(--gfw-surf); border: 1.5px solid var(--gfw-mint); outline: 1.5px solid var(--gfw-pc); outline-offset: var(--gfw-po); box-shadow: 0 0 12px var(--gfw-haloc), 0 8px 24px var(--gfw-sh08); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 21px; color: var(--gfw-ink)">
+            <h3 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 500">{{sec.h}}</h3>
+            <sc-for list="{{sec.ps}}" as="p" hint-placeholder-count="1"><p style="margin: 0">{{p.a}}<sc-if value="{{p.has}}" hint-placeholder-val="{{ false }}">Glucose <i class="gfw-wmi">For Watch</i></sc-if>{{p.z}}</p></sc-for>
+            <sc-if value="{{sec.hasItems}}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{sec.items}}" as="it" hint-placeholder-count="3"><li><b style="font-weight: 500">{{it.b}}</b>{{it.a}}<sc-if value="{{it.has}}" hint-placeholder-val="{{ false }}">Glucose <i class="gfw-wmi">For Watch</i></sc-if>{{it.z}}</li></sc-for></ul></sc-if>
+            <sc-for list="{{sec.ps2}}" as="p" hint-placeholder-count="0"><p style="margin: 0">{{p.a}}<sc-if value="{{p.has}}" hint-placeholder-val="{{ false }}">Glucose <i class="gfw-wmi">For Watch</i></sc-if>{{p.z}}</p></sc-for>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{showPriv}}" hint-placeholder-val="{{ false }}">
+      <div onScroll="{{onScroll}}" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 16px">
+        <sc-for list="{{priv}}" as="sec" hint-placeholder-count="3">
+          <section style="flex-shrink: 0; border-radius: 16px; background: var(--gfw-surf); border: 1.5px solid var(--gfw-mint); outline: 1.5px solid var(--gfw-pc); outline-offset: var(--gfw-po); box-shadow: 0 0 12px var(--gfw-haloc), 0 8px 24px var(--gfw-sh08); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 21px; color: var(--gfw-ink)">
+            <h3 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 500">{{sec.h}}</h3>
+            <sc-for list="{{sec.ps}}" as="p" hint-placeholder-count="1"><p style="margin: 0">{{p.a}}<sc-if value="{{p.has}}" hint-placeholder-val="{{ false }}">Glucose <i class="gfw-wmi">For Watch</i></sc-if>{{p.z}}</p></sc-for>
+            <sc-if value="{{sec.hasItems}}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{sec.items}}" as="it" hint-placeholder-count="3"><li><b style="font-weight: 500">{{it.b}}</b>{{it.a}}<sc-if value="{{it.has}}" hint-placeholder-val="{{ false }}">Glucose <i class="gfw-wmi">For Watch</i></sc-if>{{it.z}}</li></sc-for></ul></sc-if>
+            <sc-for list="{{sec.ps2}}" as="p" hint-placeholder-count="0"><p style="margin: 0">{{p.a}}<sc-if value="{{p.has}}" hint-placeholder-val="{{ false }}">Glucose <i class="gfw-wmi">For Watch</i></sc-if>{{p.z}}</p></sc-for>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="padding: 12px 24px 32px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
+      <sc-if value="{{mustScroll}}" hint-placeholder-val="{{ true }}">
+        <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--gfw-ink2)"><span aria-hidden="true" class="gfw-ms gfw-bounce" style="font-size: 16px">arrow_downward</span>Faites défiler</span>
+      </sc-if>
+      <input type="checkbox" id="gfw-doc-read" class="gfw-check" disabled="{{mustScroll}}" checked="{{docRead}}" onChange="{{toggleDocRead}}">
+      <label for="gfw-doc-read" class="gfw-chip" style="max-width: 100%; box-sizing: border-box; padding-top: 10px; padding-bottom: 10px"><sc-if value="{{docRead}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="gfw-ms gfw-done" style="font-size: 22px; color: var(--gfw-ok)">check_circle</span></sc-if><sc-if value="{{docUnread}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" class="gfw-ms" style="font-size: 22px; color: var(--gfw-ink2)">radio_button_unchecked</span></sc-if><span style="text-align: left">{{readLabel}}</span></label>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["clair","sombre","telephone"],"default":"clair"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  openDoc(key) {
+    clearTimeout(this.closeTimer);
+    this.setState({ doc: key, lastDoc: key, closing: false, progress: 0, atEnd: false });
+  }
+  closeDoc() {
+    clearTimeout(this.closeTimer);
+    this.setState({ doc: null, closing: true });
+    this.closeTimer = setTimeout(() => this.setState({ closing: false }), 520);
+  }
+  toggleDocRead() {
+    const st = this.state || {};
+    const key = st.doc;
+    if (!key) return;
+    const read = !(st.acc || {})[key];
+    this.setState({ acc: Object.assign({}, st.acc || {}, { [key]: read }) });
+    clearTimeout(this.closeTimer);
+    if (read) this.closeTimer = setTimeout(() => this.closeDoc(), 450);
+  }
+  onScroll(e) {
+    const el = e.currentTarget || e.target;
+    const max = el.scrollHeight - el.clientHeight;
+    const p = max <= 0 ? 1 : Math.min(1, el.scrollTop / max);
+    const st = this.state || {};
+    this.setState({ progress: Math.round(p * 100), atEnd: !!st.atEnd || p >= 0.98 });
+  }
+  componentWillUnmount() { clearTimeout(this.closeTimer); }
+  renderVals() {
+    const st = this.state || {};
+    const theme = st.theme || this.props.theme || "clair";
+    const phoneDark = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = theme === "sombre" || (theme === "telephone" && phoneDark);
+    const T = dark ? {"grad": "linear-gradient(180deg,#121412 0%,#121412 100%)", "halo1": "radial-gradient(circle,#3A8F3F 0%,rgba(58,143,63,0) 70%)", "halo2": "radial-gradient(circle,#9C7A00 0%,rgba(156,122,0,0) 70%)", "surf": "rgba(255,255,255,0.07)", "edge90": "rgba(255,255,255,0.16)", "edge65": "rgba(255,255,255,0.14)", "mint": "#FFFFFF", "pulse": "rgba(255,255,255,0.45)", "haloc": "rgba(255,255,255,0.12)", "line15": "rgba(230,225,229,0.22)", "line12": "rgba(230,225,229,0.18)", "line08": "rgba(230,225,229,0.10)", "line04": "rgba(230,225,229,0.06)", "sh08": "rgba(0,0,0,0.35)", "sh10": "rgba(0,0,0,0.40)", "sh15": "rgba(0,0,0,0.45)", "solid": "rgba(255,255,255,0.10)", "ink": "#E6E1E5", "ink2": "#CAC4D0", "btn": "#FFFFFF", "ok": "#5BB974"} : {"grad": "linear-gradient(180deg,#A6D9A0 0%,#B9E0AE 18%,#DDF0D2 34%,#FBFBF2 48%,#FFF8DC 56%,#FFF0A8 70%,#FFEB8C 86%,#FFE57A 100%)", "halo1": "radial-gradient(circle,#8FCF86 0%,rgba(143,207,134,0) 70%)", "halo2": "radial-gradient(circle,#FFE066 0%,rgba(255,224,102,0) 70%)", "surf": "rgba(255,255,255,0.92)", "edge90": "rgba(255,255,255,0.9)", "edge65": "rgba(255,255,255,0.65)", "mint": "#FFFFFF", "pulse": "rgba(255,255,255,0.95)", "haloc": "rgba(255,255,255,0.4)", "line15": "rgba(29,27,32,0.15)", "line12": "rgba(29,27,32,0.12)", "line08": "rgba(29,27,32,0.08)", "line04": "rgba(29,27,32,0.04)", "sh08": "rgba(29,27,32,0.08)", "sh10": "rgba(29,27,32,0.10)", "sh15": "rgba(29,27,32,0.15)", "solid": "#FFFFFF", "ink": "#1D1B20", "ink2": "#49454F", "btn": "#45494E", "ok": "#34A853"};
+    const W = (t) => { const i = t.indexOf("Glucose For Watch"); return i < 0 ? { a: t, has: false, z: "" } : { a: t.slice(0, i), has: true, z: t.slice(i + 17) }; };
+    const P = (...a) => a.map((t) => ({ t: t, ...W(t) }));
+    const I = (b, t) => ({ b: b, t: t, ...W(t) });
+    const S = (h, ps, items, ps2) => ({ h: h, ps: P(...(ps || [])), items: items || [], hasItems: !!(items && items.length), ps2: P(...(ps2 || [])) });
+    const cgu = [
+      S("1. Éditeur", ["L’application Glucose For Watch (l’« Application ») est éditée par [Nom de l’éditeur], personne physique (l’« Éditeur »). Contact : [adresse e-mail de contact]."]),
+      S("2. Objet", ["L’Application, composée d’une appli pour téléphone Android et d’une appli pour montre Wear OS, recopie sur votre montre les lectures de glycémie de votre capteur Dexcom, reçues par le téléphone en Bluetooth ou, si vous l’activez, par le service Dexcom Share. Elle est fournie gratuitement. Les présentes conditions d’utilisation (les « Conditions ») fixent les règles de son utilisation."]),
+      S("3. Acceptation", ["Vous acceptez les Conditions en cochant la case prévue au premier lancement. Cette acceptation est nécessaire pour utiliser l’Application. Si vous n’acceptez pas les Conditions, n’utilisez pas l’Application et désinstallez-la."]),
+      S("4. Ce que l’Application n’est pas", ["L’Application n’est pas un dispositif médical. Elle n’a fait l’objet d’aucun marquage CE, d’aucune autorisation ni d’aucune évaluation par une autorité de santé. Elle n’est pas destinée à diagnostiquer, surveiller, prévenir ou traiter une maladie.", "Les valeurs qu’elle affiche sont une simple recopie, à titre d’information. Elles peuvent être retardées, manquantes, anciennes ou erronées. Elles ne doivent jamais servir seules à une décision de traitement (dose d’insuline, prise de sucre…). L’Application n’émet aucune alerte d’hypoglycémie ou d’hyperglycémie. Lisez l’avertissement médical, qui fait partie des Conditions."]),
+      S("5. Licence d’utilisation", ["L’Éditeur vous accorde une autorisation personnelle, gratuite, non exclusive, non transférable et révocable d’installer et d’utiliser les versions officielles de l’Application diffusées par l’Éditeur, pour votre usage privé et non commercial, sur des appareils qui vous appartiennent ou dont vous avez le contrôle.", "Il vous est interdit, sauf accord écrit de l’Éditeur :"], [I("", "de copier, redistribuer, vendre, louer ou mettre à disposition l’Application ;"), I("", "de la modifier, de la réempaqueter ou d’en publier une version dérivée ;"), I("", "de la publier sur un magasin d’applications ou un site de téléchargement ;"), I("", "d’en faire un usage commercial ou professionnel, notamment dans un cadre de soins ;"), I("", "de contourner ses protections ou de l’utiliser d’une manière contraire à la loi.")], ["L’Application, son code, ses textes, ses images et son nom restent la propriété de l’Éditeur. L’accès éventuel à son code source ne vous donne aucun droit supplémentaire."]),
+      S("6. Configuration de la montre", ["L’installation de l’appli sur la montre vous demande d’activer les options pour les développeurs et le débogage sans fil de la montre. Ces réglages, prévus par Google pour les développeurs, réduisent la sécurité de la montre : une personne sur le même réseau Wi-Fi pourrait tenter de s’y connecter.", "Vous les activez sous votre seule responsabilité. Faites la configuration uniquement sur un réseau Wi-Fi de confiance (jamais sur un Wi-Fi public) et désactivez le débogage sans fil une fois la configuration terminée."]),
+      S("7. Services et marques de tiers", ["L’Application est un projet indépendant. Elle n’est ni développée, ni approuvée, ni soutenue par Dexcom, Inc. ou Google LLC. Dexcom, Dexcom G7 et Dexcom Share sont des marques de Dexcom, Inc. ; Android, Wear OS et Pixel sont des marques de Google LLC. Ces noms sont cités uniquement pour indiquer avec quels produits l’Application fonctionne.", "L’Application s’appuie sur des fonctionnements de produits Dexcom qui ne sont pas documentés publiquement. Une mise à jour de Dexcom, de Google ou d’Android peut l’empêcher de fonctionner, à tout moment et sans préavis. Votre utilisation des services Dexcom, dont Dexcom Share, reste soumise aux conditions de Dexcom, que vous devez respecter."]),
+      S("8. Vos engagements", [], [I("", "Garder l’appli Dexcom officielle installée et ses alertes activées, et vous y référer pour toute décision."), I("", "Vérifier l’heure de la dernière lecture avant de vous fier à une valeur."), I("", "Protéger votre téléphone et votre montre par un verrouillage d’écran."), I("", "Ne pas utiliser l’Application si un professionnel de santé vous le déconseille.")]),
+      S("9. Mineurs", ["Une personne mineure ne peut utiliser l’Application qu’avec l’accord et sous la surveillance d’un titulaire de l’autorité parentale, qui accepte les Conditions en son nom et veille au respect de l’avertissement médical."]),
+      S("10. Absence de garantie", ["L’Application est fournie gratuitement, « en l’état » et « selon disponibilité ». Dans les limites permises par la loi, l’Éditeur ne garantit pas qu’elle soit exacte, complète, disponible en continu, sans erreur, compatible avec vos appareils, ni qu’elle continuera d’être maintenue. Une mise à jour peut demander de désinstaller l’Application, ce qui efface ses données locales."]),
+      S("11. Responsabilité", ["Vous restez seul juge des décisions que vous prenez pour votre santé. Dans les limites permises par la loi, l’Éditeur n’est pas responsable :"], [I("", "des décisions prises, ou non prises, à partir des informations affichées ;"), I("", "d’une valeur retardée, manquante, ancienne ou erronée, ou d’une interruption du service ;"), I("", "d’un dysfonctionnement, d’une perte de données ou d’un problème de sécurité de vos appareils, notamment lié aux réglages de développeur ;"), I("", "des produits et services de tiers (Dexcom, Google, fabricants d’appareils, éditeurs de cadrans de montre) ;"), I("", "d’une utilisation contraire aux Conditions ou à l’avertissement médical.")], ["Rien dans les Conditions n’exclut ni ne limite une responsabilité que la loi interdit d’exclure ou de limiter, en particulier en cas de faute lourde ou intentionnelle, ni les droits que vous tenez des règles impératives qui protègent les consommateurs."]),
+      S("12. Durée, arrêt et modification", ["Vous pouvez cesser d’utiliser l’Application à tout moment en la désinstallant du téléphone et de la montre. L’Éditeur peut, à tout moment, arrêter de diffuser ou de maintenir l’Application. Votre autorisation d’utilisation prend fin automatiquement si vous ne respectez pas les Conditions.", "L’Éditeur peut modifier les Conditions. La nouvelle version est publiée dans l’Application avec sa date. Si vous continuez à utiliser l’Application après sa publication, vous l’acceptez ; sinon, désinstallez l’Application."]),
+      S("13. Droit applicable et litiges", ["Les Conditions sont soumises au droit français. Si vous résidez dans un autre pays de l’Union européenne, vous gardez la protection des règles impératives de votre pays. En cas de désaccord, écrivez d’abord à l’Éditeur pour chercher une solution amiable. À défaut, le litige sera porté devant les tribunaux compétents selon les règles de droit commun.", "Si une clause des Conditions est jugée non valable, les autres clauses restent applicables."]),
+      S("14. Contact", ["Pour toute question : [Nom de l’éditeur], [adresse e-mail de contact]."])
+    ];
+    const priv = [
+      S("En bref", [], [I("", "Vos données restent sur votre téléphone et votre montre."), I("", "L’Éditeur n’exploite aucun serveur et ne reçoit, ne voit et ne conserve aucune de vos données."), I("", "Aucune publicité, aucun outil de mesure d’audience, aucun pistage, aucune revente."), I("", "Seule exception, à votre demande : Dexcom Share, qui se connecte aux serveurs de Dexcom.")]),
+      S("1. Qui est responsable", ["L’application Glucose For Watch (l’« Application ») est éditée par [Nom de l’éditeur] (l’« Éditeur »), contact : [adresse e-mail de contact]. Les traitements décrits ici sont réalisés par l’Application, sur vos propres appareils ; l’Éditeur n’y a pas accès."]),
+      S("2. Données utilisées", [], [I("Lectures de glycémie", " (valeur, tendance, heure) : reçues de votre capteur Dexcom en Bluetooth ou par Dexcom Share. Ce sont des données de santé."), I("Capteur", " : son nom Bluetooth et son numéro, pour le reconnaître."), I("Montre", " : son modèle, son nom, sa batterie, l’état de la connexion et la montre choisie."), I("Identifiants Dexcom Share", ", seulement si vous l’activez : chiffrés sur le téléphone."), I("État de la synchronisation", " : heures d’envoi, accusés de réception, erreurs."), I("Configuration de la montre", " : adresse de la montre sur le Wi-Fi local et code d’association, utilisés seulement pour installer l’appli sur la montre."), I("Réglages", " : unité de glycémie, envoi automatique, acceptation des conditions.")]),
+      S("3. Pourquoi", ["Ces données servent uniquement à faire fonctionner le service que vous demandez : afficher sur votre montre les lectures de votre capteur. Elles ne servent à aucune autre fin (pas de profil, pas de statistique, pas de publicité). Les données de santé ne sont utilisées que parce que vous choisissez d’installer et d’utiliser l’Application pour cela ; vous pouvez arrêter à tout moment en la désinstallant."]),
+      S("4. Où elles vont", [], [I("Vers votre montre", ", par la liaison Wear OS des services Google Play. Si la montre n’est pas à portée Bluetooth, Google peut faire passer ces échanges par ses serveurs, selon les règles de Google."), I("Vers Dexcom", ", seulement si vous activez Dexcom Share : vos identifiants sont envoyés aux serveurs de Dexcom (Dexcom, Inc., société américaine) pour récupérer vos lectures, selon la politique de confidentialité de Dexcom."), I("Vers un cadran de montre d’un autre éditeur", ", seulement si vous y affichez la complication Glucose For Watch : ce cadran reçoit alors la valeur affichée.")], ["Aucune donnée n’est envoyée à l’Éditeur ni à aucun autre destinataire."]),
+      S("5. Autorisations demandées", [], [I("Appareils à proximité (Bluetooth)", " : trouver votre capteur et recevoir ses lectures. Elle n’est pas utilisée pour vous localiser."), I("Réseau local", " : trouver la montre sur le Wi-Fi pendant sa configuration."), I("Internet", " : Dexcom Share, si vous l’activez."), I("Notifications", " : afficher l’envoi en cours et signaler un problème de connexion."), I("Fonctionnement en arrière-plan et au démarrage", " : continuer l’envoi vers la montre quand l’écran est éteint et après un redémarrage du téléphone.")]),
+      S("6. Durée de conservation", ["Les données restent sur vos appareils tant que l’Application y est installée ; la dernière lecture est remplacée par la suivante. Les identifiants Dexcom Share sont effacés quand vous vous déconnectez. Désinstaller l’Application du téléphone et de la montre efface toutes ses données. La sauvegarde automatique d’Android est désactivée : elles ne sont pas copiées dans votre compte Google."]),
+      S("7. Sécurité", ["Les identifiants Dexcom Share sont chiffrés avec le coffre de clés d’Android. Les journaux techniques de l’Application ne contiennent aucune valeur de glycémie. La sécurité dépend aussi de vous : verrouillez votre téléphone et votre montre, et désactivez le débogage sans fil de la montre une fois sa configuration terminée."]),
+      S("8. Vos droits", ["Vous disposez des droits prévus par le Règlement général sur la protection des données (RGPD) et la loi Informatique et Libertés : accès, rectification, effacement, limitation, opposition et portabilité. Comme vos données restent sur vos appareils, vous les maîtrisez directement : vous pouvez les effacer à tout moment en désinstallant l’Application. Pour les données détenues par Dexcom, adressez-vous à Dexcom.", "Pour toute question, écrivez à l’Éditeur : [adresse e-mail de contact]. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr)."]),
+      S("9. Mineurs", ["Une personne mineure ne peut utiliser l’Application qu’avec l’accord et sous la surveillance d’un titulaire de l’autorité parentale."]),
+      S("10. Modifications", ["Cette politique peut évoluer, notamment si l’Application change. La nouvelle version est publiée dans l’Application avec sa date."])
+    ];
+    const acc = st.acc || {};
+    const understood = !!st.understood;
+    const shown = st.doc || st.lastDoc || "cgu";
+    const docs = [
+      { key: "cgu", icon: "gavel", title: "Conditions d’utilisation", done: "Acceptées", label: "J’accepte les conditions d’utilisation" },
+      { key: "priv", icon: "policy", title: "Politique de confidentialité", done: "Lue", label: "J’ai pris connaissance de la politique de confidentialité" }
+    ];
+    const docRows = docs.map((d, i) => ({
+      icon: d.icon,
+      title: d.title,
+      sub: acc[d.key] ? d.done : "",
+      accepted: !!acc[d.key],
+      pending: !acc[d.key],
+      sep: i === 0 ? "0" : "1px solid " + T.line08,
+      open: () => this.openDoc(d.key)
+    }));
+    const ready = understood && !!acc.cgu && !!acc.priv;
+    const progress = st.progress || 0;
+    const canAccept = !!st.atEnd || !!acc[shown];
+    return {
+      t_grad: T.grad, t_halo1: T.halo1, t_halo2: T.halo2, t_surf: T.surf, t_edge90: T.edge90, t_edge65: T.edge65, t_mint: T.mint, t_pulse: T.pulse, t_haloc: T.haloc,
+      t_line15: T.line15, t_line12: T.line12, t_line08: T.line08, t_line04: T.line04,
+      t_sh08: T.sh08, t_sh10: T.sh10, t_sh15: T.sh15, t_solid: T.solid, t_glsurf: dark ? "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))" : T.surf, t_glass: dark ? "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))" : T.solid, t_ink: T.ink, t_ink2: T.ink2, t_btn: T.btn, t_ok: T.ok,
+      t_onink: dark ? "#1D1B20" : "#FFFFFF",
+      t_wma: dark ? "#7FD08F" : "#1E8E3E",
+      t_wmb: dark ? "#F2D35B" : "#A68B00",
+      understood: understood,
+      notUnderstood: !understood,
+      toggleUnderstood: () => this.setState({ understood: !understood }),
+      docRows: docRows,
+      ready: ready,
+      notReady: !ready,
+      sheetCls: st.doc ? "is-open" : (st.closing ? "is-closing" : ""),
+      docTitle: shown === "cgu" ? "Conditions d’utilisation" : "Politique de confidentialité",
+      docDate: "Version du 5 décembre 2026",
+      showCgu: shown === "cgu",
+      showPriv: shown === "priv",
+      cgu: cgu,
+      priv: priv,
+      progress: progress,
+      progressPct: (canAccept ? 100 : progress) + "%",
+      barCls: canAccept ? "is-end" : "",
+      canAccept: canAccept,
+      mustScroll: !canAccept,
+      onScroll: (e) => this.onScroll(e),
+      closeDoc: () => this.closeDoc(),
+      readLabel: (docs.find((d) => d.key === shown) || docs[0]).label,
+      docRead: !!acc[shown],
+      docUnread: !acc[shown],
+      toggleDocRead: () => this.toggleDocRead()
+    };
+  }
+}
+</script>
+</body>
+</html>

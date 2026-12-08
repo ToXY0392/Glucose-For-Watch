@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réglages</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+@property --gfw-po{syntax:"<length>";inherits:true;initial-value:0px}@property --gfw-pc{syntax:"<color>";inherits:true;initial-value:rgba(255,255,255,0)}.gfw-pulse-root{--gfw-po:0px;--gfw-pc:var(--gfw-pulsec)}
+.gfw-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--gfw-grad);background-size:100% 125%}.gfw-blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.6}.gfw-b1{background:var(--gfw-halo1);top:-140px;left:-150px}.gfw-b2{background:var(--gfw-halo2);bottom:-150px;right:-160px}
+.gfw-hd{animation:gfw-hd-in .55s cubic-bezier(.2,.9,.25,1) backwards}@keyframes gfw-hd-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes gfw-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rg-list>*{animation:gfw-rise .55s cubic-bezier(.2,.9,.25,1) backwards}.rg-list>:nth-child(1),.rg-list>:nth-child(2){animation-delay:.08s}.rg-list>:nth-child(3),.rg-list>:nth-child(4){animation-delay:.14s}.rg-list>:nth-child(5),.rg-list>:nth-child(6){animation-delay:.2s}.rg-list>:nth-child(7),.rg-list>:nth-child(8){animation-delay:.26s}.rg-list>:nth-child(9),.rg-list>:nth-child(10){animation-delay:.32s}.rg-list>:nth-child(11),.rg-list>:nth-child(12){animation-delay:.38s}
+.gfw-rise{animation:gfw-rise .55s cubic-bezier(.2,.9,.25,1) .5s backwards}
+.gfw-press{transition:transform .2s cubic-bezier(.2,.9,.25,1),box-shadow .2s ease}.gfw-press:hover{transform:translateY(-2px);box-shadow:0 8px 18px var(--gfw-sh15)}.gfw-press:active{transform:scale(.94);transition-duration:.08s}
+.rg-h{margin:0;padding:6px 6px 0;font-size:15px;line-height:20px;font-weight:500;letter-spacing:.1px;color:var(--gfw-ink2)}
+.rg-pill{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;box-sizing:border-box;border-radius:18px;border:1.5px solid var(--gfw-btn);background:transparent;color:var(--gfw-btn);font:500 13px/18px Roboto,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s ease}.rg-pill:hover{background:var(--gfw-line04)}.rg-pill:focus-visible{outline:2px solid var(--gfw-ink);outline-offset:2px}
+.rg-card{flex-shrink:0;border-radius:16px;background:var(--gfw-surf);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1.5px solid var(--gfw-mint);outline:1.5px solid var(--gfw-pc);outline-offset:var(--gfw-po);box-shadow:0 0 12px var(--gfw-haloc),0 8px 24px var(--gfw-sh08);overflow:hidden}
+.rg-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;margin:0;padding:10px 16px;box-sizing:border-box;border:0;background:transparent;color:var(--gfw-ink);text-decoration:none;text-align:left;font:400 15px/20px Roboto,system-ui,sans-serif}
+.rg-row+.rg-row{border-top:1px solid var(--gfw-line08)}
+a.rg-row,button.rg-row{cursor:pointer;transition:background .2s ease}a.rg-row:hover,button.rg-row:hover{background:var(--gfw-line04)}a.rg-row:focus-visible,button.rg-row:focus-visible{outline:2px solid var(--gfw-ink);outline-offset:-2px}
+.rg-ic{flex-shrink:0;color:var(--gfw-btn);font-family:'Material Symbols Rounded';font-weight:400;font-size:24px;line-height:1;white-space:nowrap;font-feature-settings:'liga'}
+.rg-go{flex-shrink:0;color:var(--gfw-ink2);font-family:'Material Symbols Rounded';font-weight:400;font-size:24px;line-height:1;white-space:nowrap;font-feature-settings:'liga'}
+.rg-txt{display:flex;flex-direction:column;flex:1;min-width:0}
+.rg-sub{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:var(--gfw-ink2)}
+.rg-dot{width:8px;height:8px;border-radius:4px;flex-shrink:0}
+.m3-sw{position:relative;flex-shrink:0;width:52px;height:32px;border-radius:16px;box-sizing:border-box;border:2px solid var(--gfw-ink2);background:transparent;transition:background .2s ease,border-color .2s ease}.m3-sw .m3-k{position:absolute;top:50%;left:6px;width:16px;height:16px;border-radius:8px;background:var(--gfw-ink2);transform:translateY(-50%);transition:left .2s ease,width .2s ease,height .2s ease,background .2s ease}.m3-sw.on{background:var(--gfw-btn);border-color:var(--gfw-btn)}.m3-sw.on .m3-k{left:22px;width:24px;height:24px;border-radius:12px;background:var(--gfw-thumb)}
+.rg-seg{display:flex;flex-shrink:0;padding:3px;border-radius:20px;background:var(--gfw-line08)}.rg-seg button{width:68px;height:36px;padding:0;border:0;border-radius:18px;background:transparent;color:var(--gfw-ink2);font:500 13px/18px Roboto,system-ui,sans-serif;cursor:pointer;transition:background .2s ease,color .2s ease}.rg-seg button.on{background:var(--gfw-btn);color:var(--gfw-thumb)}.rg-seg button:focus-visible{outline:2px solid var(--gfw-ink);outline-offset:2px}
+.rg-lang{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:32px;padding:0 12px;box-sizing:border-box;border-radius:16px;background:var(--gfw-surf);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1.5px solid var(--gfw-mint);outline:1.5px solid var(--gfw-pc);outline-offset:var(--gfw-po);box-shadow:0 0 12px var(--gfw-haloc),0 8px 24px var(--gfw-sh08);color:var(--gfw-btn);font:500 13px/18px Roboto,system-ui,sans-serif;cursor:pointer;transition:background .2s ease}.rg-lang:hover{background:var(--gfw-line04)}.rg-lang:focus-visible{outline:2px solid var(--gfw-ink);outline-offset:2px}
+.rg-flag{font-size:16px;line-height:1}
+.rg-menu{position:absolute;top:92px;left:50%;margin-left:-92px;z-index:5;width:184px;border-radius:16px;background:var(--gfw-surf);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1.5px solid var(--gfw-mint);box-shadow:0 8px 24px var(--gfw-sh15);overflow:hidden;animation:gfw-rise .2s cubic-bezier(.2,.9,.25,1)}.rg-menu .rg-row{min-height:48px;padding:8px 16px}
+.rg-list{scrollbar-width:none}.rg-list::-webkit-scrollbar{display:none}
+.gfw-swl{flex-shrink:0;font-size:14px;line-height:20px;color:var(--gfw-ink2)}.gfw-swl.on{color:var(--gfw-ink);font-weight:500}
+.gfw-sw{display:block;position:relative;flex-shrink:0;width:52px;height:32px;border-radius:16px;box-sizing:border-box;background:var(--gfw-surf);border:2px solid var(--gfw-ink2)}.gfw-sw .gfw-sw-k{position:absolute;left:4px;top:50%;width:20px;height:20px;border-radius:10px;background:var(--gfw-ink2);transform:translate(0,-50%);transition:transform .2s ease}.gfw-sw.on .gfw-sw-k{transform:translate(20px,-50%)}
+@media (prefers-reduced-motion: reduce){.gfw-hd,.rg-list>*,.gfw-rise{animation:none!important}.gfw-press,a.rg-row,button.rg-row,.m3-sw,.m3-sw .m3-k,.rg-seg button{transition:none}}
+</style>
+</helmet>
+<div class="gfw-pulse-root" style="--gfw-grad: {{t_grad}}; --gfw-halo1: {{t_halo1}}; --gfw-halo2: {{t_halo2}}; --gfw-surf: {{t_surf}}; --gfw-edge90: {{t_edge90}}; --gfw-mint: {{t_mint}}; --gfw-pulsec: {{t_pulse}}; --gfw-haloc: {{t_haloc}}; --gfw-line08: {{t_line08}}; --gfw-line04: {{t_line04}}; --gfw-sh08: {{t_sh08}}; --gfw-sh15: {{t_sh15}}; --gfw-glsurf: {{t_glsurf}}; --gfw-ink: {{t_ink}}; --gfw-ink2: {{t_ink2}}; --gfw-btn: {{t_btn}}; --gfw-ok: {{t_ok}}; --gfw-thumb: {{t_thumb}}; width: 390px; height: 844px; box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; font-family: Roboto, system-ui, sans-serif; color: var(--gfw-ink); display: flex; flex-direction: column">
+  <div class="gfw-bg" aria-hidden="true"><div class="gfw-blob gfw-b1"></div><div class="gfw-blob gfw-b2"></div></div>
+  <header class="gfw-hd" style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 4px 6px; flex-shrink: 0">
+    <h1 style="margin: 0; text-align: center; font-size: 20px; line-height: 28px; font-weight: 400">Réglages</h1>
+    <button type="button" class="rg-lang" aria-haspopup="menu" aria-expanded="{{langOpen}}" aria-label="{{langAria}}" onClick="{{toggleLang}}"><span aria-hidden="true" class="rg-flag">{{langFlag}}</span>{{langCode}}</button>
+  </header>
+  <div role="menu" aria-label="Langue de l’appli" class="rg-menu" style="display: {{langMenuDisplay}}">
+    <button type="button" role="menuitemradio" aria-checked="{{frChecked}}" class="rg-row" onClick="{{pickFr}}"><span aria-hidden="true" class="rg-flag">🇫🇷</span><span class="rg-txt"><span>Français</span></span><span aria-hidden="true" class="rg-ic" style="visibility: {{frCheck}}">check</span></button>
+    <button type="button" role="menuitemradio" aria-checked="{{enChecked}}" class="rg-row" onClick="{{pickEn}}"><span aria-hidden="true" class="rg-flag">🇬🇧</span><span class="rg-txt"><span>English</span></span><span aria-hidden="true" class="rg-ic" style="visibility: {{enCheck}}">check</span></button>
+  </div>
+  <div class="rg-list" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 0 16px 8px">
+    <h2 class="rg-h">Capteur</h2>
+    <section class="rg-card" aria-label="Capteur">
+      <div class="rg-row"><span aria-hidden="true" class="rg-ic">sensors</span><span class="rg-txt"><span>Dexcom G7</span><span class="rg-sub"><span aria-hidden="true" class="rg-dot" style="background: var(--gfw-ok)"></span>N° DXCMSIM · Connecté</span></span><a href="Recherche.dc.html" class="rg-pill" aria-label="Changer de capteur">Changer</a></div>
+    </section>
+    <h2 class="rg-h">Montre</h2>
+    <section class="rg-card" aria-label="Montre">
+      <div class="rg-row"><span aria-hidden="true" class="rg-ic">watch</span><span class="rg-txt"><span>Pixel Watch 2</span><span class="rg-sub"><span aria-hidden="true" class="rg-dot" style="background: var(--gfw-ok)"></span>Connectée</span></span><a href="Montre-choisir.dc.html" class="rg-pill" aria-label="Configuration de la montre">Configuration</a></div>
+    </section>
+    <h2 class="rg-h">Arrière-plan</h2>
+    <section class="rg-card" aria-label="Arrière-plan">
+      <button type="button" role="switch" aria-checked="{{autoOn}}" class="rg-row" onClick="{{flipAuto}}"><span aria-hidden="true" class="rg-ic">send</span><span class="rg-txt"><span>Envoi automatique</span><span class="rg-sub"><span aria-hidden="true" class="rg-dot" style="background: {{autoDot}}"></span>{{autoSub}}</span></span><span aria-hidden="true" class="{{autoSwCls}}"><span class="m3-k"></span></span></button>
+      <button type="button" class="rg-row"><span aria-hidden="true" class="rg-ic">battery_full</span><span class="rg-txt"><span>Batterie</span><span class="rg-sub"><span aria-hidden="true" class="rg-dot" style="background: var(--gfw-ok)"></span>Sans restriction</span></span><span aria-hidden="true" class="rg-go">open_in_new</span></button>
+    </section>
+    <h2 class="rg-h">Affichage</h2>
+    <section class="rg-card" aria-label="Affichage">
+      <div class="rg-row"><span aria-hidden="true" class="rg-ic">straighten</span><span class="rg-txt"><span id="rg-unit">Unité de glycémie</span></span><span role="group" aria-labelledby="rg-unit" class="rg-seg"><button type="button" aria-pressed="{{mgPressed}}" class="{{mgCls}}" onClick="{{pickMg}}">mg/dL</button><button type="button" aria-pressed="{{mmolPressed}}" class="{{mmolCls}}" onClick="{{pickMmol}}">mmol/L</button></span></div>
+      <div class="rg-row"><span aria-hidden="true" class="rg-ic">contrast</span><span class="rg-txt"><span id="rg-theme">Apparence</span></span><span role="group" aria-labelledby="rg-theme" class="rg-seg"><button type="button" aria-pressed="{{clairPressed}}" class="{{clairCls}}" onClick="{{pickClair}}">Clair</button><button type="button" aria-pressed="{{sombrePressed}}" class="{{sombreCls}}" onClick="{{pickSombre}}">Sombre</button></span></div>
+    </section>
+    <h2 class="rg-h">Dexcom Share</h2>
+    <section class="rg-card" aria-label="Dexcom Share">
+      <div class="rg-row"><span aria-hidden="true" class="rg-ic">cloud</span><span class="rg-txt"><span>utilisateur</span><span class="rg-sub"><span aria-hidden="true" class="rg-dot" style="background: var(--gfw-ok)"></span>Connecté</span></span><button type="button" class="rg-pill" aria-label="Se déconnecter de Dexcom Share">Déconnecter</button></div>
+    </section>
+    <section class="rg-card" aria-label="À propos">
+      <a href="A-propos.dc.html" class="rg-row"><span aria-hidden="true" class="rg-ic">info</span><span class="rg-txt"><span>À propos</span></span><span aria-hidden="true" class="rg-go">chevron_right</span></a>
+    </section>
+  </div>
+  <div style="display: flex; justify-content: center; padding: 8px 0 16px; flex-shrink: 0">
+    <a href="Main.dc.html" aria-label="Retour" class="gfw-press gfw-rise" style="width: 48px; height: 48px; border-radius: 24px; background: var(--gfw-glsurf); border: 1px solid var(--gfw-edge90); box-sizing: border-box; box-shadow: 0 4px 12px var(--gfw-sh08); display: flex; align-items: center; justify-content: center; color: var(--gfw-btn); text-decoration: none; font-family: 'Material Symbols Rounded'; font-weight: 400; font-size: 24px; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'">arrow_back</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["clair","sombre"],"default":"clair"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const theme = st.theme || this.props.theme || "clair";
+    const dark = theme === "sombre";
+    const unit = st.unit || "mg";
+    const autoOn = !st.autoOff;
+    const T = dark ? { grad: "linear-gradient(180deg,#121412 0%,#121412 100%)", halo1: "radial-gradient(circle,#3A8F3F 0%,rgba(58,143,63,0) 70%)", halo2: "radial-gradient(circle,#9C7A00 0%,rgba(156,122,0,0) 70%)", surf: "rgba(255,255,255,0.07)", edge90: "rgba(255,255,255,0.16)", mint: "#FFFFFF", pulse: "rgba(255,255,255,0.45)", haloc: "rgba(255,255,255,0.12)", line08: "rgba(230,225,229,0.10)", line04: "rgba(230,225,229,0.06)", sh08: "rgba(0,0,0,0.35)", sh15: "rgba(0,0,0,0.45)", glsurf: "linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))", ink: "#E6E1E5", ink2: "#CAC4D0", btn: "#FFFFFF", ok: "#5BB974" } : { grad: "linear-gradient(180deg,#A6D9A0 0%,#B9E0AE 18%,#DDF0D2 34%,#FBFBF2 48%,#FFF8DC 56%,#FFF0A8 70%,#FFEB8C 86%,#FFE57A 100%)", halo1: "radial-gradient(circle,#8FCF86 0%,rgba(143,207,134,0) 70%)", halo2: "radial-gradient(circle,#FFE066 0%,rgba(255,224,102,0) 70%)", surf: "rgba(255,255,255,0.92)", edge90: "rgba(255,255,255,0.9)", mint: "#FFFFFF", pulse: "rgba(255,255,255,0.95)", haloc: "rgba(255,255,255,0.4)", line08: "rgba(29,27,32,0.08)", line04: "rgba(29,27,32,0.04)", sh08: "rgba(29,27,32,0.08)", sh15: "rgba(29,27,32,0.15)", glsurf: "rgba(255,255,255,0.92)", ink: "#1D1B20", ink2: "#49454F", btn: "#45494E", ok: "#34A853" };
+    const lang = st.lang || "fr";
+    const langOpen = !!st.langOpen;
+    return {
+      langCode: lang === "en" ? "EN" : "FR",
+      langFlag: lang === "en" ? "🇬🇧" : "🇫🇷",
+      langAria: lang === "en" ? "Langue : English" : "Langue : Français",
+      langOpen: langOpen ? "true" : "false",
+      langMenuDisplay: langOpen ? "block" : "none",
+      toggleLang: () => this.setState({ langOpen: !langOpen }),
+      frChecked: lang === "fr" ? "true" : "false",
+      enChecked: lang === "en" ? "true" : "false",
+      frCheck: lang === "fr" ? "visible" : "hidden",
+      enCheck: lang === "en" ? "visible" : "hidden",
+      pickFr: () => this.setState({ lang: "fr", langOpen: false }),
+      pickEn: () => this.setState({ lang: "en", langOpen: false }),
+      t_grad: T.grad, t_halo1: T.halo1, t_halo2: T.halo2, t_surf: T.surf, t_edge90: T.edge90, t_mint: T.mint,
+      t_pulse: T.pulse, t_haloc: T.haloc, t_line08: T.line08, t_line04: T.line04, t_sh08: T.sh08, t_sh15: T.sh15,
+      t_glsurf: T.glsurf, t_ink: T.ink, t_ink2: T.ink2, t_btn: T.btn, t_ok: T.ok,
+      autoOn: autoOn ? "true" : "false",
+      autoSwCls: autoOn ? "m3-sw on" : "m3-sw",
+      autoSub: autoOn ? "Activé" : "Désactivé",
+      autoDot: autoOn ? T.ok : (dark ? "#F28B82" : "#D93025"),
+      t_thumb: dark ? "#121412" : "#FFFFFF",
+      mgPressed: unit === "mg" ? "true" : "false",
+      mmolPressed: unit === "mmol" ? "true" : "false",
+      mgCls: unit === "mg" ? "on" : "",
+      mmolCls: unit === "mmol" ? "on" : "",
+      pickMg: () => this.setState({ unit: "mg" }),
+      pickMmol: () => this.setState({ unit: "mmol" }),
+      clairPressed: dark ? "false" : "true",
+      sombrePressed: dark ? "true" : "false",
+      clairCls: dark ? "" : "on",
+      sombreCls: dark ? "on" : "",
+      pickClair: () => this.setState({ theme: "clair" }),
+      pickSombre: () => this.setState({ theme: "sombre" }),
+      autoLabel: autoOn ? "Activé" : "Désactivé",
+      autoOffCls: autoOn ? "gfw-swl" : "gfw-swl on",
+      autoOnCls: autoOn ? "gfw-swl on" : "gfw-swl",
+      flipAuto: () => this.setState({ autoOff: autoOn }),
+      unitOn: unit === "mmol" ? "true" : "false",
+      unitLabel: unit === "mmol" ? "mmol/L" : "mg/dL",
+      unitSwCls: unit === "mmol" ? "gfw-sw on" : "gfw-sw",
+      unitOffCls: unit === "mmol" ? "gfw-swl" : "gfw-swl on",
+      unitOnCls: unit === "mmol" ? "gfw-swl on" : "gfw-swl",
+      flipUnit: () => this.setState({ unit: unit === "mmol" ? "mg" : "mmol" }),
+      darkOn: dark ? "true" : "false",
+      themeLabel: dark ? "Sombre" : "Clair",
+      themeSwCls: dark ? "gfw-sw on" : "gfw-sw",
+      themeOffCls: dark ? "gfw-swl" : "gfw-swl on",
+      themeOnCls: dark ? "gfw-swl on" : "gfw-swl",
+      flipTheme: () => this.setState({ theme: dark ? "clair" : "sombre" })
+    };
+  }
+}
+</script>
+</body>
+</html>

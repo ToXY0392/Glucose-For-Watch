@@ -2,8 +2,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Branch** | `sandbox/mobile-app` |
-| **Status** | long-lived lane; activate for scoped mobile work |
+| **Branch** | none permanent (`sandbox/mobile-app` retired 2026-12-08) · short-lived `feat/bloc-*` or `fix/bloc-*` from `develop/integration` |
+| **Status** | path scope |
 | **Skill** | `glucose-for-watch-mobile-app-scope` |
 | **Scope file** | [.cursor/workspace-scopes/mobile-app.scope.md](../../.cursor/workspace-scopes/mobile-app.scope.md) |
 
@@ -34,10 +34,4 @@ If B.4 touches `feature/sync/**`, use a short-lived `feat/bloc-*` branch with th
 
 ```bash
 ./gradlew :mobile:assembleDebug :mobile:test
-```
-
-## Rebase (weekly while active)
-
-```bash
-git fetch origin && git rebase origin/develop/integration
 ```
