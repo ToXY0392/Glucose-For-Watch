@@ -25,7 +25,7 @@
 - [x] **Docs hub** — [docs/index.md](../index.md) with plan + GitHub links
 - [x] **PR checklist** — [PR-CHECKLIST.md](PR-CHECKLIST.md) + [.github/pull_request_template.md](../../.github/pull_request_template.md)
 - [x] **Stability docs** — [STABILITY-GATES.md](STABILITY-GATES.md) · [stability-signoff-template.md](../qa/stability-signoff-template.md)
-- [x] **GitHub setup guides** — [GITHUB-SETUP.md](GITHUB-SETUP.md) · [GITHUB-PROJECT-UI-GUIDE.md](GITHUB-PROJECT-UI-GUIDE.md)
+- [x] **GitHub setup guides** — [GITHUB-SETUP.md](GITHUB-SETUP.md)
 - [x] **pr-author skill** — `.claude/skills/glucose-for-watch-pr-author/` · tracked as AUTO-9 ([#21](https://github.com/ToXY0392/Glucose-For-Watch/issues/21))
 
 ---
@@ -102,9 +102,6 @@ Do **not** start until **G-M7** ✅.
 
 # Or invoke skill (reads report + edits DOC-BACKLOG + PROGRESS cross-checks)
 # @glucose-for-watch-doc-backlog-sync
-
-# GitHub Project (pair with glucose-for-watch-github-project-sync)
-.\scripts\dev\update_github_project_board.ps1 -ProjectNumber 1
 ```
 
 **Checklist:**

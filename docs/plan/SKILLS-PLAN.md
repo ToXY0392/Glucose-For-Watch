@@ -30,7 +30,7 @@ CI job **Verify agent skills** (`.github/workflows/ci.yml`) runs `--lint`, `--ch
 
 | Auto (agent may load it) | Manual only (`disable-model-invocation: true`) |
 |--------------------------|-----------------------------------------------|
-| Guards, scopes, PR author/gatekeeper, repo hygiene, sync health, theme, Dependabot triage, third-party skills | Skills that hit the network, GitHub or ADB, or run long: dependency advisor, vendor/security watch, doc drift, doc backlog sync, GitHub project sync, maintenance run, USB handoff |
+| Guards, scopes, PR author/gatekeeper, repo hygiene, sync health, theme, Dependabot triage, third-party skills | Skills that hit the network, GitHub or ADB, or run long: dependency advisor, vendor/security watch, doc drift, doc backlog sync, maintenance run, USB handoff |
 
 **Scopes:** only `sandbox/design`, `sandbox/documentation` and `sandbox/updates` lock by branch. Every other scope applies by the paths a short-lived branch touches. `glucose-for-watch-sandbox-guard` routes.
 

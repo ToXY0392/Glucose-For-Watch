@@ -1,4 +1,4 @@
-> **Status 2026-05-26:** issues #1–#12 created · labels + milestones OK · Project UI manual (`project` scope required on token).
+> **Status 2026-05-26:** issues #1–#12 created · labels + milestones OK.
 
 ## Created issues
 
@@ -9,17 +9,6 @@
 | [#3](https://github.com/ToXY0392/Glucose-For-Watch/issues/3) | [bloc-c] C.7 - 8h overnight soak |
 | [#4](https://github.com/ToXY0392/Glucose-For-Watch/issues/4) | [incident] FGS crash 2026-05-25 |
 | [#5-#12](https://github.com/ToXY0392/Glucose-For-Watch/issues) | P1/P2 blocs A, M, B, C, D |
-
-## GitHub Project (2 min UI)
-
-Current git token lacks **`project`** scope. Create the board manually:
-
-1. https://github.com/ToXY0392/Glucose-For-Watch → **Projects** → **New project**
-2. Name: `Glucose For Watch v0.5 to v0.6`
-3. **Board** template · columns: Backlog → Ready → In Progress → In Review → QA Hardware → Gate Ready → Done
-4. **Add items** → select issues #1–#12
-
-Or after adding `project` scope to the token: `powershell scripts/dev/bootstrap_github.ps1` (Project section).
 
 ---
 
@@ -65,11 +54,5 @@ gh issue create --repo ToXY0392/Glucose-For-Watch \
   --label "bloc-x,gate-blocker,sync-critical,hardware-qa" \
   --body "Gate G-X · see ACTION-PLAN X.3"
 ```
-
-## GitHub Project
-
-1. **Projects → New** → `Glucose For Watch — v0.5 → v0.6`
-2. Columns: Backlog → Ready → In Progress → In Review → QA Hardware → Gate Ready → Done
-3. Add the P0 issues above
 
 See [GITHUB-SETUP.md](GITHUB-SETUP.md) for full details.

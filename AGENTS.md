@@ -99,7 +99,6 @@ Source: [.claude/skills/](.claude/skills/) · plan and policy: [docs/plan/SKILLS
 | Vendor watch, CVEs, CHANGELOG upstream section | `glucose-for-watch-vendor-security-watch` |
 | Doc drift vs official docs | `glucose-for-watch-doc-drift-checker` |
 | Sync DOC-BACKLOG + QA evidence | `glucose-for-watch-doc-backlog-sync` |
-| Project board + PROGRESS sync | `glucose-for-watch-github-project-sync` |
 | Recurring maintenance packs (quick / full / release) | `glucose-for-watch-maintenance-run` |
 | USB detach → developer handoff (soak sessions) | `glucose-for-watch-usb-detach-handoff-writer` |
 

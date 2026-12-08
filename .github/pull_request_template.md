@@ -63,4 +63,3 @@
 ## After merge
 
 - [ ] Update [docs/plan/PROGRESS.md](docs/plan/PROGRESS.md) if gate/scoreboard impacted
-- [ ] Close / update linked GitHub Project card

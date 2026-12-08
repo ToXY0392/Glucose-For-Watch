@@ -1,6 +1,6 @@
 # GitHub Setup Plan — Glucose For Watch
 
-> **Role:** step-by-step guide to configure the GitHub repository and a **GitHub Project** aligned with [ACTION-PLAN.md](ACTION-PLAN.md), [PROGRESS.md](PROGRESS.md), and [STABILITY-GATES.md](STABILITY-GATES.md).  
+> **Role:** step-by-step guide to configure the GitHub repository aligned with [ACTION-PLAN.md](ACTION-PLAN.md), [PROGRESS.md](PROGRESS.md), and [STABILITY-GATES.md](STABILITY-GATES.md).  
 > **Context:** sideload PC app · solo dev · critical path v0.5.0 → v0.6.0 · phone→watch sync is sacred.
 
 ---
@@ -12,7 +12,6 @@
 3. [Phase 1 — Branches](#3-phase-1--branches)
 4. [Phase 2 — Labels and milestones](#4-phase-2--labels-and-milestones)
 5. [Phase 3 — Issues and PRs](#5-phase-3--issues-and-prs)
-6. [Phase 4 — GitHub Project](#6-phase-4--github-project)
 7. [Phase 5 — Automations](#7-phase-5--automations)
 7. [Phase 6 — Security and release](#8-phase-6--security-and-release)
 8. [Phase 7 — CI and checks](#9-phase-7--ci-and-checks)
@@ -38,9 +37,7 @@ GitHub Repo (Glucose For Watch)
 │   └── {feat|fix|docs|qa}/bloc-* ← short-lived work branches
 ├── Issues                ← 1 issue = 1 atomic task (X.5a, C.7…)
 ├── Pull Requests         ← 1 PR = 1 block or measurable sub-goal
-├── Milestones            ← v0.5.0 · v0.6.0
-└── GitHub Project        ← Kanban orchestration + gates + KPI
-         ↕ weekly sync
+└── Milestones            ← v0.5.0 · v0.6.0
 docs/plan/PROGRESS.md     ← KPI source-of-truth scoreboard
 docs/qa/                  ← hardware evidence (soak, incidents)
 ```
@@ -51,10 +48,9 @@ docs/qa/                  ← hardware evidence (soak, incidents)
 |---|----------|------------------------|
 | P1 | Stability before features | Milestone v0.5.0 before v0.6.0; label `gate-blocker` |
 | P2 | One PR = one goal | Branch `fix/bloc-x-*` · linked issue · PR template |
-| P3 | Proof before merge | CI checks + PR checklist + QA Hardware column |
+| P3 | Proof before merge | CI checks + PR checklist |
 | P4 | Soak required | Issue C.7 · Evidence field · milestone v0.5.0 |
 | P6 | Sync = sacred contract | Label `sync-critical` · S1–S3 retest auto-created |
-| P7 | Solo dev sequenced | Limited Project · no unnecessary columns |
 
 ### Related documents
 
@@ -274,98 +270,11 @@ Issue #42 [bloc-x] X.5a
     ↓ merge
 PROGRESS.md scoreboard updated
 docs/qa/soak-runs/… if hardware
-Project card → Done
 ```
 
 ---
 
-## 6. Phase 4 — GitHub Project
-
-### 6.1 Creation
-
-1. Repo → **Projects** → **New project**
-2. Template: **Team backlog** (or empty Board)
-3. Name: **`Glucose For Watch — post-v0.6`**
-4. Link to repo `Glucose-For-Watch`
-
-### 6.2 Columns (Board view)
-
-| Column | Definition of Ready | Definition of Done |
-|---------|---------------------|------------------|
-| **Backlog** | Issue created · block identified | — |
-| **Ready** | Upstream gate OK · branch named | — |
-| **In Progress** | Active dev · draft PR possible | — |
-| **In Review** | PR open · CI green | — |
-| **QA Hardware** | Sync/wear touch · adb required | smoke + seq noted |
-| **Gate Ready** | stability-gate PASS · gate criteria checked | — |
-| **Done** | PR merged · PROGRESS updated | evidence linked |
-
-**Solo rule:** max **2** In Progress cards (critical path focus).
-
-### 6.3 Custom fields (Project settings → Fields)
-
-| Field | Type | Options / notes |
-|-------|------|-----------------|
-| **Bloc** | Single select | S, X, A, M, B, C, D, F0, F1, F2, F3, F4, F5 |
-| **Gate** | Single select | G-X, G-A, G-M, G-B, G-C, G-D, G-M7, G-F0…G-F3, G-M8 |
-| **KPI** | Multi select | K1, K2, K3, K4, K5, K6, K7, K8 |
-| **Sync touch** | Checkbox | Triggers QA Hardware column |
-| **Hardware QA** | Checkbox | Phone + watch required |
-| **Effort (h)** | Number | From ACTION-PLAN |
-| **Branch** | Text | e.g. `fix/bloc-x-fgs-crash` |
-| **Evidence** | URL | Link to docs/qa/ or issue comment |
-
-### 6.4 Project views
-
-#### View A — **Board** (daily)
-
-- Layout: Board
-- Group by: Status (columns §6.2)
-- Filter: `status != Done` OR `updated:>@today-14d`
-
-#### View B — **Gates & KPI** (weekly)
-
-- Layout: Table
-- Columns: Title · Bloc · Gate · KPI · Sync touch · Milestone · Assignee
-- Sort: Gate (custom order G-X first) · Priority
-- Filter: Milestone = v0.5.0
-
-#### View C — **Roadmap** (planning)
-
-- Layout: Roadmap
-- Date field: **Target date** (aligned with S1–S8 calendar)
-- Group: Milestone
-- Items: whole blocks + milestones C.7 · M7 · M8
-
-#### View D — **QA & Incidents**
-
-- Layout: Table
-- Filter: label `hardware-qa` OR `incident-p0` OR Bloc = C
-- Columns: Title · Evidence · Gate · Status
-
-### 6.5 Project ↔ PROGRESS.md sync
-
-| Where | What | Frequency |
-|----|------|-----------|
-| GitHub Project | Card status · In Progress · Done | real-time |
-| PROGRESS.md | Gates scoreboard · KPI · dates | **weekly** (Monday ritual) |
-| STABILITY-GATES.md | Criteria (rarely modified) | if new gate |
-| docs/qa/ | Soak/incident evidence | after each session |
-
-**Do not duplicate** task detail: ACTION-PLAN remains the spec; the Project is the **dashboard**.
-
----
-
 ## 7. Phase 5 — Automations
-
-### 7.1 Project workflows (Settings → Workflows)
-
-| Workflow | Trigger | Action |
-|----------|---------|--------|
-| Item added to project | Issue added | Status = Backlog |
-| Item closed | Issue closed | Status = Done |
-| PR merged | Linked issue | Status = Done · comment |
-| Item labeled `sync-critical` | Label added | Sync touch = checked |
 
 ### 7.2 Manual suggestions (solo dev)
 
@@ -373,7 +282,6 @@ After merging a PR that touches sync:
 
 1. Create follow-up issue: `[bloc-s] S1–S3 retest post-PR #N`
 2. Label `sync-critical` · `hardware-qa`
-3. QA Hardware column
 
 ### 7.3 Dependabot (`.github/dependabot.yml`)
 
@@ -458,7 +366,7 @@ on:
 Not enforceable on GitHub without self-hosted runner:
 
 - `stability-gate.ps1` → manual PR checklist
-- `hardware-smoke.ps1` → Project QA Hardware column
+- `hardware-smoke.ps1` → manual PR checklist
 
 ### 9.4 GitHub Actions (public repo)
 
@@ -502,7 +410,7 @@ X → A → (M ∥ prep B) → B → C → D → merge integrate → main → v0
 
 ## 11. Initial backlog to import
 
-Create these issues **in order** and add them to the Project (milestone v0.5.0 except F*).
+Create these issues **in order** (milestone v0.5.0 except F*).
 
 ### P0 — Immediate blockers
 
@@ -546,10 +454,8 @@ Create these issues **in order** and add them to the Project (milestone v0.5.0 e
 
 ### Monday (15 min)
 
-- [ ] Open Project **Gates & KPI** view
 - [ ] Update [PROGRESS.md](PROGRESS.md) scoreboard
 - [ ] Pick **1 block** + **1 gate** for end of week
-- [ ] Max 2 cards → In Progress
 - [ ] `adb devices -l` · phone + watch OK
 
 ### Before each PR
@@ -562,12 +468,11 @@ Create these issues **in order** and add them to the Project (milestone v0.5.0 e
 ### Friday (30 min)
 
 - [ ] Block gate checked or deferred (comment why on issue)
-- [ ] Done cards · evidence URL filled in
 - [ ] Hardware session → file in `docs/qa/sessions/` or `soak-runs/`
 
 ### Overnight soak (C.7)
 
-- [ ] Issue C.7 → In Progress · label `hardware-qa`
+- [ ] Issue C.7 · label `hardware-qa`
 - [ ] Morning: sign-off template · close issue · PROGRESS K2 ✅
 
 ---
@@ -593,11 +498,6 @@ Create these issues **in order** and add them to the Project (milestone v0.5.0 e
 ### Phase 3 — Issues & PRs
 - [ ] Templates bloc_task + incident_p0
 - [ ] PR template aligned with checklist
-
-### Phase 4 — Project
-- [ ] Project created · 4 views
-- [ ] Bloc · Gate · KPI · Evidence fields
-- [ ] P0 backlog imported (§11)
 
 ### Phase 5–7 — Automation & CI
 - [ ] Dependabot configured

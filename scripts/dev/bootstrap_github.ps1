@@ -1,4 +1,4 @@
-# One-shot GitHub bootstrap: labels, milestones, issues, project.
+# One-shot GitHub bootstrap: labels, milestones, issues.
 param(
     [string]$Repo = "ToXY0392/Glucose-For-Watch"
 )
@@ -82,22 +82,5 @@ foreach ($i in $issues) {
     $issueUrls += "https://github.com/$Repo/issues/$num"
 }
 
-Write-Host "=== Project ==="
-$projectTitle = "Glucose For Watch v0.5 to v0.6"
-$projectList = gh project list --owner ToXY0392 --format json | ConvertFrom-Json
-$project = $projectList.projects | Where-Object { $_.title -eq $projectTitle } | Select-Object -First 1
-if (-not $project) {
-    $project = gh project create --owner ToXY0392 --title $projectTitle --format json | ConvertFrom-Json
-    Write-Host "Project created #$($project.number)"
-} else {
-    Write-Host "Project exists #$($project.number)"
-}
-
-$projectNum = $project.number
-foreach ($url in $issueUrls) {
-    gh project item-add $projectNum --owner ToXY0392 --url $url 2>$null
-}
-
 Write-Host "=== Done ==="
-Write-Host "Project: https://github.com/users/ToXY0392/projects/$projectNum"
 Write-Host "Repo: https://github.com/$Repo"
