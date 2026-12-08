@@ -89,6 +89,7 @@ class GlucoseComplicationDataFactoryTest {
                 type = ComplicationType.RANGED_VALUE,
                 payload = payload,
                 tapAction = null,
+                contentDescription = "Glycémie actuelle",
             )
 
         assertEquals("6.7", payload.display.valueText)

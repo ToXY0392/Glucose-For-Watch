@@ -3,6 +3,7 @@ package com.glucoseforwatch.wear.tile
 import android.content.Context
 import android.util.Log
 import com.google.android.gms.wearable.Wearable
+import com.glucoseforwatch.wear.R
 import com.glucoseforwatch.wear.complication.ComplicationUpdateNotifier
 import com.glucoseforwatch.wear.data.GlucoseCache
 import com.glucoseforwatch.wear.data.GlucoseKeys
@@ -24,7 +25,7 @@ internal object GlucoseSyncRequestExecutor {
                 val phoneNodes = nodes.map { PhoneNode(it.id, it.displayName, it.isNearby) }
                 val nodeId = PhoneTargetResolver.selectPhoneNodeId(phoneNodes, cache.lastPhoneNodeId())
                 if (nodeId == null) {
-                    fail(appContext, cache, healthMonitor, "Téléphone indisponible")
+                    fail(appContext, cache, healthMonitor, appContext.getString(R.string.wear_phone_unavailable))
                     return@addOnSuccessListener
                 }
 
@@ -41,11 +42,11 @@ internal object GlucoseSyncRequestExecutor {
                         Log.d(TAG, "refresh_request_sent node=$nodeId")
                     }
                     .addOnFailureListener {
-                        fail(appContext, cache, healthMonitor, "Échec de synchro")
+                        fail(appContext, cache, healthMonitor, appContext.getString(R.string.wear_refresh_failed))
                     }
             }
             .addOnFailureListener {
-                fail(appContext, cache, healthMonitor, "Téléphone indisponible")
+                fail(appContext, cache, healthMonitor, appContext.getString(R.string.wear_phone_unavailable))
             }
     }
 
