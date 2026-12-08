@@ -28,11 +28,14 @@ tasks.register("installGlucoseForWatchDebug") {
     description = "assembleDebug (mobile + wear) puis adb install sur phone et montre configurés"
     dependsOn(":mobile:assembleDebug", ":wear:assembleDebug")
 
+    // Resolved at configuration time: the configuration cache forbids Project access in doLast.
+    val rootDir = layout.projectDirectory
+
     doLast {
         val props =
             Properties().apply {
                 val f =
-                    rootProject.layout.projectDirectory
+                    rootDir
                         .file("local.properties")
                         .asFile
                 if (f.isFile) f.inputStream().use { load(it) }
@@ -73,11 +76,11 @@ tasks.register("installGlucoseForWatchDebug") {
                 )
 
         val mobileApk =
-            rootProject.layout.projectDirectory
+            rootDir
                 .file("mobile/build/outputs/apk/debug/mobile-debug.apk")
                 .asFile
         val wearApk =
-            rootProject.layout.projectDirectory
+            rootDir
                 .file("wear/build/outputs/apk/debug/wear-debug.apk")
                 .asFile
         if (!mobileApk.isFile) error("APK mobile introuvable : ${mobileApk.absolutePath}")
