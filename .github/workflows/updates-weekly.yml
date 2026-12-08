@@ -1,0 +1,41 @@
+name: Weekly update scan
+
+# Monday report of what Dependabot cannot see, plus the sandbox/updates batch state.
+# Opens one issue "[updates] week N". Reports only; the batch PR is opened from the issue's
+# link (a pull request opened by the Actions token would not run CI).
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scan:
+    name: Scan and open the weekly issue
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Scan and open issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TITLE="[updates] week $(date -u +%G-W%V)"
+          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')"
+          if [[ -n "$EXISTING" ]]; then
+            echo "Issue already exists: #$EXISTING"
+            exit 0
+          fi
+          BODY_FILE="$(mktemp)"
+          bash scripts/dev/update_scan.sh > "$BODY_FILE"
+          cat "$BODY_FILE" >> "$GITHUB_STEP_SUMMARY"
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "$TITLE" \
+            --label "bloc-s,area:infra" \
+            --body-file "$BODY_FILE"

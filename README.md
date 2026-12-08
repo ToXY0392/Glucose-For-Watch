@@ -140,7 +140,7 @@ Details: [privacy policy](docs/legal/privacy-policy.md) (French) · [security po
 ## Coming next
 
 1. 🎨 **Visual upgrade**: a branch from `sandbox/design`, where the new look is drawn on the mockup first, then ported to the app.
-2. 🔄 **Update service**: one branch where every update of the app and its tools (libraries, Kotlin/AGP/Gradle, Android SDK, JDK, CI actions, agent skills) is gathered, tested and sent as one batch. Proposal: [docs/plan/UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md).
+2. 🔄 **Update service**: one branch where every update of the app and its tools (libraries, Kotlin/AGP/Gradle, Android SDK, JDK, CI actions, agent skills) is gathered, tested and sent as one batch. In place since 2026-12-08 (`sandbox/updates`, weekly): [docs/plan/UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md).
 
 ## Contributing
 

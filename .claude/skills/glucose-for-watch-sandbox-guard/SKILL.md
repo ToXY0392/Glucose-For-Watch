@@ -7,7 +7,7 @@ description: Routes agent work in Glucose For Watch to the right scope skill fro
 
 ## Goal
 
-Keep every change inside one scope. Two sandboxes are permanent (`sandbox/design`, `sandbox/documentation`); the other scopes apply by **path** on short-lived branches. Model: [WORKSPACE.md](../../../docs/plan/WORKSPACE.md).
+Keep every change inside one scope. Three sandboxes are permanent (`sandbox/design`, `sandbox/documentation`, `sandbox/updates`); the other scopes apply by **path** on short-lived branches. Model: [WORKSPACE.md](../../../docs/plan/WORKSPACE.md).
 
 ## Step 1 — Branch
 
@@ -19,6 +19,7 @@ git branch --show-current
 |--------|------|
 | `sandbox/design` | Locked to `glucose-for-watch-design-scope` |
 | `sandbox/documentation` | Locked to `glucose-for-watch-documentation-scope` |
+| `sandbox/updates` | Locked to `glucose-for-watch-updates-scope` |
 | any other `sandbox/*` | Retired — stop and ask; do not recreate without an explicit decision |
 | `feat/`, `fix/`, `docs/`, `test/`, `chore/`, `qa/` (`{type}/bloc-{id}-{slug}`) | No branch lock — go to Step 2 |
 | `develop/integration`, `main` | Do not commit directly — create a short-lived branch |
@@ -39,7 +40,7 @@ git status --short
 | `docs/qa/**`, `scripts/qa/**` | `glucose-for-watch-qa-hardware-scope` |
 | `docs/**` (other), `AGENTS.md`, `.claude/**`, `.cursor/**` | `glucose-for-watch-documentation-scope` |
 
-Several scopes in one branch → the change is probably two PRs: suggest `split-to-prs`. Infra-only paths (`.github/**`, root Gradle, `scripts/dev/**`) need a dedicated `chore/` branch and the user's go-ahead.
+Several scopes in one branch → the change is probably two PRs: suggest `split-to-prs`. Infra-only paths (`.github/**`, root Gradle, `scripts/dev/**`) need a dedicated `chore/` branch and the user's go-ahead. Version bumps only (libraries, wrapper, SDK level, action versions, third-party skills) → `sandbox/updates` with `glucose-for-watch-updates-scope`.
 
 Scope files: [.cursor/workspace-scopes/](../../../.cursor/workspace-scopes/)
 
@@ -64,7 +65,7 @@ git fetch origin
 git switch sandbox/documentation
 git merge --ff-only origin/develop/integration || git merge origin/develop/integration
 git push origin sandbox/documentation
-# same for sandbox/design
+# same for sandbox/design and sandbox/updates
 ```
 
 Hub: [docs/plan/WORKSPACE.md](../../../docs/plan/WORKSPACE.md)

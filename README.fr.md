@@ -138,7 +138,7 @@ Détails : [politique de confidentialité](docs/legal/privacy-policy.md) · [pol
 ## À venir
 
 1. 🎨 **Évolution visuelle** : une branche partie de `sandbox/design`, où le nouveau look est d’abord dessiné sur la maquette, puis porté dans l’appli.
-2. 🔄 **Service de mise à jour** : une branche où arrivent toutes les mises à jour de l’appli et de ses outils (bibliothèques, Kotlin/AGP/Gradle, SDK Android, JDK, actions CI, skills des agents), testées puis envoyées en un seul lot. Proposition : [docs/plan/UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md) (en anglais).
+2. 🔄 **Service de mise à jour** : une branche où arrivent toutes les mises à jour de l’appli et de ses outils (bibliothèques, Kotlin/AGP/Gradle, SDK Android, JDK, actions CI, skills des agents), testées puis envoyées en un seul lot. En place depuis le 2026-12-08 (`sandbox/updates`, chaque semaine) : [docs/plan/UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md) (en anglais).
 
 ## Contribuer
 

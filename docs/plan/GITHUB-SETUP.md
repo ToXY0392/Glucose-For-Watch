@@ -34,6 +34,7 @@ GitHub Repo (Glucose For Watch)
 │   ├── develop/integration     ← hub: daily integration and CI
 │   ├── sandbox/design          ← permanent design lane (mockup + docs/design)
 │   ├── sandbox/documentation   ← permanent documentation lane
+│   ├── sandbox/updates         ← permanent update lane (Dependabot target, weekly batch)
 │   └── {feat|fix|docs|qa}/bloc-* ← short-lived work branches
 ├── Issues                ← 1 issue = 1 atomic task (X.5a, C.7…)
 ├── Pull Requests         ← 1 PR = 1 block or measurable sub-goal
@@ -117,8 +118,9 @@ git rm --cached .android-user-home/debug.keystore.lock .tmp-protolayout-classes.
 | `develop/integration` | protected | Daily integration · CI | `main` (post-gate) |
 | `sandbox/design` | permanent | Mockup (`design/`), design rules (`docs/design/`) | `develop/integration` |
 | `sandbox/documentation` | permanent | Plans, guides, agent rules | `develop/integration` |
+| `sandbox/updates` | permanent | Version bumps, Dependabot target ([UPDATE-SERVICE.md](UPDATE-SERVICE.md)) | `develop/integration` (weekly batch) |
 | `{type}/bloc-{id}-{slug}` | short-lived | Single-goal PR from integration | `develop/integration` |
-| `dependabot/*` | automated, temporary | Dependency update PRs | PR target |
+| `dependabot/*` | automated, temporary | Dependency update PRs | `sandbox/updates` |
 
 Mobile, wear, sync and QA scopes are maintained as guides, not permanent branches. See [WORKSPACE.md](WORKSPACE.md) for scope routing and branch workflow.
 
@@ -148,7 +150,7 @@ The migration from `rebuild` is complete. `develop/integration` is the current i
 | Branch kind | Lifecycle |
 |----------------|----------|
 | `main`, `develop/integration` | Protected; changes only through pull requests and required CI |
-| `sandbox/design`, `sandbox/documentation` | Permanent; brought up to date after each merge into `develop/integration` |
+| `sandbox/design`, `sandbox/documentation`, `sandbox/updates` | Permanent; brought up to date after each merge into `develop/integration` |
 | `release/…` | Short-lived; `develop/integration` → `main`, delete after merge |
 | `{type}/bloc-*` | Short-lived; delete after merge |
 | `dependabot/*` | Keep while its PR is open; delete after merge or closure |

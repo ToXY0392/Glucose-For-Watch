@@ -36,10 +36,11 @@ Entry point for coding agents (Claude Code and Cursor) working on this repositor
 | `develop/integration` | Hub: every change lands here first | — |
 | `sandbox/design` | All design: mockup (`design/mockup/`, saved at the end of each design session) + `docs/design/` | `glucose-for-watch-design-scope` |
 | `sandbox/documentation` | All other docs, skills, rules | `glucose-for-watch-documentation-scope` |
+| `sandbox/updates` | Update service: Dependabot target, every version bump, weekly batch PR ([UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md)) | `glucose-for-watch-updates-scope` |
 
 Hub: [docs/plan/WORKSPACE.md](docs/plan/WORKSPACE.md) · Router: `glucose-for-watch-sandbox-guard`
 
-Code goes on a short-lived `feat/`, `fix/`, `chore/`, `test/` or `qa/` branch with its doc update. After each merge into `develop/integration`, bring both sandboxes up to date (merge, never rebase or force-push). Create another permanent branch only by explicit decision.
+Code goes on a short-lived `feat/`, `fix/`, `chore/`, `test/` or `qa/` branch with its doc update. After each merge into `develop/integration`, bring the three sandboxes up to date (merge, never rebase or force-push). Create another permanent branch only by explicit decision.
 
 ## Rules (always apply)
 
@@ -85,6 +86,7 @@ Source: [.claude/skills/](.claude/skills/) · plan and policy: [docs/plan/SKILLS
 | `mobile/` | `glucose-for-watch-mobile-app-scope` |
 | `design/` + `docs/design/` · permanent `sandbox/design` | `glucose-for-watch-design-scope` |
 | docs + agent config · permanent `sandbox/documentation` | `glucose-for-watch-documentation-scope` |
+| version bumps (libraries, wrapper, SDK, actions, third-party skills) · permanent `sandbox/updates` | `glucose-for-watch-updates-scope` |
 | `wear/` | `glucose-for-watch-wear-app-scope` |
 | `feature/sync`, datalayer contract, core model | `glucose-for-watch-sync-platform-scope` |
 | `docs/qa/`, `scripts/qa/` | `glucose-for-watch-qa-hardware-scope` |
