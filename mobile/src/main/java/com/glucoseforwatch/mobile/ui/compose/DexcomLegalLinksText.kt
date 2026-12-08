@@ -1,16 +1,19 @@
 package com.glucoseforwatch.mobile.ui.compose
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.sp
 import com.glucoseforwatch.mobile.R
+import com.glucoseforwatch.mobile.ui.theme.BlePalette
 
 object DexcomLegalDocumentType {
     const val CGU = "cgu"
@@ -29,15 +32,14 @@ fun DexcomLegalLinksText(
     val betweenFirst = stringResource(R.string.dexcom_links_comma)
     val betweenLast = stringResource(R.string.dexcom_links_and)
 
-    val bodyStyle =
-        MaterialTheme.typography.bodyMedium.copy(
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    val plainStyle = SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)
+    // App theme (mockup 2026-12-08): grey text, links in the button grey, medium weight, underlined.
+    val bodyStyle = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, color = BlePalette.InkSecondary)
+    val plainStyle = SpanStyle(color = BlePalette.InkSecondary)
     val linkStyle =
         SpanStyle(
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Medium,
+            color = BlePalette.Icon,
+            textDecoration = TextDecoration.Underline,
         )
 
     val annotatedText =
