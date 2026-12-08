@@ -6,16 +6,17 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import com.glucoseforwatch.feature.dexcomshare.DexcomShareClient
@@ -39,6 +40,7 @@ import com.glucoseforwatch.mobile.ui.compose.DexcomEntryScreen
 import com.glucoseforwatch.mobile.ui.compose.DexcomEntryUiState
 import com.glucoseforwatch.mobile.ui.compose.DexcomLegalDocumentType
 import com.glucoseforwatch.mobile.settings.DisplaySettingsStore
+import com.glucoseforwatch.mobile.ui.theme.BleTheme
 import com.glucoseforwatch.mobile.ui.theme.GlucoseForWatchTheme
 import com.glucoseforwatch.mobile.ui.theme.bleSystemBarStyle
 import com.glucoseforwatch.mobile.ui.theme.isDark
@@ -70,14 +72,13 @@ class DexcomEntryActivity : ComponentActivity() {
         refreshState()
 
         // Saved Clair / Sombre mode, like the other screens; bar icons match it.
-        val dark = DisplaySettingsStore(this).loadAppearanceMode().isDark()
+        val mode = DisplaySettingsStore(this).loadAppearanceMode()
+        val dark = mode.isDark()
         val barStyle = bleSystemBarStyle(dark)
         enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
         setContent {
             GlucoseForWatchTheme(dark = dark) {
-                Scaffold(
-                    snackbarHost = { SnackbarHost(snackbarHostState) },
-                ) { padding ->
+                BleTheme(mode) { Box(Modifier.fillMaxSize()) {
                     DexcomEntryScreen(
                         state = uiState,
                         serverOptions =
@@ -103,21 +104,21 @@ class DexcomEntryActivity : ComponentActivity() {
                         onDocumentClick = { documentType ->
                             when (documentType) {
                                 DexcomLegalDocumentType.CGU ->
-                                    startActivity(Intent(this, CguActivity::class.java))
+                                    startActivity(Intent(this@DexcomEntryActivity, CguActivity::class.java))
                                 DexcomLegalDocumentType.PRIVACY ->
-                                    startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+                                    startActivity(Intent(this@DexcomEntryActivity, PrivacyPolicyActivity::class.java))
                                 DexcomLegalDocumentType.MEDICAL ->
-                                    startActivity(Intent(this, MedicalWarningActivity::class.java))
+                                    startActivity(Intent(this@DexcomEntryActivity, MedicalWarningActivity::class.java))
                             }
                         },
                         onBack = { finish() },
-                        modifier =
-                            Modifier
-                                .fillMaxSize()
-                                .padding(padding)
-                                .background(MaterialTheme.colorScheme.background),
+                        modifier = Modifier.fillMaxSize(),
                     )
-                }
+                    SnackbarHost(
+                        snackbarHostState,
+                        Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.safeDrawing),
+                    )
+                } }
             }
         }
     }

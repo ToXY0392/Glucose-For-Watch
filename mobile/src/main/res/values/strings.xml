@@ -151,7 +151,6 @@
     <string name="onboarding_done">C’est fait</string>
     <string name="onboarding_configure_title">Configurer la montre</string>
     <string name="onboarding_prepare_subtitle">1. Préparer la montre</string>
-    <string name="onboarding_prepare_body">À faire une seule fois, sur la montre.</string>
     <string name="onboarding_prepare_step1_a">"Paramètres › Système › À propos › Versions : touchez "</string>
     <string name="onboarding_prepare_step1_b">Numéro de build</string>
     <string name="onboarding_prepare_step1_c">" 7 fois"</string>
@@ -162,15 +161,14 @@
     <string name="onboarding_prepare_step3_b">Associer un nouvel appareil</string>
     <string name="onboarding_same_wifi">Montre et téléphone sur le même Wi-Fi</string>
     <string name="onboarding_configure">Configurer</string>
-    <string name="onboarding_code_subtitle">2. Taper le code de la montre</string>
-    <string name="onboarding_code_body">Sur la montre, touchez « Associer un nouvel appareil », puis tapez ici le code à 6 chiffres affiché.</string>
+    <string name="onboarding_code_subtitle">2. Taper le code à 6 chiffres</string>
     <string name="onboarding_code_label">Code d’association</string>
     <string name="onboarding_code_description">Code d’association, 6 chiffres</string>
     <string name="onboarding_watch_found_wifi">%1$s trouvée sur le Wi-Fi</string>
     <string name="onboarding_watch_not_found">Montre introuvable : même Wi-Fi ? Débogage sans fil activé ? Code affiché sur la montre ?</string>
     <string name="onboarding_watch_searching_wifi">Recherche de la montre sur le Wi-Fi…</string>
     <string name="onboarding_configuring">Configuration de la montre…</string>
-    <string name="onboarding_configuring_body">Cela prend en général moins d’une minute.</string>
+    <string name="onboarding_configuring_body">Cela prend environ 1 minute.</string>
     <string name="onboarding_tip_watch_on">Gardez la montre allumée, près du téléphone.</string>
     <string name="onboarding_tip_same_wifi">Restez sur le même Wi-Fi.</string>
     <string name="onboarding_tip_wireless_debug">Laissez le débogage sans fil activé sur la montre.</string>

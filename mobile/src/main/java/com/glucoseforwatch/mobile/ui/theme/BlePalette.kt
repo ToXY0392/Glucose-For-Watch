@@ -104,7 +104,8 @@ internal val LightBleColors =
         wordEnd = Color(0xFFA68B00),
         icon = Color(0xFF45494E),
         rim = Color.White,
-        glow = Color(0x733C4043),
+        // Light white halo under cards and buttons (mockup: rgba(255,255,255,0.4)).
+        glow = Color(0x66FFFFFF),
         fillStart = Color(0xEBFFFFFF),
         fillEnd = Color(0xEBFFFFFF),
     )
