@@ -465,6 +465,8 @@ internal val NOTICE_SECTIONS_EN =
                         "**Sensor out of range**: move the phone closer to the sensor.",
                         "**Bluetooth off**: tap “Turn on Bluetooth” on the home screen.",
                         "**Watch not connected**: check that it is on, near the phone, with Bluetooth on.",
+                        "**Complication does nothing when tapped** (after reinstalling): on the watch face, remove " +
+                            "it and add it again.",
                         "**Value not updating**: look at the time of the last reading and check in the Dexcom app.",
                         "**Before any care decision**: always check in the Dexcom app (see the medical warning).",
                     ),
