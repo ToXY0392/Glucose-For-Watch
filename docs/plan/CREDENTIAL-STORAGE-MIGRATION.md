@@ -1,6 +1,6 @@
 # Credential storage migration — plan
 
-> **Status: plan (2026-12-08), not started.** Project item C1. Needs a device test before merge.
+> **Status: done (2026-12-09).** Project item C1. Change from the plan: the old file is kept for one release (not deleted), so a failed migration loses nothing; the next release deletes it with `security-crypto`. Device: update over the installed build migrated on a Pixel 8a (no Share account there, so the switch moved; the Keystore encrypt path is covered by unit tests with a fake cipher only).
 
 ## Today
 
