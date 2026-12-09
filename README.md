@@ -47,20 +47,11 @@ The phone app listens to the sensor over Bluetooth, next to the official Dexcom 
 
 **You need:** an **Android 9+** phone, a **Wear OS** watch (API 30+) already paired with it, and a **Dexcom G7** in use with the Dexcom app on the same phone.
 
-<img alt="Step 1" src="https://img.shields.io/badge/1-Download-34A853?style=for-the-badge"><br>
-💻 On a computer, download **`glucose-for-watch-phone-<version>.apk`** from the [latest release](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (*Assets*).
-
-<img alt="Step 2" src="https://img.shields.io/badge/2-Copy-5DAE4A?style=for-the-badge"><br>
-🔌 Copy it to a USB-C stick (or a USB stick with an OTG adapter), or over a cable to the phone's *Downloads* folder.
-
-<img alt="Step 3" src="https://img.shields.io/badge/3-Install-7CB342?style=for-the-badge"><br>
-📱 On the phone, open the **Files** app, tap the APK, then **Install**.
-
-<img alt="Step 4" src="https://img.shields.io/badge/4-Set%20up-C0CA33?style=for-the-badge"><br>
-🧭 Open **Glucose For Watch** and follow the guided setup: watch, Bluetooth, background sending, Dexcom Share (optional).
-
-<img alt="Step 5" src="https://img.shields.io/badge/5-Show%20on%20the%20watch-F2B705?style=for-the-badge"><br>
-⌚ Add the **Glucose For Watch** tile or a complication to the watch face.
+1. **Download.** On a computer, get **`glucose-for-watch-phone-<version>.apk`** from the [latest release](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (*Assets*).
+2. **Copy.** Transfer it to a USB-C stick (or a USB stick with an OTG adapter), or over a cable to the phone's *Downloads* folder.
+3. **Install.** On the phone, open the **Files** app, tap the APK, then **Install**.
+4. **Set up.** Open **Glucose For Watch** and follow the guide: watch, Bluetooth, background sending, Dexcom Share (optional).
+5. **Display.** Add the **Glucose For Watch** tile or a complication to the watch face.
 
 <details>
 <summary>🛡️ <b>Android blocks the install?</b></summary>
