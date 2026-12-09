@@ -13,8 +13,8 @@
     @keyframes ping { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
     @media (prefers-reduced-motion: reduce) { .line { animation: none; stroke-dashoffset: 0; } .ping { animation: none; opacity: 0; } }
   </style>
-  <path class="track" d="M70 75 H250 l18 -38 l22 76 l18 -38 H420 l18 -30 l22 60 l18 -30 H600 l18 -38 l22 76 l18 -38 H810"/>
-  <path class="line"  d="M70 75 H250 l18 -38 l22 76 l18 -38 H420 l18 -30 l22 60 l18 -30 H600 l18 -38 l22 76 l18 -38 H810"/>
+  <path class="track" d="M70 75 H250 l18 -38 l22 76 l18 -38 H600 l18 -38 l22 76 l18 -38 H810"/>
+  <path class="line"  d="M70 75 H250 l18 -38 l22 76 l18 -38 H600 l18 -38 l22 76 l18 -38 H810"/>
   <!-- Sensor -->
   <circle class="ping" cx="70" cy="75" r="22"/>
   <circle class="node" cx="70" cy="75" r="22"/>
