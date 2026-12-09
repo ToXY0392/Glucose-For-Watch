@@ -30,7 +30,7 @@ done
 
 # Scan staged diff for obvious credential patterns (Dexcom / tokens in added lines)
 if git diff --cached | grep -E '^\+.*(password|Password|DEXCOM_|session[_-]?id|share[_-]?secret)' \
-  | grep -vE '^\+.*(R\.string|@string/|placeholder|example|TODO|PasswordVisualTransformation|onPasswordChange|passwordVisible|dexcom_password_|\.password|val password:|session id not found|sessionidnotfound|SyncNotificationAction\.DEXCOM_RECONNECT_REQUIRED|getProperty\("(store|key)Password"\)|autocomplete="current-password"|pwType|KEY_DEXCOM_|password\.(trim|isNotEmpty)|password == null|password: String|getString\("dexcom_password"|"dexcom_password", "(secret|garbage)")' \
+  | grep -vE '^\+.*(R\.string|@string/|placeholder|example|TODO|PasswordVisualTransformation|onPasswordChange|passwordVisible|dexcom_password_|\.password|val password:|session id not found|sessionidnotfound|SyncNotificationAction\.DEXCOM_RECONNECT_REQUIRED|getProperty\("(store|key)Password"\)|autocomplete="current-password"|pwType|KEY_DEXCOM_|password\.(trim|isNotEmpty)|password == null|password: String|getString\("dexcom_password"|"dexcom_password", "(secret|garbage)"|no special password or key for)' \
   >/dev/null 2>&1; then
   block_path "possible credential in staged diff — review before commit"
 fi

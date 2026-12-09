@@ -37,8 +37,8 @@ Pre-release legal and safety review for Glucose For Watch.
 ## Sideload release (v1.0.0)
 
 - [ ] Publish only official APKs built and published by the copyright holder on this GitHub repository
-- [ ] Confirm the license permission remains limited to personal, non-commercial sideloading on devices recipients own or control
-- [ ] State clearly that APKs are debug-signed, not Play Store/production builds, and that future updates require the same signing certificate
+- [ ] Confirm LICENSE is the GPL v3 text and README states it
+- [ ] State that APKs are signed with the ToXY release key, not Play Store builds, and that future updates require the same signing certificate
 - [ ] Keep the signing keystore private and backed up outside the repository; never upload it
 - [ ] Validate the phone and Wear APK version name and code match
 - [ ] Complete current-device sync, Wear display, reconnect, stability, and API 37 validation on the v1.0.0 candidate itself; record the installed candidate version in the QA report

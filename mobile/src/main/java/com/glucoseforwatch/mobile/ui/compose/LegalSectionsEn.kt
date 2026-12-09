@@ -51,26 +51,23 @@ internal val CGU_SECTIONS_EN =
             ),
         ),
         LegalSection(
-            heading = "5. Licence to use",
+            heading = "5. Licence",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "The Publisher grants you a personal, free, non-exclusive, non-transferable and revocable " +
-                        "permission to install and use the official versions of the App released by the Publisher, " +
-                        "for your private and non-commercial use, on devices that you own or control.",
-                ),
-                LegalBlock.Paragraph("Unless the Publisher agrees in writing, you may not:"),
-                LegalBlock.Bullets(
-                    listOf(
-                        "copy, redistribute, sell, rent or make the App available;",
-                        "modify it, repackage it or publish a derived version;",
-                        "publish it on an app store or a download site;",
-                        "use it commercially or professionally, in particular in a care setting;",
-                        "bypass its protections or use it in a way that breaks the law.",
-                    ),
+                    "The App is free software: its source code is published under the GNU General Public License, " +
+                        "version 3 (“GPL v3”), available in the LICENSE file of the repository and at " +
+                        "www.gnu.org/licenses/gpl-3.0.html. You may use, study, copy, modify and redistribute it under " +
+                        "the terms of that licence.",
                 ),
                 LegalBlock.Paragraph(
-                    "The App, its code, texts, images and name remain the property of the Publisher. Any access to " +
-                        "its source code gives you no additional right.",
+                    "The Terms apply to the official versions, meaning those the Publisher releases on its GitHub " +
+                        "repository. A version modified or redistributed by someone else is that person’s sole " +
+                        "responsibility: the Publisher does not control it and is not answerable for it. It must not be " +
+                        "presented as an official version.",
+                ),
+                LegalBlock.Paragraph(
+                    "The GPL v3 grants no right to the name “Glucose For Watch” or its logo: they may not be used to " +
+                        "present a modified version as a version from the Publisher.",
                 ),
             ),
         ),
@@ -168,8 +165,8 @@ internal val CGU_SECTIONS_EN =
             blocks = listOf(
                 LegalBlock.Paragraph(
                     "You can stop using the App at any time by uninstalling it from the phone and the watch. The " +
-                        "Publisher may stop releasing or maintaining the App at any time. Your permission to use it " +
-                        "ends automatically if you do not comply with the Terms.",
+                        "Publisher may stop releasing or maintaining the App at any time. The rights you hold under " +
+                        "the GPL v3 end in the cases set out in that licence.",
                 ),
                 LegalBlock.Paragraph(
                     "The Publisher may change the Terms. The new version is published in the App with its date. If " +

@@ -1,6 +1,6 @@
 # Conditions d’utilisation
 
-_Version du 5 décembre 2026._
+_Version du 9 décembre 2026._
 
 ## 1. Éditeur
 
@@ -20,19 +20,13 @@ Vous acceptez les Conditions en cochant la case prévue au premier lancement. Ce
 
 Les valeurs qu’elle affiche sont une simple recopie, à titre d’information. Elles peuvent être retardées, manquantes, anciennes ou erronées. Elles ne doivent jamais servir seules à une décision de traitement (dose d’insuline, prise de sucre…). L’Application n’émet aucune alerte d’hypoglycémie ou d’hyperglycémie. Lisez l’avertissement médical, qui fait partie des Conditions.
 
-## 5. Licence d’utilisation
+## 5. Licence
 
-L’Éditeur vous accorde une autorisation personnelle, gratuite, non exclusive, non transférable et révocable d’installer et d’utiliser les versions officielles de l’Application diffusées par l’Éditeur, pour votre usage privé et non commercial, sur des appareils qui vous appartiennent ou dont vous avez le contrôle.
+L’Application est un logiciel libre : son code source est publié sous la licence publique générale GNU, version 3 (« GPL v3 »), disponible dans le fichier LICENSE du dépôt et sur www.gnu.org/licenses/gpl-3.0.html. Vous pouvez l’utiliser, l’étudier, la copier, la modifier et la redistribuer dans les conditions de cette licence.
 
-Il vous est interdit, sauf accord écrit de l’Éditeur :
+Les Conditions s’appliquent aux versions officielles, c’est-à-dire celles que l’Éditeur publie sur son dépôt GitHub. Une version modifiée ou redistribuée par quelqu’un d’autre est sous la seule responsabilité de cette personne : l’Éditeur ne la contrôle pas et n’en répond pas. Elle ne doit pas être présentée comme une version officielle.
 
-- de copier, redistribuer, vendre, louer ou mettre à disposition l’Application ;
-- de la modifier, de la réempaqueter ou d’en publier une version dérivée ;
-- de la publier sur un magasin d’applications ou un site de téléchargement ;
-- d’en faire un usage commercial ou professionnel, notamment dans un cadre de soins ;
-- de contourner ses protections ou de l’utiliser d’une manière contraire à la loi.
-
-L’Application, son code, ses textes, ses images et son nom restent la propriété de l’Éditeur. L’accès éventuel à son code source ne vous donne aucun droit supplémentaire.
+La GPL v3 ne donne aucun droit sur le nom « Glucose For Watch » ni sur son logo : ils ne peuvent pas servir à présenter une version modifiée comme une version de l’Éditeur.
 
 ## 6. Configuration de la montre
 
@@ -75,7 +69,7 @@ Rien dans les Conditions n’exclut ni ne limite une responsabilité que la loi 
 
 ## 12. Durée, arrêt et modification
 
-Vous pouvez cesser d’utiliser l’Application à tout moment en la désinstallant du téléphone et de la montre. L’Éditeur peut, à tout moment, arrêter de diffuser ou de maintenir l’Application. Votre autorisation d’utilisation prend fin automatiquement si vous ne respectez pas les Conditions.
+Vous pouvez cesser d’utiliser l’Application à tout moment en la désinstallant du téléphone et de la montre. L’Éditeur peut, à tout moment, arrêter de diffuser ou de maintenir l’Application. Les droits que vous tenez de la GPL v3 prennent fin dans les cas prévus par cette licence.
 
 L’Éditeur peut modifier les Conditions. La nouvelle version est publiée dans l’Application avec sa date. Si vous continuez à utiliser l’Application après sa publication, vous l’acceptez ; sinon, désinstallez l’Application.
 
