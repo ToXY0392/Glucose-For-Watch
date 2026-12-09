@@ -29,7 +29,7 @@
 > Les valeurs affichées sont une simple recopie, à titre d’information. Gardez l’appli Dexcom et ses alertes activées, et vérifiez-y toute valeur avant une décision de soin. → [Avertissement médical](docs/legal/medical-disclaimer.md)
 
 <div align="center">
-<img alt="Écrans de l’appli téléphone : bienvenue, configuration de la montre, accueil, réglages et mode sombre" src="docs/assets/screenshots/showcase-fr.png" width="100%">
+<img alt="Écrans de l’appli téléphone : bienvenue, configuration de la montre, accueil, réglages et mode sombre" src="docs/assets/screenshots/showcase-fr.svg" width="100%">
 </div>
 
 ## 🩺 Ce que fait l’appli
