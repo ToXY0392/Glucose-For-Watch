@@ -1,5 +1,13 @@
 package com.glucoseforwatch.mobile.ui.compose
 
+import androidx.compose.foundation.layout.offset
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedSecureTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -21,8 +29,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicSecureTextField
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -121,13 +127,13 @@ fun DexcomEntryScreen(
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(rememberScrollState())
-                        .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                        .padding(start = 20.dp, end = 20.dp, top = 32.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text("Dexcom Share", style = SmallStyle, color = BlePalette.InkSecondary)
                     Text(
@@ -142,64 +148,73 @@ fun DexcomEntryScreen(
                 }
 
                 if (!state.isLoggedIn) {
+                    SectionTitle(stringResource(R.string.dexcom_entry_section_account))
                     WhiteGlassCard(Modifier.fillMaxWidth()) {
-                        Column {
-                            FieldRow(label = stringResource(R.string.dexcom_username_hint)) {
-                                InputField(
-                                    value = state.username,
-                                    onValueChange = onUsernameChange,
-                                    enabled = enabled,
-                                    keyboardType = KeyboardType.Email,
-                                )
-                            }
-                            DexcomDivider()
-                            FieldRow(
-                                label = stringResource(R.string.dexcom_password_hint),
-                                trailing = {
-                                    // Small eye: open = shown, crossed = hidden (mockup 2026-12-08).
+                        Column(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp),
+                            verticalArrangement = Arrangement.spacedBy(20.dp),
+                        ) {
+                            OutlinedTextField(
+                                state = rememberSyncedFieldState(state.username, onUsernameChange),
+                                label = { Text(stringResource(R.string.dexcom_username_hint)) },
+                                enabled = enabled,
+                                lineLimits = TextFieldLineLimits.SingleLine,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                                shape = FieldShape,
+                                colors = fieldColors(),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            OutlinedSecureTextField(
+                                state = rememberSyncedFieldState(state.password, onPasswordChange),
+                                label = { Text(stringResource(R.string.dexcom_password_hint)) },
+                                enabled = enabled,
+                                textObfuscationMode = if (credentialVisible) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
+                                trailingIcon = {
                                     IconButton(onClick = { credentialVisible = !credentialVisible }) {
                                         Icon(
                                             painterResource(if (credentialVisible) R.drawable.ic_visibility_off_24 else R.drawable.ic_visibility_24),
                                             contentDescription =
                                                 stringResource(if (credentialVisible) R.string.dexcom_password_hide else R.string.dexcom_password_show),
                                             tint = BlePalette.Icon,
-                                            modifier = Modifier.size(22.dp),
                                         )
                                     }
                                 },
-                            ) {
-                                InputField(
-                                    value = state.password,
-                                    onValueChange = onPasswordChange,
-                                    enabled = enabled,
-                                    keyboardType = KeyboardType.Text,
-                                    secret = true,
-                                    revealed = credentialVisible,
-                                )
+                                shape = FieldShape,
+                                colors = fieldColors(),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(stringResource(R.string.dexcom_region_label), style = LabelStyle, color = BlePalette.InkSecondary, modifier = Modifier.padding(start = 4.dp))
+                                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                                    serverOptions.forEachIndexed { index, option ->
+                                        SegmentedButton(
+                                            selected = option == state.serverLabel,
+                                            onClick = { onServerChange(option) },
+                                            enabled = enabled,
+                                            shape = SegmentedButtonDefaults.itemShape(index, serverOptions.size),
+                                            colors =
+                                                SegmentedButtonDefaults.colors(
+                                                    activeContainerColor = BlePalette.SegmentSelected,
+                                                    activeContentColor = BlePalette.Ink,
+                                                    inactiveContainerColor = Color.White,
+                                                    inactiveContentColor = BlePalette.Ink,
+                                                ),
+                                        ) { Text(option) }
+                                    }
+                                }
                             }
-                            DexcomDivider()
-                            Row(
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(stringResource(R.string.dexcom_region_label), style = LabelStyle, color = BlePalette.InkSecondary, modifier = Modifier.weight(1f))
-                                RegionSegments(serverOptions, state.serverLabel, enabled, onServerChange)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(painterResource(R.drawable.ic_lock_24), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(18.dp))
+                                Text(stringResource(R.string.dexcom_encrypted_notice), style = SmallStyle, color = BlePalette.InkSecondary)
                             }
                         }
                     }
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(painterResource(R.drawable.ic_lock_24), contentDescription = null, tint = BlePalette.Icon, modifier = Modifier.size(18.dp))
-                        Text(stringResource(R.string.dexcom_encrypted_notice), style = SmallStyle, color = BlePalette.InkSecondary)
-                    }
+                    SectionTitle(stringResource(R.string.dexcom_entry_section_consent))
 
                     WhiteGlassCard(Modifier.fillMaxWidth()) {
                         Column {
-                            Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
+                            Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)) {
                                 DexcomLegalLinksText(onDocumentClick = onDocumentClick)
                             }
                             Text(
@@ -290,114 +305,6 @@ fun DexcomEntryScreen(
     }
 }
 
-/** A labelled line of the account card: small label above the value, optional action on the right. */
-@Composable
-private fun FieldRow(
-    label: String,
-    trailing: (@Composable () -> Unit)? = null,
-    field: @Composable () -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 16.dp, end = if (trailing != null) 4.dp else 16.dp, top = 6.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(label, style = LabelStyle, color = BlePalette.InkSecondary)
-            field()
-        }
-        trailing?.invoke()
-    }
-}
-
-@Composable
-private fun InputField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    enabled: Boolean,
-    keyboardType: KeyboardType,
-    secret: Boolean = false,
-    revealed: Boolean = false,
-) {
-    val state = rememberTextFieldState(value)
-    val currentOnValueChange by rememberUpdatedState(onValueChange)
-    // Texts this field reported and the caller has not echoed back yet. An echo can lag behind
-    // fast typing; only a value that did not come from here (prefill, reset) replaces the text.
-    val pending = remember { ArrayDeque<String>() }
-    LaunchedEffect(value) {
-        val echoed = pending.indexOf(value)
-        if (echoed >= 0) {
-            repeat(echoed + 1) { pending.removeFirst() }
-        } else if (state.text.toString() != value) {
-            pending.clear()
-            state.setTextAndPlaceCursorAtEnd(value)
-        }
-    }
-    LaunchedEffect(state) {
-        // drop(1): the first emission is the initial text, not typing.
-        snapshotFlow { state.text.toString() }.drop(1).collect { text ->
-            pending.addLast(text)
-            currentOnValueChange(text)
-        }
-    }
-    val style = FieldStyle.copy(color = BlePalette.Ink)
-    val cursor = SolidColor(BlePalette.Ink)
-    val modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
-    if (secret) {
-        BasicSecureTextField(
-            state = state,
-            enabled = enabled,
-            textStyle = style,
-            cursorBrush = cursor,
-            textObfuscationMode = if (revealed) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
-            modifier = modifier,
-        )
-    } else {
-        BasicTextField(
-            state = state,
-            enabled = enabled,
-            lineLimits = TextFieldLineLimits.SingleLine,
-            textStyle = style,
-            cursorBrush = cursor,
-            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-            modifier = modifier,
-        )
-    }
-}
-
-/** Europe / US as two segments on a light track (replaces the old drop-down). */
-@Composable
-private fun RegionSegments(
-    options: List<String>,
-    selected: String,
-    enabled: Boolean,
-    onSelect: (String) -> Unit,
-) {
-    Row(
-        modifier = Modifier.background(BlePalette.Ink.copy(alpha = 0.08f), CircleShape).padding(4.dp).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        options.forEach { option ->
-            val on = option == selected
-            Box(
-                modifier =
-                    Modifier
-                        .widthIn(min = 72.dp)
-                        .heightIn(min = 32.dp)
-                        .background(if (on) BlePalette.SegmentSelected else Color.Transparent, CircleShape)
-                        .selectable(selected = on, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(option) })
-                        .padding(horizontal = 12.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    option,
-                    style = SmallStyle.copy(fontWeight = FontWeight.Medium),
-                    color = if (on) BlePalette.Icon else BlePalette.InkSecondary,
-                )
-            }
-        }
-    }
-}
-
 /** Consent line: rounded grey box (filled with a check when ticked) and its sentence; the whole row toggles. */
 @Composable
 private fun ConsentRow(
@@ -412,7 +319,7 @@ private fun ConsentRow(
             Modifier
                 .fillMaxWidth()
                 .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                .padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
@@ -440,4 +347,60 @@ private fun ConsentRow(
 @Composable
 private fun DexcomDivider() {
     HorizontalDivider(thickness = 1.dp, color = BlePalette.Ink.copy(alpha = 0.08f))
+}
+
+private val FieldShape = RoundedCornerShape(12.dp)
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text,
+        style = SmallStyle.copy(fontWeight = FontWeight.Medium),
+        color = BlePalette.InkSecondary,
+        // Sits 12 dp closer to its card than the page spacing.
+        modifier = Modifier.padding(start = 4.dp).offset(y = 12.dp).semantics { heading() },
+    )
+}
+
+@Composable
+private fun fieldColors() =
+    OutlinedTextFieldDefaults.colors(
+        focusedContainerColor = Color.White,
+        unfocusedContainerColor = Color.White,
+        disabledContainerColor = Color.White,
+        focusedBorderColor = BlePalette.Ink,
+        unfocusedBorderColor = BlePalette.InkSecondary,
+        focusedLabelColor = BlePalette.Ink,
+        unfocusedLabelColor = BlePalette.InkSecondary,
+        cursorColor = BlePalette.Ink,
+        focusedTextColor = BlePalette.Ink,
+        unfocusedTextColor = BlePalette.Ink,
+    )
+
+/**
+ * Text field state kept in step with the caller's value. Echoes of our own typing can lag behind
+ * fast typing and are ignored; only a value that did not come from here (prefill, reset) replaces the text.
+ */
+@Composable
+private fun rememberSyncedFieldState(value: String, onValueChange: (String) -> Unit): TextFieldState {
+    val state = rememberTextFieldState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+    val pending = remember { ArrayDeque<String>() }
+    LaunchedEffect(value) {
+        val echoed = pending.indexOf(value)
+        if (echoed >= 0) {
+            repeat(echoed + 1) { pending.removeFirst() }
+        } else if (state.text.toString() != value) {
+            pending.clear()
+            state.setTextAndPlaceCursorAtEnd(value)
+        }
+    }
+    LaunchedEffect(state) {
+        // drop(1): the first emission is the initial text, not typing.
+        snapshotFlow { state.text.toString() }.drop(1).collect { text ->
+            pending.addLast(text)
+            currentOnValueChange(text)
+        }
+    }
+    return state
 }

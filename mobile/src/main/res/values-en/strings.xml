@@ -40,6 +40,8 @@
     <string name="dexcom_password_hint">Password</string>
     <string name="dexcom_password_show">Show</string>
     <string name="dexcom_password_hide">Hide</string>
+    <string name="dexcom_entry_section_account">Dexcom account</string>
+    <string name="dexcom_entry_section_consent">Before you continue</string>
     <string name="dexcom_region_label">Region</string>
     <string name="dexcom_encrypted_notice">Sign-in details encrypted on this phone.</string>
     <string name="dexcom_entry_link_cgu">Terms</string>
