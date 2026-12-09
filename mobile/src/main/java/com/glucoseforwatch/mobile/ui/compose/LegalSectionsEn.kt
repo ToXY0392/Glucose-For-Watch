@@ -10,7 +10,7 @@ internal val CGU_SECTIONS_EN =
             blocks = listOf(
                 LegalBlock.Paragraph(
                     "The Glucose For Watch app (the “App”) is published by ToXY, " +
-                        "a private individual (the “Publisher”). Contact: [adresse e-mail de contact].",
+                        "a private individual (the “Publisher”). Contact: ToXY0392@outlook.fr.",
                 ),
             ),
         ),
@@ -191,7 +191,7 @@ internal val CGU_SECTIONS_EN =
         LegalSection(
             heading = "14. Contact",
             blocks = listOf(
-                LegalBlock.Paragraph("For any question: ToXY, [adresse e-mail de contact]."),
+                LegalBlock.Paragraph("For any question: ToXY, ToXY0392@outlook.fr."),
             ),
         ),
     )
@@ -216,7 +216,7 @@ internal val PRIVACY_SECTIONS_EN =
             blocks = listOf(
                 LegalBlock.Paragraph(
                     "The Glucose For Watch app (the “App”) is published by ToXY (the “Publisher”), " +
-                        "contact: [adresse e-mail de contact]. The processing described here is carried out by the " +
+                        "contact: ToXY0392@outlook.fr. The processing described here is carried out by the " +
                         "App, on your own devices; the Publisher has no access to it.",
                 ),
             ),
@@ -313,7 +313,7 @@ internal val PRIVACY_SECTIONS_EN =
                         "uninstalling the App. For data held by Dexcom, contact Dexcom.",
                 ),
                 LegalBlock.Paragraph(
-                    "For any question, write to the Publisher: [adresse e-mail de contact]. You can also lodge a " +
+                    "For any question, write to the Publisher: ToXY0392@outlook.fr. You can also lodge a " +
                         "complaint with the CNIL (www.cnil.fr).",
                 ),
             ),

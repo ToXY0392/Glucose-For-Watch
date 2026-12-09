@@ -11,7 +11,7 @@ _Version du 5 décembre 2026._
 
 ## 1. Qui est responsable
 
-L’application Glucose For Watch (l’« Application ») est éditée par ToXY (l’« Éditeur »), contact : [adresse e-mail de contact]. Les traitements décrits ici sont réalisés par l’Application, sur vos propres appareils ; l’Éditeur n’y a pas accès.
+L’application Glucose For Watch (l’« Application ») est éditée par ToXY (l’« Éditeur »), contact : ToXY0392@outlook.fr. Les traitements décrits ici sont réalisés par l’Application, sur vos propres appareils ; l’Éditeur n’y a pas accès.
 
 ## 2. Données utilisées
 
@@ -55,7 +55,7 @@ Les identifiants Dexcom Share sont chiffrés avec le coffre de clés d’Android
 
 Vous disposez des droits prévus par le Règlement général sur la protection des données (RGPD) et la loi Informatique et Libertés : accès, rectification, effacement, limitation, opposition et portabilité. Comme vos données restent sur vos appareils, vous les maîtrisez directement : vous pouvez les effacer à tout moment en désinstallant l’Application. Pour les données détenues par Dexcom, adressez-vous à Dexcom.
 
-Pour toute question, écrivez à l’Éditeur : [adresse e-mail de contact]. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).
+Pour toute question, écrivez à l’Éditeur : ToXY0392@outlook.fr. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).
 
 ## 9. Mineurs
 
