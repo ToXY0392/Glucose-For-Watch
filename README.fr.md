@@ -60,8 +60,8 @@ Plus de détails dans le [guide d’architecture](docs/dev/architecture.md) (en 
 | `glucose-for-watch-watch-<version>.apk` | Appli montre seule, uniquement si vous préférez l’installer vous-même avec ADB. |
 
 > [!IMPORTANT]
-> Versions de test, hors Google Play, pour une installation personnelle uniquement (voir [Licence](#licence)).
-> - Signées avec la **clé de debug** Android. Une mise à jour ne s’installe que par-dessus une appli signée avec la même clé ; sinon, désinstallez d’abord, ce qui efface les données locales de l’appli.
+> Hors Google Play : téléchargez uniquement les versions publiées de ce dépôt.
+> - Signées avec la clé de l’éditeur ToXY. Une mise à jour ne s’installe que par-dessus une appli signée avec la même clé ; sinon, désinstallez d’abord, ce qui efface les données locales de l’appli.
 > - Téléchargez uniquement depuis les versions publiées de ce dépôt.
 
 ## Prérequis
@@ -146,6 +146,8 @@ Lisez [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais) avant d’ouvrir une pull 
 
 ## Licence
 
-La [licence](LICENSE) (en anglais) autorise à télécharger et installer les APK officiels publiés par le titulaire des droits dans ce dépôt, pour une **installation personnelle et non commerciale** sur des appareils qui vous appartiennent ou que vous contrôlez. Elle n’autorise ni la redistribution, ni la modification, ni l’usage commercial, ni la publication sur un magasin d’applications. L’utilisation de l’appli est aussi régie par les [conditions d’utilisation](docs/legal/terms-of-use.md).
+Logiciel libre sous [licence GPL v3](LICENSE) (en anglais) : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon ses conditions. Une version modifiée n’est pas une version officielle et ne doit pas utiliser le nom ni le logo de Glucose For Watch pour se présenter comme telle. L’utilisation de l’appli est aussi régie par les [conditions d’utilisation](docs/legal/terms-of-use.md).
+
+Copyright © 2026 ToXY.
 
 <sub>Dexcom, Dexcom G7 et Dexcom Share sont des marques de Dexcom, Inc. ; Android et Wear OS sont des marques de Google LLC. Ce projet indépendant n’est ni affilié à ces sociétés, ni approuvé par elles.</sub>

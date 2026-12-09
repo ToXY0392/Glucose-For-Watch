@@ -62,8 +62,8 @@ More in the [architecture guide](docs/dev/architecture.md).
 | `glucose-for-watch-watch-<version>.apk` | Watch app on its own, only if you prefer to install it yourself with ADB. |
 
 > [!IMPORTANT]
-> Test builds, not on Google Play, for personal sideloading only (see [License](#license)).
-> - Signed with the Android **debug key**. An update installs only over an app signed with the same key; otherwise uninstall first, which erases the app's local data.
+> Not on Google Play: download only the releases published in this repository.
+> - Signed with the publisher key (ToXY). An update installs only over an app signed with the same key; otherwise uninstall first, which erases the app's local data.
 > - Download only from this repository's releases.
 
 ## Requirements
@@ -148,6 +148,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Never com
 
 ## License
 
-The [license](LICENSE) allows downloading and installing official APKs published by the copyright holder in this repository, for **personal, non-commercial sideloading** on devices you own or control. It does not allow redistribution, modification, commercial use or app-store publication. Use of the app is also governed by the [terms of use](docs/legal/terms-of-use.md).
+Free software under the [GPL v3](LICENSE): you may use, study, modify and redistribute it under its terms. A modified version is not an official release and must not use the Glucose For Watch name or logo to present itself as one. Use of the app is also governed by the [terms of use](docs/legal/terms-of-use.md).
+
+Copyright © 2026 ToXY.
 
 <sub>Dexcom, Dexcom G7 and Dexcom Share are trademarks of Dexcom, Inc.; Android and Wear OS are trademarks of Google LLC. This independent project is not affiliated with or endorsed by them.</sub>
