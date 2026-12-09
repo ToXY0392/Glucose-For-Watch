@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 150" width="880" height="150" role="img" aria-label="Une courbe de mesure va du capteur au téléphone puis à la montre">
+  <defs><linearGradient id="gy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34A853"/><stop offset=".5" stop-color="#8BC34A"/><stop offset="1" stop-color="#F2B705"/></linearGradient></defs>
+  <style>
+    .track { fill: none; stroke: url(#gy); stroke-opacity: .15; stroke-width: 3; }
+    .line { fill: none; stroke: url(#gy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+            stroke-dasharray: 1100; stroke-dashoffset: 1100; animation: draw 4.5s ease-in-out infinite; }
+    .node { fill: #FFFFFF; stroke: #34A853; stroke-width: 2.5; }
+    .glyph { fill: #34A853; }
+    .label { font: 600 13px -apple-system, "Segoe UI", Roboto, sans-serif; fill: #6A9A3A; text-anchor: middle; }
+    .ping { fill: #34A853; transform-box: fill-box; transform-origin: center; animation: ping 1.5s ease-out infinite; }
+    .ping.b { animation-delay: .5s; } .ping.c { animation-delay: 1s; }
+    @keyframes draw { 0% { stroke-dashoffset: 1100; } 55%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1100; } }
+    @keyframes ping { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+    @media (prefers-reduced-motion: reduce) { .line { animation: none; stroke-dashoffset: 0; } .ping { animation: none; opacity: 0; } }
+  </style>
+  <path class="track" d="M70 75 H250 l18 -38 l22 76 l18 -38 H420 l18 -30 l22 60 l18 -30 H600 l18 -38 l22 76 l18 -38 H810"/>
+  <path class="line"  d="M70 75 H250 l18 -38 l22 76 l18 -38 H420 l18 -30 l22 60 l18 -30 H600 l18 -38 l22 76 l18 -38 H810"/>
+  <!-- Sensor -->
+  <circle class="ping" cx="70" cy="75" r="22"/>
+  <circle class="node" cx="70" cy="75" r="22"/>
+  <circle class="glyph" cx="70" cy="75" r="7"/>
+  <text class="label" x="70" y="128">Capteur · Sensor</text>
+  <!-- Phone -->
+  <circle class="ping b" style="fill:#8BC34A" cx="440" cy="75" r="22"/>
+  <circle class="node" style="stroke:#8BC34A" cx="440" cy="75" r="22"/>
+  <rect class="glyph" style="fill:#8BC34A" x="432" y="61" width="16" height="28" rx="3"/>
+  <text class="label" x="440" y="128">Téléphone · Phone</text>
+  <!-- Watch -->
+  <circle class="ping c" style="fill:#F2B705" cx="810" cy="75" r="22"/>
+  <circle class="node" style="stroke:#F2B705" cx="810" cy="75" r="22"/>
+  <circle class="glyph" style="fill:#F2B705" cx="810" cy="75" r="10"/>
+  <rect class="glyph" style="fill:#F2B705" x="805" y="57" width="10" height="7" rx="2"/>
+  <rect class="glyph" style="fill:#F2B705" x="805" y="86" width="10" height="7" rx="2"/>
+  <text class="label" x="810" y="128">Montre · Watch</text>
+</svg>
