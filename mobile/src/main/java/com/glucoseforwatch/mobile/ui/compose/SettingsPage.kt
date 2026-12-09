@@ -190,6 +190,7 @@ fun SettingsPage(
                 title = if (state.dexcomConnected) state.dexcomUsername else stringResource(R.string.dexcom_entry_title_account),
                 subtitle = state.dexcomSummary(res),
                 dot = stateDot(state.dexcomConnected),
+                onClick = actions.onDexcomLogin,
                 trailing = {
                     if (state.dexcomConnected) {
                         Pill(stringResource(R.string.settings_disconnect), actions.onDexcomLogout, stringResource(R.string.settings_share_logout))

@@ -74,6 +74,8 @@ private val SECTIONS =
                         "**Capteur hors de portée** : rapprochez le téléphone du capteur.",
                         "**Bluetooth désactivé** : touchez « Activer le Bluetooth » sur l’accueil.",
                         "**Montre non connectée** : vérifiez qu’elle est allumée, près du téléphone, Bluetooth activé.",
+                        "**La complication ne réagit plus au toucher** (après une réinstallation) : sur le cadran, " +
+                            "retirez-la puis remettez-la.",
                         "**Valeur figée** : regardez l’heure de la dernière lecture et vérifiez dans l’appli Dexcom.",
                         "**Avant toute décision de soin** : vérifiez toujours dans l’appli Dexcom (voir l’avertissement " +
                             "médical).",

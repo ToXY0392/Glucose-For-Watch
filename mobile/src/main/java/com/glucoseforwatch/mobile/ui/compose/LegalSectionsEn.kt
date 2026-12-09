@@ -9,8 +9,8 @@ internal val CGU_SECTIONS_EN =
             heading = "1. Publisher",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "The Glucose For Watch app (the “App”) is published by [Nom de l’éditeur], " +
-                        "a private individual (the “Publisher”). Contact: [adresse e-mail de contact].",
+                    "The Glucose For Watch app (the “App”) is published by ToXY, " +
+                        "a private individual (the “Publisher”). Contact: ToXY0392@outlook.fr.",
                 ),
             ),
         ),
@@ -51,26 +51,23 @@ internal val CGU_SECTIONS_EN =
             ),
         ),
         LegalSection(
-            heading = "5. Licence to use",
+            heading = "5. Licence",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "The Publisher grants you a personal, free, non-exclusive, non-transferable and revocable " +
-                        "permission to install and use the official versions of the App released by the Publisher, " +
-                        "for your private and non-commercial use, on devices that you own or control.",
-                ),
-                LegalBlock.Paragraph("Unless the Publisher agrees in writing, you may not:"),
-                LegalBlock.Bullets(
-                    listOf(
-                        "copy, redistribute, sell, rent or make the App available;",
-                        "modify it, repackage it or publish a derived version;",
-                        "publish it on an app store or a download site;",
-                        "use it commercially or professionally, in particular in a care setting;",
-                        "bypass its protections or use it in a way that breaks the law.",
-                    ),
+                    "The App is free software: its source code is published under the GNU General Public License, " +
+                        "version 3 (“GPL v3”), available in the LICENSE file of the repository and at " +
+                        "www.gnu.org/licenses/gpl-3.0.html. You may use, study, copy, modify and redistribute it under " +
+                        "the terms of that licence.",
                 ),
                 LegalBlock.Paragraph(
-                    "The App, its code, texts, images and name remain the property of the Publisher. Any access to " +
-                        "its source code gives you no additional right.",
+                    "The Terms apply to the official versions, meaning those the Publisher releases on its GitHub " +
+                        "repository. A version modified or redistributed by someone else is that person’s sole " +
+                        "responsibility: the Publisher does not control it and is not answerable for it. It must not be " +
+                        "presented as an official version.",
+                ),
+                LegalBlock.Paragraph(
+                    "The GPL v3 grants no right to the name “Glucose For Watch” or its logo: they may not be used to " +
+                        "present a modified version as a version from the Publisher.",
                 ),
             ),
         ),
@@ -168,8 +165,8 @@ internal val CGU_SECTIONS_EN =
             blocks = listOf(
                 LegalBlock.Paragraph(
                     "You can stop using the App at any time by uninstalling it from the phone and the watch. The " +
-                        "Publisher may stop releasing or maintaining the App at any time. Your permission to use it " +
-                        "ends automatically if you do not comply with the Terms.",
+                        "Publisher may stop releasing or maintaining the App at any time. The rights you hold under " +
+                        "the GPL v3 end in the cases set out in that licence.",
                 ),
                 LegalBlock.Paragraph(
                     "The Publisher may change the Terms. The new version is published in the App with its date. If " +
@@ -194,7 +191,7 @@ internal val CGU_SECTIONS_EN =
         LegalSection(
             heading = "14. Contact",
             blocks = listOf(
-                LegalBlock.Paragraph("For any question: [Nom de l’éditeur], [adresse e-mail de contact]."),
+                LegalBlock.Paragraph("For any question: ToXY, ToXY0392@outlook.fr."),
             ),
         ),
     )
@@ -218,8 +215,8 @@ internal val PRIVACY_SECTIONS_EN =
             heading = "1. Who is responsible",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "The Glucose For Watch app (the “App”) is published by [Nom de l’éditeur] (the “Publisher”), " +
-                        "contact: [adresse e-mail de contact]. The processing described here is carried out by the " +
+                    "The Glucose For Watch app (the “App”) is published by ToXY (the “Publisher”), " +
+                        "contact: ToXY0392@outlook.fr. The processing described here is carried out by the " +
                         "App, on your own devices; the Publisher has no access to it.",
                 ),
             ),
@@ -316,7 +313,7 @@ internal val PRIVACY_SECTIONS_EN =
                         "uninstalling the App. For data held by Dexcom, contact Dexcom.",
                 ),
                 LegalBlock.Paragraph(
-                    "For any question, write to the Publisher: [adresse e-mail de contact]. You can also lodge a " +
+                    "For any question, write to the Publisher: ToXY0392@outlook.fr. You can also lodge a " +
                         "complaint with the CNIL (www.cnil.fr).",
                 ),
             ),
@@ -465,6 +462,8 @@ internal val NOTICE_SECTIONS_EN =
                         "**Sensor out of range**: move the phone closer to the sensor.",
                         "**Bluetooth off**: tap “Turn on Bluetooth” on the home screen.",
                         "**Watch not connected**: check that it is on, near the phone, with Bluetooth on.",
+                        "**Complication does nothing when tapped** (after reinstalling): on the watch face, remove " +
+                            "it and add it again.",
                         "**Value not updating**: look at the time of the last reading and check in the Dexcom app.",
                         "**Before any care decision**: always check in the Dexcom app (see the medical warning).",
                     ),

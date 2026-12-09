@@ -27,8 +27,8 @@ internal val CGU_SECTIONS =
             heading = "1. Éditeur",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "L’application Glucose For Watch (l’« Application ») est éditée par [Nom de l’éditeur], " +
-                        "personne physique (l’« Éditeur »). Contact : [adresse e-mail de contact].",
+                    "L’application Glucose For Watch (l’« Application ») est éditée par ToXY, " +
+                        "personne physique (l’« Éditeur »). Contact : ToXY0392@outlook.fr.",
                 ),
             ),
         ),
@@ -71,27 +71,23 @@ internal val CGU_SECTIONS =
             ),
         ),
         LegalSection(
-            heading = "5. Licence d’utilisation",
+            heading = "5. Licence",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "L’Éditeur vous accorde une autorisation personnelle, gratuite, non exclusive, non transférable " +
-                        "et révocable d’installer et d’utiliser les versions officielles de l’Application diffusées par " +
-                        "l’Éditeur, pour votre usage privé et non commercial, sur des appareils qui vous appartiennent " +
-                        "ou dont vous avez le contrôle.",
-                ),
-                LegalBlock.Paragraph("Il vous est interdit, sauf accord écrit de l’Éditeur :"),
-                LegalBlock.Bullets(
-                    listOf(
-                        "de copier, redistribuer, vendre, louer ou mettre à disposition l’Application ;",
-                        "de la modifier, de la réempaqueter ou d’en publier une version dérivée ;",
-                        "de la publier sur un magasin d’applications ou un site de téléchargement ;",
-                        "d’en faire un usage commercial ou professionnel, notamment dans un cadre de soins ;",
-                        "de contourner ses protections ou de l’utiliser d’une manière contraire à la loi.",
-                    ),
+                    "L’Application est un logiciel libre : son code source est publié sous la licence publique " +
+                        "générale GNU, version 3 (« GPL v3 »), disponible dans le fichier LICENSE du dépôt et sur " +
+                        "www.gnu.org/licenses/gpl-3.0.html. Vous pouvez l’utiliser, l’étudier, la copier, la modifier " +
+                        "et la redistribuer dans les conditions de cette licence.",
                 ),
                 LegalBlock.Paragraph(
-                    "L’Application, son code, ses textes, ses images et son nom restent la propriété de l’Éditeur. " +
-                        "L’accès éventuel à son code source ne vous donne aucun droit supplémentaire.",
+                    "Les Conditions s’appliquent aux versions officielles, c’est-à-dire celles que l’Éditeur publie " +
+                        "sur son dépôt GitHub. Une version modifiée ou redistribuée par quelqu’un d’autre est sous la " +
+                        "seule responsabilité de cette personne : l’Éditeur ne la contrôle pas et n’en répond pas. Elle " +
+                        "ne doit pas être présentée comme une version officielle.",
+                ),
+                LegalBlock.Paragraph(
+                    "La GPL v3 ne donne aucun droit sur le nom « Glucose For Watch » ni sur son logo : ils ne peuvent " +
+                        "pas servir à présenter une version modifiée comme une version de l’Éditeur.",
                 ),
             ),
         ),
@@ -195,7 +191,7 @@ internal val CGU_SECTIONS =
                 LegalBlock.Paragraph(
                     "Vous pouvez cesser d’utiliser l’Application à tout moment en la désinstallant du téléphone et de " +
                         "la montre. L’Éditeur peut, à tout moment, arrêter de diffuser ou de maintenir l’Application. " +
-                        "Votre autorisation d’utilisation prend fin automatiquement si vous ne respectez pas les Conditions.",
+                        "Les droits que vous tenez de la GPL v3 prennent fin dans les cas prévus par cette licence.",
                 ),
                 LegalBlock.Paragraph(
                     "L’Éditeur peut modifier les Conditions. La nouvelle version est publiée dans l’Application avec " +
@@ -221,7 +217,7 @@ internal val CGU_SECTIONS =
         LegalSection(
             heading = "14. Contact",
             blocks = listOf(
-                LegalBlock.Paragraph("Pour toute question : [Nom de l’éditeur], [adresse e-mail de contact]."),
+                LegalBlock.Paragraph("Pour toute question : ToXY, ToXY0392@outlook.fr."),
             ),
         ),
     )

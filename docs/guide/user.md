@@ -102,7 +102,9 @@ the G alone.
 
 ### Complication
 
-If the complication shows an old value while the tile is correct, remove and
+If the complication shows an old value while the tile is correct, or does
+nothing when tapped (common after uninstalling and reinstalling the app: the
+watch face keeps a preview that is no longer active), remove and
 re-add it on the watch face.
 
 ### Dexcom Share timing (optional fallback)
