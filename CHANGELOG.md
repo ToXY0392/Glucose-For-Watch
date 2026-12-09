@@ -6,7 +6,18 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Unreleased]
 
-> La version 1.0.0 est en préparation comme release GitHub de sideload personnel; elle n'a pas encore été publiée.
+## [1.0.0] - 2026-12-09
+
+> Première version stable, publiée sur GitHub. Logiciel libre sous licence GPL v3, éditeur ToXY, APK signés avec la clé ToXY.
+
+### Ajouté (décembre 2026)
+
+- Licence GPL v3 ; conditions d’utilisation : seules les versions officielles de ce dépôt engagent l’éditeur.
+- Identifiants Dexcom Share chiffrés avec une clé du Keystore Android (migration automatique).
+- Complication : un toucher relance la synchro, avec une petite vibration.
+- Connexion Dexcom au style Material 3, lisible en mode sombre ; la carte Dexcom Share des Réglages ouvre la connexion.
+- Réglages : bouton Fermer en haut à droite ; Retour depuis l’accueil garde l’appli en arrière-plan.
+- Textes de la montre traduits (français / anglais) ; Bluetooth G7 avec l’API Android 17.
 
 ### Ajouté
 
