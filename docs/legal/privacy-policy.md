@@ -11,7 +11,7 @@ _Version du 5 décembre 2026._
 
 ## 1. Qui est responsable
 
-L’application Glucose For Watch (l’« Application ») est éditée par [Nom de l’éditeur] (l’« Éditeur »), contact : [adresse e-mail de contact]. Les traitements décrits ici sont réalisés par l’Application, sur vos propres appareils ; l’Éditeur n’y a pas accès.
+L’application Glucose For Watch (l’« Application ») est éditée par ToXY (l’« Éditeur »), contact : [adresse e-mail de contact]. Les traitements décrits ici sont réalisés par l’Application, sur vos propres appareils ; l’Éditeur n’y a pas accès.
 
 ## 2. Données utilisées
 

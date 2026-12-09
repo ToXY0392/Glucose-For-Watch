@@ -40,7 +40,7 @@ internal val PRIVACY_SECTIONS =
             heading = "1. Qui est responsable",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "L’application Glucose For Watch (l’« Application ») est éditée par [Nom de l’éditeur] (l’« Éditeur »), " +
+                    "L’application Glucose For Watch (l’« Application ») est éditée par ToXY (l’« Éditeur »), " +
                         "contact : [adresse e-mail de contact]. Les traitements décrits ici sont réalisés par " +
                         "l’Application, sur vos propres appareils ; l’Éditeur n’y a pas accès.",
                 ),
