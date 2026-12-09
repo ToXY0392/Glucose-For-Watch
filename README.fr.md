@@ -47,13 +47,20 @@ L’appli téléphone écoute le capteur en Bluetooth, à côté de l’appli De
 
 **Il vous faut :** un téléphone **Android 9+**, une montre **Wear OS** (API 30+) déjà reliée au téléphone, un **Dexcom G7** en service avec l’appli Dexcom sur ce même téléphone.
 
-| | Étape |
-|:---:|---|
-| **1** | 💻 Sur un ordinateur, téléchargez **`glucose-for-watch-phone-<version>.apk`** dans la [dernière version](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (*Assets*). |
-| **2** | 🔌 Copiez-le sur une clé USB-C (ou une clé USB avec adaptateur OTG), ou par câble dans le dossier *Téléchargements* du téléphone. |
-| **3** | 📱 Sur le téléphone, ouvrez l’appli **Fichiers**, touchez l’APK, puis **Installer**. |
-| **4** | 📱 Ouvrez **Glucose For Watch** et laissez-vous guider : montre, Bluetooth, envoi en arrière-plan, Dexcom Share (facultatif). |
-| **5** | ⌚ Ajoutez la tuile ou une complication **Glucose For Watch** sur le cadran. |
+<img alt="Étape 1" src="https://img.shields.io/badge/1-T%C3%A9l%C3%A9charger-34A853?style=for-the-badge"><br>
+💻 Sur un ordinateur, téléchargez **`glucose-for-watch-phone-<version>.apk`** dans la [dernière version](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (*Assets*).
+
+<img alt="Étape 2" src="https://img.shields.io/badge/2-Copier-5DAE4A?style=for-the-badge"><br>
+🔌 Copiez-le sur une clé USB-C (ou une clé USB avec adaptateur OTG), ou par câble dans le dossier *Téléchargements* du téléphone.
+
+<img alt="Étape 3" src="https://img.shields.io/badge/3-Installer-7CB342?style=for-the-badge"><br>
+📱 Sur le téléphone, ouvrez l’appli **Fichiers**, touchez l’APK, puis **Installer**.
+
+<img alt="Étape 4" src="https://img.shields.io/badge/4-Configurer-C0CA33?style=for-the-badge"><br>
+🧭 Ouvrez **Glucose For Watch** et laissez-vous guider : montre, Bluetooth, envoi en arrière-plan, Dexcom Share (facultatif).
+
+<img alt="Étape 5" src="https://img.shields.io/badge/5-Afficher%20sur%20la%20montre-F2B705?style=for-the-badge"><br>
+⌚ Ajoutez la tuile ou une complication **Glucose For Watch** sur le cadran.
 
 <details>
 <summary>🛡️ <b>Android bloque l’installation ?</b></summary>
