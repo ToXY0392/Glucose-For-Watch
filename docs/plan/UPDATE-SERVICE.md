@@ -38,7 +38,8 @@ manual bumps (advisor, skills) ───────┘        │
 
    The scan only reports; it never edits. Run it locally with `bash scripts/dev/update_scan.sh`.
 5. **Weekly batch PR** `chore(updates): week N` from `sandbox/updates` to `develop/integration`, opened from the issue link by the agent or the owner (a PR opened by the Actions token would not run CI). Majors and toolchain jumps stay out of the batch and get their own `chore/deps-*` PR after `glucose-for-watch-dependency-advisor`.
-6. **Agent side**: `glucose-for-watch-updates-scope` locks the branch to update files; `glucose-for-watch-maintenance-run full` (advisor + compat matrix, doc drift, vendor/security changelog) runs before a batch.
+6. **Copilot triage (optional, weekly)**: [copilot_weekly_updates.ps1](../../scripts/dev/copilot_weekly_updates.ps1) collects the open PRs into `sandbox/updates` and the latest scan issue with `gh`, then asks GitHub Copilot CLI (owner's included quota) for a triage report in `build/copilot/`. Copilot gets no shell and no write tool. When `sandbox/updates` holds changes and no batch PR is open, the script (owner's `gh` login, so CI runs) opens `chore(updates): week N` to `develop/integration` with the report as body and a banner: ⚠️ important (major, toolchain or pre-release) or ✅ routine. The owner reviews and merges; nothing merges on its own. Scheduled locally every Monday 11:00 (Windows task `GlucoseForWatch-CopilotWeekly`, PC on and session open). Needs `npm install -g @github/copilot` and `copilot /login`.
+7. **Agent side**: `glucose-for-watch-updates-scope` locks the branch to update files; `glucose-for-watch-maintenance-run full` (advisor + compat matrix, doc drift, vendor/security changelog) runs before a batch.
 
 ## Rules
 
