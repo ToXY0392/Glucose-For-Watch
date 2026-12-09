@@ -1,6 +1,6 @@
 # v1.0.0 release readiness
 
-**Status: NO-GO — personal-sideload release preparation.** The app version is set to `1.0.0` (version code `26`) for both APKs, but no v1.0.0 tag or GitHub release has been created. The intended release may attach official debug-signed APKs for personal sideloading only. This does not make the app a Play Store or production-signed release.
+**Status: GO — released 2026-12-09** as [v1.0.0](https://github.com/ToXY0392/Glucose-For-Watch/releases/tag/v1.0.0) (tag on `main`, APKs signed with the ToXY key, GPL v3). Candidate record: [2026-12-09 validation](../qa/2026-12-09-v1-candidate-validation.md); checklist: [publication-checklist.md](../legal/publication-checklist.md). The rest of this page is the pre-release plan, kept for history.
 
 ## Scope
 

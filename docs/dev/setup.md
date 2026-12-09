@@ -65,11 +65,11 @@ List devices: `adb devices -l`.
 
 ### PC sideload (current distribution scope)
 
-The project supports personal sideloading only; it is not a Play Store release. The latest published version is v0.6.0. Version 1.0.0 is not published yet. The license permits personal installation of official APKs published by the copyright holder on this GitHub repository; it does not permit third-party redistribution.
+Distribution is through GitHub releases only, not the Play Store. The latest published version is [v1.0.0](https://github.com/ToXY0392/Glucose-For-Watch/releases/tag/v1.0.0) (2026-12-09). The project is free software under the [GPL v3](../../LICENSE).
 
-Official APKs use the Android debug signing key. Android updates require the same signing certificate as the installed app. Keep the owner's debug keystore backed up privately and do not commit or publish the keystore itself. If a future APK uses a different key, Android will reject it as an update; uninstalling first removes local app data.
+Official APKs from v1.0.0 are signed with the ToXY release key (`CN=ToXY`, SHA-256 `b69ceff6…5b8bf0`); betas used the Android debug key. Android updates require the same signing certificate as the installed app, so moving from a beta to v1.0.0 needs an uninstall first (local app data is lost). Never commit or publish the keystore.
 
-Release signing with a real key is ready but off: when a git-ignored `keystore.properties` exists at the repository root, `:mobile` and `:wear` release builds use it; otherwise they keep the debug key (CI, other machines). Both apps share one `applicationId`, so they must use the same key. Switching an installed app to the new key requires uninstalling it on the phone and the watch first.
+Release signing: when a git-ignored `keystore.properties` exists at the repository root, `:mobile` and `:wear` release builds use it; otherwise they keep the debug key (CI, other machines). Both apps share one `applicationId`, so they must use the same key. Switching an installed app to the new key requires uninstalling it on the phone and the watch first.
 
 ```properties
 # keystore.properties (never committed; the keystore file stays outside the repository)
