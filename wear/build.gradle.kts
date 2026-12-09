@@ -55,6 +55,10 @@ android {
         generateLocaleConfig = true
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     buildFeatures {
 
         // Generate BuildConfig to allow BuildConfig.DEBUG guards in wear module

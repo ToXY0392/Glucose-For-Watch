@@ -1,6 +1,7 @@
 package com.glucoseforwatch.wear.data
 
 import android.content.Context
+import com.glucoseforwatch.wear.R
 import com.glucoseforwatch.core.datalayer.GlucoseDataLayerContract
 import com.glucoseforwatch.core.model.AgpGlucoseColors
 import com.glucoseforwatch.core.model.GlucoseDisplayUnit
@@ -144,16 +145,17 @@ data class RefreshStatusSnapshot(
         }
     }
 
-    fun displayText(nowEpochMs: Long): String {
+    fun displayText(context: Context, nowEpochMs: Long): String {
         val ageMs = nowEpochMs - updatedAtEpochMs
         if (status == GlucoseKeys.REFRESH_IN_PROGRESS && ageMs > PENDING_VISIBLE_MS) {
-            return "Délai dépassé"
+            return context.getString(R.string.wear_refresh_timeout)
         }
+        if (message.isNotBlank()) return PhoneMessageText.localize(context, message)
         return message.ifBlank {
             when (status) {
-                GlucoseKeys.REFRESH_IN_PROGRESS -> "Actualisation..."
-                GlucoseKeys.REFRESH_COMPLETED -> "À jour"
-                GlucoseKeys.REFRESH_FAILED -> "Échec de synchro"
+                GlucoseKeys.REFRESH_IN_PROGRESS -> context.getString(R.string.wear_refresh_in_progress)
+                GlucoseKeys.REFRESH_COMPLETED -> context.getString(R.string.wear_status_refresh_ok)
+                GlucoseKeys.REFRESH_FAILED -> context.getString(R.string.wear_refresh_failed)
                 else -> ""
             }
         }
@@ -244,7 +246,7 @@ class GlucoseCache(context: Context) {
         )
     }
 
-    fun markRefreshPending(message: String = "Actualisation...") {
+    fun markRefreshPending(message: String = "") {
         prefs.edit()
             .putString(KEY_REFRESH_STATUS, GlucoseKeys.REFRESH_IN_PROGRESS)
             .putString(KEY_REFRESH_MESSAGE, message)

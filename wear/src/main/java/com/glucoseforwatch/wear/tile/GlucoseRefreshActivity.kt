@@ -3,6 +3,8 @@ package com.glucoseforwatch.wear.tile
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.util.Log
 import androidx.annotation.Keep
 import com.glucoseforwatch.wear.data.GlucoseCache
@@ -20,6 +22,9 @@ class GlucoseRefreshActivity : Activity() {
             finishNoAnim()
             return
         }
+
+        // Tap feedback: the sync itself is too fast to see when the value does not change.
+        getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
 
         val cache = GlucoseCache(this)
         cache.markRefreshPending()

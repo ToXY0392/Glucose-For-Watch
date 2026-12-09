@@ -9,8 +9,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [30])
 class GlucoseComplicationDataFactoryTest {
 
     @Test
@@ -89,6 +91,7 @@ class GlucoseComplicationDataFactoryTest {
                 type = ComplicationType.RANGED_VALUE,
                 payload = payload,
                 tapAction = null,
+                contentDescription = "Glycémie actuelle",
             )
 
         assertEquals("6.7", payload.display.valueText)

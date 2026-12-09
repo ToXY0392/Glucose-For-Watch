@@ -5,6 +5,15 @@
     <string name="wear_status_stale">Old reading</string>
     <string name="wear_status_refresh_ok">Up to date</string>
     <string name="wear_status_battery">Battery %1$d%%</string>
+    <string name="wear_refresh_in_progress">Refreshing…</string>
+    <string name="wear_refresh_failed">Sync failed</string>
+    <string name="wear_refresh_timeout">Timed out</string>
+    <string name="wear_phone_unavailable">Phone unavailable</string>
+    <string name="wear_health_sync_limited">Low battery, sync limited</string>
+    <string name="wear_health_low_battery">Low battery</string>
+    <string name="wear_health_low_battery_charging">Low battery (charging)</string>
+    <string name="wear_health_power_saver">Battery saver on</string>
+    <string name="complication_content_description">Current glucose</string>
     <string name="tile_glucose_v2_label">Glucose</string>
     <string name="tile_glucose_v2_description">Value, unit and trend (v2)</string>
     <string name="tile_sync_action">sync</string>
@@ -14,4 +23,23 @@
     <string name="complication_provider_label">Glucose</string>
     <string name="wear_complication_not_linked">Complication not on the watch face</string>
     <string name="wear_complication_setup_hint">Watch face → Customise → slot → Glucose (Glucose For Watch)</string>
+    <!-- Texts sent by the phone over the Data Layer, matched in PhoneMessageText. -->
+    <string name="phone_refresh_in_progress">Refreshing…</string>
+    <string name="phone_no_new_reading">No new reading</string>
+    <string name="phone_watch_link_unavailable">Phone up to date; watch link unavailable.</string>
+    <string name="phone_sync_timeout">Sync timed out.</string>
+    <string name="phone_unknown_error">Unknown error</string>
+    <string name="phone_sync_needs_attention">Sync needs your attention.</string>
+    <string name="phone_degraded_suffix" formatted="false">Watch low-battery mode (&lt; 20%): fewer updates.</string>
+    <string name="phone_no_dexcom_reading">No Dexcom reading available.</string>
+    <string name="phone_no_source">No glucose source set up.</string>
+    <string name="phone_bluetooth_permission">Bluetooth permission missing.</string>
+    <string name="phone_bluetooth_off">Bluetooth is off.</string>
+    <string name="phone_sensor_not_found">Sensor not found.</string>
+    <string name="phone_sensor_waiting">Sensor found, waiting for the first reading.</string>
+    <string name="phone_dexcom_refused">Dexcom sign-in refused.</string>
+    <string name="phone_dexcom_missing_date">Dexcom reading has no time.</string>
+    <string name="phone_dexcom_unavailable">Dexcom is temporarily unavailable.</string>
+    <string name="phone_dexcom_bad_account">Invalid Dexcom account details.</string>
+    <string name="phone_dexcom_missing_value">Dexcom reading has no value.</string>
 </resources>
