@@ -6,6 +6,16 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-09
+
+### Corrigé
+
+- Accueil en anglais : les cartes affichent « Watch » et « Sensor » au lieu de « Montre » et « Capteur » (#271).
+
+### Documentation
+
+- README refait : badges vert-jaune, bandeau animé, étapes d’installation simples, captures de l’appli actuelle, schéma animé (#269, #272).
+
 ## [1.0.0] - 2026-12-09
 
 > Première version stable, publiée sur GitHub. Logiciel libre sous licence GPL v3, éditeur ToXY, APK signés avec la clé ToXY.

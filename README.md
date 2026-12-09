@@ -9,7 +9,7 @@
 
 **English** · [Français](README.fr.md)
 
-<img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-34A853?style=for-the-badge">
+<img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-34A853?style=for-the-badge">
 <img alt="Free" src="https://img.shields.io/badge/price-free-5DAE4A?style=for-the-badge">
 <img alt="GPL v3 licence" src="https://img.shields.io/badge/licence-GPL%20v3-7CB342?style=for-the-badge">
 <img alt="Dexcom G7" src="https://img.shields.io/badge/sensor-Dexcom%20G7-C0CA33?style=for-the-badge">
@@ -20,7 +20,7 @@
 
 <img alt="A measurement curve runs from the sensor to the phone, then to the watch" src="docs/assets/brand/readme-pulse.svg" width="100%">
 
-<a href="https://github.com/ToXY0392/Glucose-For-Watch/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-v1.0.0-555?style=flat-square&logo=android&logoColor=white"></a>
+<a href="https://github.com/ToXY0392/Glucose-For-Watch/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-v1.0.1-555?style=flat-square&logo=android&logoColor=white"></a>
 
 </div>
 

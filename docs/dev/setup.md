@@ -65,7 +65,7 @@ List devices: `adb devices -l`.
 
 ### PC sideload (current distribution scope)
 
-Distribution is through GitHub releases only, not the Play Store. The latest published version is [v1.0.0](https://github.com/ToXY0392/Glucose-For-Watch/releases/tag/v1.0.0) (2026-12-09). The project is free software under the [GPL v3](../../LICENSE).
+Distribution is through GitHub releases only, not the Play Store. The latest published version is [v1.0.1](https://github.com/ToXY0392/Glucose-For-Watch/releases/tag/v1.0.1) (2026-12-09). The project is free software under the [GPL v3](../../LICENSE).
 
 Official APKs from v1.0.0 are signed with the ToXY release key (`CN=ToXY`, SHA-256 `b69ceff6…5b8bf0`); betas used the Android debug key. Android updates require the same signing certificate as the installed app, so moving from a beta to v1.0.0 needs an uninstall first (local app data is lost). Never commit or publish the keystore.
 
