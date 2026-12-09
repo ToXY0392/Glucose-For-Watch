@@ -27,7 +27,7 @@ internal val CGU_SECTIONS =
             heading = "1. Éditeur",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "L’application Glucose For Watch (l’« Application ») est éditée par [Nom de l’éditeur], " +
+                    "L’application Glucose For Watch (l’« Application ») est éditée par ToXY, " +
                         "personne physique (l’« Éditeur »). Contact : [adresse e-mail de contact].",
                 ),
             ),
@@ -221,7 +221,7 @@ internal val CGU_SECTIONS =
         LegalSection(
             heading = "14. Contact",
             blocks = listOf(
-                LegalBlock.Paragraph("Pour toute question : [Nom de l’éditeur], [adresse e-mail de contact]."),
+                LegalBlock.Paragraph("Pour toute question : ToXY, [adresse e-mail de contact]."),
             ),
         ),
     )

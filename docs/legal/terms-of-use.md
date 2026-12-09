@@ -4,7 +4,7 @@ _Version du 5 décembre 2026._
 
 ## 1. Éditeur
 
-L’application Glucose For Watch (l’« Application ») est éditée par [Nom de l’éditeur], personne physique (l’« Éditeur »). Contact : [adresse e-mail de contact].
+L’application Glucose For Watch (l’« Application ») est éditée par ToXY, personne physique (l’« Éditeur »). Contact : [adresse e-mail de contact].
 
 ## 2. Objet
 
@@ -87,4 +87,4 @@ Si une clause des Conditions est jugée non valable, les autres clauses restent 
 
 ## 14. Contact
 
-Pour toute question : [Nom de l’éditeur], [adresse e-mail de contact].
+Pour toute question : ToXY, [adresse e-mail de contact].
