@@ -10,9 +10,11 @@
 **English** · [Français](README.fr.md)
 
 <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-34A853?style=for-the-badge">
-<img alt="Free and open source" src="https://img.shields.io/badge/free-GPL%20v3-7CB342?style=for-the-badge">
+<img alt="Free" src="https://img.shields.io/badge/price-free-5DAE4A?style=for-the-badge">
+<img alt="GPL v3 licence" src="https://img.shields.io/badge/licence-GPL%20v3-7CB342?style=for-the-badge">
 <img alt="Dexcom G7" src="https://img.shields.io/badge/sensor-Dexcom%20G7-C0CA33?style=for-the-badge">
 <img alt="Wear OS" src="https://img.shields.io/badge/watch-Wear%20OS-F2B705?style=for-the-badge&logo=wearos&logoColor=white">
+<img alt="Not a medical device" src="https://img.shields.io/badge/not%20a-medical%20device-EA4335?style=for-the-badge">
 
 <br><br>
 
