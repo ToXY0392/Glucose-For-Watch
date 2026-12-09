@@ -41,6 +41,8 @@
     <string name="dexcom_password_hint">Mot de passe</string>
     <string name="dexcom_password_show">Afficher</string>
     <string name="dexcom_password_hide">Masquer</string>
+    <string name="dexcom_entry_section_account">Compte Dexcom</string>
+    <string name="dexcom_entry_section_consent">Avant de continuer</string>
     <string name="dexcom_region_label">Région</string>
     <string name="dexcom_encrypted_notice">Identifiants chiffrés sur ce téléphone.</string>
     <string name="dexcom_entry_link_cgu">CGU</string>
