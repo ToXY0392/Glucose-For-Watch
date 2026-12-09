@@ -12,7 +12,7 @@ dans une tuile et dans les complications du cadran.
 
 [English](README.md) · **Français**
 
-<img alt="Version 1.0.0 bêta" src="https://img.shields.io/badge/version-1.0.0%20b%C3%AAta-FBBC04?style=flat-square">
+<img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-34A853?style=flat-square">
 <img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B%20(API%2028)-3DDC84?style=flat-square&logo=android&logoColor=white">
 <img alt="Wear OS API 30+" src="https://img.shields.io/badge/Wear%20OS-API%2030%2B-4285F4?style=flat-square&logo=wearos&logoColor=white">
 <img alt="Kotlin 2.5.0" src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white">

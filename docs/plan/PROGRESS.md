@@ -39,7 +39,7 @@
 |---------|------|------|-------------|
 | **v0.5.0** sideload | Stable · QA 7/7 · PC install | G-M7 | S4 |
 | **v0.6.0** Compose | Phone UI Compose M3 · sync OK | G-M8 | S8 |
-| **v1.0.0** personal sideload | Owner-published debug APKs for personal use; no Play Store distribution | G-V1 | No date until Go |
+| **v1.0.0** stable | GitHub release, GPL v3, APKs signed with the ToXY key | G-V1 ✅ | Released 2026-12-09 |
 
 **Critical path:** X.5 → G-X → … → **C.7 soak** → G-M7 → F3 → G-M8  
 → Detail: [ACTION-PLAN §2](ACTION-PLAN.md#2-critical-path)
