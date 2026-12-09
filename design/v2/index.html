@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glucose For Watch — V2 épurée</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <main class="demo-stage">
+    <section class="phone" id="phone" aria-label="Maquette téléphone 390 × 844">
+      <svg class="branches" viewBox="0 0 390 844" aria-hidden="true">
+        <path class="branch branch-sensor" d="M82 580 Q112 500 195 422"/>
+        <path class="branch branch-phone" d="M300 278 Q268 338 195 422"/>
+        <path class="branch branch-watch" d="M308 640 Q276 550 195 422"/>
+        <circle class="influx influx-sensor" r="3" cx="82" cy="580"/>
+        <circle class="influx influx-phone" r="3" cx="300" cy="278"/>
+        <circle class="influx influx-watch" r="3" cx="308" cy="640"/>
+      </svg>
+
+      <div class="core" id="core" aria-label="Glycémie centrale">
+        <div class="core-ring" aria-hidden="true"></div>
+        <div class="glucose-readout">
+          <strong id="glucose-value">118</strong>
+          <span id="glucose-unit">mg/dL</span>
+          <span class="trend"><i data-lucide="move-right"></i></span>
+        </div>
+      </div>
+
+      <p class="status-line" id="status-line">Tout fonctionne · il y a 2 min</p>
+
+      <button type="button" class="node node-sensor" data-node="sensor" aria-label="Capteur">
+        <span class="node-halo" aria-hidden="true"></span>
+        <i data-lucide="radio"></i>
+        <span class="node-label">Capteur</span>
+        <span class="node-detail" id="sensor-detail" aria-live="polite"></span>
+      </button>
+
+      <button type="button" class="node node-phone" data-node="phone" aria-label="Téléphone, ouvrir les réglages">
+        <span class="node-halo" aria-hidden="true"></span>
+        <i data-lucide="smartphone"></i>
+        <span class="node-label">Téléphone</span>
+        <span class="node-detail" id="phone-detail" aria-live="polite"></span>
+      </button>
+
+      <button type="button" class="node node-watch" data-node="watch" aria-label="Montre">
+        <span class="node-halo" aria-hidden="true"></span>
+        <i data-lucide="watch"></i>
+        <span class="node-label">Montre</span>
+        <span class="node-detail" id="watch-detail" aria-live="polite"></span>
+      </button>
+
+      <button type="button" class="sync-button" id="sync-button" aria-label="Synchroniser">
+        <i data-lucide="refresh-cw"></i>
+        <span class="sync-label">Sync</span>
+      </button>
+
+      <div class="scrim" id="scrim" aria-hidden="true"></div>
+      <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Panneau détaillé">
+        <header class="drawer-head">
+          <h2 id="drawer-title">Réglages</h2>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Fermer">
+            <i data-lucide="x"></i>
+          </button>
+        </header>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+    </section>
+
+    <div class="demo-selector" role="group" aria-label="État de démonstration">
+      <button type="button" class="demo-pill is-active" data-state="ok">Tout va bien</button>
+      <button type="button" class="demo-pill" data-state="sensor">Capteur perdu</button>
+      <button type="button" class="demo-pill" data-state="watch">Montre hors ligne</button>
+      <button type="button" class="demo-pill" data-state="bluetooth">Bluetooth coupé</button>
+    </div>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
