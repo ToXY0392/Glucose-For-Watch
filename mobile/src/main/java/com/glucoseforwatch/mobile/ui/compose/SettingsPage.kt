@@ -105,6 +105,7 @@ fun SettingsPage(
     val headerAction: (@Composable () -> Unit)? = actions.onLanguageSelected?.let { onSelect -> { LanguagePill(onSelect) } }
     SettingsScaffold(
         title = stringResource(R.string.settings_title),
+        topIcon = R.drawable.ic_close_24,
         onBack = actions.onBack,
         motionEnabled = motionEnabled,
         headerAction = headerAction,
@@ -227,6 +228,8 @@ internal fun SettingsScaffold(
     title: String,
     onBack: () -> Unit,
     motionEnabled: Boolean = true,
+    /** Top-right button, where the home screen's settings button sits: close on Réglages, back on sub-pages. */
+    @DrawableRes topIcon: Int = R.drawable.ic_arrow_back_24,
     /** Small control centered under the title (the language pill on Réglages). */
     headerAction: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
@@ -265,12 +268,17 @@ internal fun SettingsScaffold(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         content = content,
                     )
-                    Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
-                        GlassIconBubble(R.drawable.ic_arrow_back_24, contentDescription = stringResource(R.string.common_back), onClick = onBack)
-
-                    }
                 }
             }
+            // Outside the scaled density: same size and place as the home settings button.
+            GlassIconBubble(
+                icon = topIcon,
+                contentDescription =
+                    stringResource(if (topIcon == R.drawable.ic_close_24) R.string.common_close else R.string.common_back),
+                onClick = onBack,
+                tint = BlePalette.Icon,
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = 16.dp),
+            )
         }
     }
 }
