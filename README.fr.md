@@ -73,8 +73,11 @@ Plus de détails dans le [guide d’architecture](docs/dev/architecture.md) (en 
 
 ## Installation
 
-1. Installez l’APK téléphone depuis la [dernière version](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (autorisez l’installation depuis votre navigateur ou votre gestionnaire de fichiers quand Android le demande).
-   *Depuis un ordinateur :* téléchargez l’APK, copiez-le sur une clé USB-C (ou une clé USB avec un adaptateur OTG) ou, par câble, dans le dossier *Téléchargements* du téléphone. Sur le téléphone, ouvrez l’appli **Fichiers**, touchez l’APK puis autorisez l’installation depuis Fichiers.
+> [!NOTE]
+> Aucun outil de développement : ni Android Studio, ni ADB. Vous n’installez que l’appli téléphone ; c’est elle qui installe l’appli montre pendant la configuration.
+
+1. Installez l’APK téléphone. Le plus simple, depuis un ordinateur : téléchargez `glucose-for-watch-phone-<version>.apk` dans la [dernière version](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest), copiez-le sur une clé USB-C (ou une clé USB avec un adaptateur OTG) et branchez-la au téléphone, ou copiez-le par câble dans le dossier *Téléchargements* du téléphone. Sur le téléphone, ouvrez l’appli **Fichiers**, touchez l’APK puis autorisez l’installation depuis Fichiers. Vous pouvez aussi télécharger l’APK directement depuis le navigateur du téléphone.
+   *Si Android bloque l’installation* (l’appli ne vient pas de Google Play) : autorisez **Fichiers** à installer des applis inconnues quand Android le propose (ou Paramètres › Applications › Accès spécifiques › Installer des applis inconnues). Si Google Play Protect affiche « Application non vérifiée » ou « non sécurisée », touchez **Plus de détails › Installer quand même**. Ne le faites que pour l’APK téléchargé depuis ce dépôt.
 2. Ouvrez **Glucose For Watch**, lisez l’avertissement, acceptez les conditions d’utilisation et lisez la politique de confidentialité.
 3. Suivez la configuration : choisissez votre montre, activez les options pour les développeurs et le *Débogage sans fil* sur la montre, tapez le code à 6 chiffres affiché sur la montre. Le téléphone installe l’appli montre (environ 1 minute).
 4. Autorisez le Bluetooth (appareils à proximité) : l’appli trouve le capteur utilisé par l’appli Dexcom.
@@ -88,6 +91,8 @@ Plus de détails dans le [guide d’architecture](docs/dev/architecture.md) (en 
 Pas à pas : [guide utilisateur](docs/guide/user.md) (en anglais) ou notice dans l’appli (menu ☰ › À propos).
 
 ## Compiler depuis les sources
+
+_Pour les développeurs seulement : inutile pour installer l’appli._
 
 Il faut Android Studio, le **SDK Android Platform 37** et un **JDK 17+** (JBR 21 recommandé).
 
