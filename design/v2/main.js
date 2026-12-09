@@ -84,6 +84,42 @@ document.querySelectorAll(".node").forEach((node) => {
 });
 
 const drawerTemplates = {
+  unit: `
+    <section>
+      <div class="setting-row">
+        <div><strong>Unité de glycémie</strong><small id="unit-summary">mg/dL</small></div>
+        <div class="segmented" role="group" aria-label="Unité">
+          <button type="button" data-unit="mg/dL" class="is-active">mg/dL</button>
+          <button type="button" data-unit="mmol/L">mmol/L</button>
+        </div>
+      </div>
+    </section>`,
+  appearance: `
+    <section>
+      <div class="setting-row"><div><strong>Apparence</strong><small>Sombre profond</small></div></div>
+    </section>`,
+  language: `
+    <section>
+      <div class="setting-row">
+        <div><strong>Langue</strong><small>Français</small></div>
+        <div class="segmented" role="group" aria-label="Langue">
+          <button type="button" class="is-active">FR</button>
+          <button type="button">EN</button>
+        </div>
+      </div>
+    </section>`,
+  background: `
+    <section>
+      <div class="setting-row"><div><strong>Envoi en arrière-plan</strong><small>Synchronisation active</small></div></div>
+    </section>`,
+  dexcom: `
+    <section>
+      <div class="setting-row"><div><strong>Dexcom Share</strong><small>Compte prêt</small></div></div>
+    </section>`,
+  documents: `
+    <section>
+      <div class="document-row"><div><strong>Documents</strong><small>Aucune pièce à afficher</small></div></div>
+    </section>`,
   settings: `
     <section>
       <div class="setting-row">
@@ -110,7 +146,16 @@ const drawerTemplates = {
 };
 
 function openDrawer(type) {
-  document.querySelector("#drawer-title").textContent = "Réglages";
+  const titles = {
+    unit: "Unité",
+    appearance: "Apparence",
+    language: "Langue",
+    background: "Arrière-plan",
+    dexcom: "Dexcom Share",
+    documents: "Documents",
+    settings: "Réglages"
+  };
+  document.querySelector("#drawer-title").textContent = titles[type] || "Réglages";
   drawerBody.innerHTML = drawerTemplates[type] || drawerTemplates.settings;
   createIconsSafely();
   scrim.classList.add("is-open");
@@ -135,10 +180,20 @@ function closeDrawer() {
   drawer.classList.remove("is-open");
   scrim.setAttribute("aria-hidden", "true");
   drawer.setAttribute("aria-hidden", "true");
+  document.querySelectorAll(".library-pill").forEach((item) => item.classList.remove("is-active"));
 }
 
 document.querySelector("#drawer-close").addEventListener("click", closeDrawer);
 scrim.addEventListener("click", closeDrawer);
+document.querySelector("#settings-button").addEventListener("click", () => openDrawer("settings"));
+
+document.querySelectorAll(".library-pill").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".library-pill").forEach((item) => item.classList.remove("is-active"));
+    button.classList.add("is-active");
+    openDrawer(button.dataset.setting);
+  });
+});
 
 document.querySelector("#sync-button").addEventListener("click", () => {
   const button = document.querySelector("#sync-button");

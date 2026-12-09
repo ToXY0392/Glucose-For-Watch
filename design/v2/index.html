@@ -14,24 +14,51 @@
   <main class="demo-stage">
     <section class="phone" id="phone" aria-label="Maquette téléphone 390 × 844">
       <svg class="branches" viewBox="0 0 390 844" aria-hidden="true">
-        <path class="branch branch-sensor" d="M82 580 Q112 500 195 422"/>
-        <path class="branch branch-phone" d="M300 278 Q268 338 195 422"/>
-        <path class="branch branch-watch" d="M308 640 Q276 550 195 422"/>
-        <circle class="influx influx-sensor" r="3" cx="82" cy="580"/>
-        <circle class="influx influx-phone" r="3" cx="300" cy="278"/>
-        <circle class="influx influx-watch" r="3" cx="308" cy="640"/>
+        <path class="branch branch-sensor" d="M82 638 Q112 576 141 520"/>
+        <path class="branch branch-phone" d="M350 320 Q320 339 292 358"/>
+        <path class="branch branch-watch" d="M308 604 Q280 562 254 520"/>
+        <circle class="influx influx-sensor" r="3" cx="82" cy="638"/>
+        <circle class="influx influx-phone" r="3" cx="350" cy="320"/>
+        <circle class="influx influx-watch" r="3" cx="308" cy="604"/>
       </svg>
 
       <div class="core" id="core" aria-label="Glycémie centrale">
         <div class="core-ring" aria-hidden="true"></div>
         <div class="glucose-readout">
-          <strong id="glucose-value">118</strong>
-          <span id="glucose-unit">mg/dL</span>
+          <div class="glucose-main">
+            <strong id="glucose-value">118</strong>
+            <span id="glucose-unit">mg/dL</span>
+          </div>
           <span class="trend"><i data-lucide="move-right"></i></span>
         </div>
       </div>
 
       <p class="status-line" id="status-line">Tout fonctionne · il y a 2 min</p>
+
+      <nav class="settings-library" aria-label="Bibliothèque de réglages rapides">
+        <button type="button" class="library-pill" data-setting="unit" aria-label="Unité mg/dL ou mmol/L" title="Unité">
+          <i data-lucide="gauge"></i>
+        </button>
+        <button type="button" class="library-pill" data-setting="appearance" aria-label="Apparence" title="Apparence">
+          <i data-lucide="sun-moon"></i>
+        </button>
+        <button type="button" class="library-pill" data-setting="language" aria-label="Langue" title="Langue">
+          <i data-lucide="languages"></i>
+        </button>
+        <button type="button" class="library-pill" data-setting="background" aria-label="Envoi en arrière-plan" title="Arrière-plan">
+          <i data-lucide="cloud-sync"></i>
+        </button>
+        <button type="button" class="library-pill" data-setting="dexcom" aria-label="Dexcom Share" title="Dexcom Share">
+          <i data-lucide="cloud"></i>
+        </button>
+        <button type="button" class="library-pill" data-setting="documents" aria-label="Documents" title="Documents">
+          <i data-lucide="file-text"></i>
+        </button>
+      </nav>
+
+      <button type="button" class="settings-button" id="settings-button" aria-label="Ouvrir les réglages" title="Réglages">
+        <i data-lucide="settings"></i>
+      </button>
 
       <button type="button" class="node node-sensor" data-node="sensor" aria-label="Capteur">
         <span class="node-halo" aria-hidden="true"></span>
