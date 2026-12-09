@@ -21,7 +21,12 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -33,10 +38,14 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.drop
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -49,8 +58,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -166,7 +173,8 @@ fun DexcomEntryScreen(
                                     onValueChange = onPasswordChange,
                                     enabled = enabled,
                                     keyboardType = KeyboardType.Text,
-                                    visualTransformation = if (credentialVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                                    secret = true,
+                                    revealed = credentialVisible,
                                 )
                             }
                             DexcomDivider()
@@ -307,19 +315,53 @@ private fun InputField(
     onValueChange: (String) -> Unit,
     enabled: Boolean,
     keyboardType: KeyboardType,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
+    secret: Boolean = false,
+    revealed: Boolean = false,
 ) {
-    BasicTextField(
-        value = value,
-        onValueChange = onValueChange,
-        enabled = enabled,
-        singleLine = true,
-        textStyle = FieldStyle.copy(color = BlePalette.Ink),
-        cursorBrush = SolidColor(BlePalette.Ink),
-        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-        visualTransformation = visualTransformation,
-        modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
-    )
+    val state = rememberTextFieldState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+    // Texts this field reported and the caller has not echoed back yet. An echo can lag behind
+    // fast typing; only a value that did not come from here (prefill, reset) replaces the text.
+    val pending = remember { ArrayDeque<String>() }
+    LaunchedEffect(value) {
+        val echoed = pending.indexOf(value)
+        if (echoed >= 0) {
+            repeat(echoed + 1) { pending.removeFirst() }
+        } else if (state.text.toString() != value) {
+            pending.clear()
+            state.setTextAndPlaceCursorAtEnd(value)
+        }
+    }
+    LaunchedEffect(state) {
+        // drop(1): the first emission is the initial text, not typing.
+        snapshotFlow { state.text.toString() }.drop(1).collect { text ->
+            pending.addLast(text)
+            currentOnValueChange(text)
+        }
+    }
+    val style = FieldStyle.copy(color = BlePalette.Ink)
+    val cursor = SolidColor(BlePalette.Ink)
+    val modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
+    if (secret) {
+        BasicSecureTextField(
+            state = state,
+            enabled = enabled,
+            textStyle = style,
+            cursorBrush = cursor,
+            textObfuscationMode = if (revealed) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
+            modifier = modifier,
+        )
+    } else {
+        BasicTextField(
+            state = state,
+            enabled = enabled,
+            lineLimits = TextFieldLineLimits.SingleLine,
+            textStyle = style,
+            cursorBrush = cursor,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            modifier = modifier,
+        )
+    }
 }
 
 /** Europe / US as two segments on a light track (replaces the old drop-down). */
