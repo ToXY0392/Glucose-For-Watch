@@ -150,6 +150,7 @@ data class RefreshStatusSnapshot(
         if (status == GlucoseKeys.REFRESH_IN_PROGRESS && ageMs > PENDING_VISIBLE_MS) {
             return context.getString(R.string.wear_refresh_timeout)
         }
+        if (message.isNotBlank()) return PhoneMessageText.localize(context, message)
         return message.ifBlank {
             when (status) {
                 GlucoseKeys.REFRESH_IN_PROGRESS -> context.getString(R.string.wear_refresh_in_progress)
