@@ -114,7 +114,7 @@ private fun ColumnScope.WatchCard(state: BleHomeUiState, syncEnabled: Boolean, o
         delayMs = 120,
         icon = if (state.watchOk) R.drawable.ic_watch_24 else R.drawable.ic_watch_off_24,
         ok = state.watchOk,
-        label = "Montre",
+        label = stringResource(R.string.watch_title),
         title = state.watchTitle,
         serial = null,
         status = state.watchStatus,
@@ -135,7 +135,7 @@ private fun ColumnScope.SensorCard(state: BleHomeUiState, onSensorActionClick: (
             BleSensorIcon.BLUETOOTH_SEARCHING -> R.drawable.ic_bluetooth_searching_24
         },
         ok = state.sensorOk,
-        label = "Capteur",
+        label = stringResource(R.string.sensor_title),
         title = state.sensorTitle,
         serial = state.sensorSerial,
         status = state.sensorStatus,
