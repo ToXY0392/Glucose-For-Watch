@@ -196,7 +196,7 @@ fun DexcomEntryScreen(
                                                 SegmentedButtonDefaults.colors(
                                                     activeContainerColor = BlePalette.SegmentSelected,
                                                     activeContentColor = BlePalette.Ink,
-                                                    inactiveContainerColor = Color.White,
+                                                    inactiveContainerColor = Color.Transparent,
                                                     inactiveContentColor = BlePalette.Ink,
                                                 ),
                                         ) { Text(option) }
@@ -365,9 +365,9 @@ private fun SectionTitle(text: String) {
 @Composable
 private fun fieldColors() =
     OutlinedTextFieldDefaults.colors(
-        focusedContainerColor = Color.White,
-        unfocusedContainerColor = Color.White,
-        disabledContainerColor = Color.White,
+        focusedContainerColor = Color.Transparent,
+        unfocusedContainerColor = Color.Transparent,
+        disabledContainerColor = Color.Transparent,
         focusedBorderColor = BlePalette.Ink,
         unfocusedBorderColor = BlePalette.InkSecondary,
         focusedLabelColor = BlePalette.Ink,
