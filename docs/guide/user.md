@@ -26,7 +26,9 @@ Download `glucose-for-watch-phone-<version>.apk` from the [latest release](https
 - **From a computer, with a USB stick:** copy the APK to a USB-C stick (or a USB stick with an OTG adapter), plug it into the phone, open the **Files** app, tap the APK and allow installs from Files.
 - **From a computer, with a cable:** plug the phone in, choose *File transfer* on the phone, copy the APK to its *Downloads* folder, then open it from the **Files** app.
 
-Install only the phone APK: it installs the watch app during the setup.
+If Android blocks the install (the app does not come from Google Play): allow **Files** to install unknown apps when Android offers it (or Settings › Apps › Special app access › Install unknown apps). If Google Play Protect shows "Unverified app" or "Unsafe app", tap **More details › Install anyway**, and only for the APK from this repository.
+
+Install only the phone APK: it installs the watch app during the setup. No developer tools are needed (no Android Studio, no ADB).
 
 ## Opening the app
 
