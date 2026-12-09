@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothGatt
 import android.bluetooth.BluetoothGattCallback
+import android.bluetooth.BluetoothGattConnectionSettings
 import android.bluetooth.BluetoothGattCharacteristic
 import android.bluetooth.BluetoothProfile
 import android.content.BroadcastReceiver
@@ -86,7 +87,18 @@ class G7CompanionListener(
         }
         Log.i(TAG, "sensor_link name=$name")
         store.saveSensorSeen(name)
-        device.connectGatt(appContext, false, GattListener(name), BluetoothDevice.TRANSPORT_LE)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+            val settings =
+                BluetoothGattConnectionSettings.Builder()
+                    .setAutoConnectEnabled(false)
+                    .setTransport(BluetoothDevice.TRANSPORT_LE)
+                    .build()
+            // Direct executor: callbacks stay on the Bluetooth binder thread, as with the old overload.
+            device.connectGatt(settings, { it.run() }, GattListener(name))
+        } else {
+            @Suppress("DEPRECATION")
+            device.connectGatt(appContext, false, GattListener(name), BluetoothDevice.TRANSPORT_LE)
+        }
     }
 
     @SuppressLint("MissingPermission") // only reached after onDeviceConnected checked the permission
