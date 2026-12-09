@@ -5,94 +5,117 @@
   <img alt="Glucose For Watch" src="docs/assets/brand/logo-light.svg" width="440">
 </picture>
 
-**Votre glycémie Dexcom, d’un coup d’œil sur votre montre Wear OS.**
-
-L’appli téléphone écoute votre Dexcom G7 en Bluetooth et envoie chaque lecture à votre montre,<br>
-dans une tuile et dans les complications du cadran.
+### Votre glycémie Dexcom, d’un coup d’œil sur votre montre.
 
 [English](README.md) · **Français**
 
-<img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-34A853?style=flat-square">
-<img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B%20(API%2028)-3DDC84?style=flat-square&logo=android&logoColor=white">
-<img alt="Wear OS API 30+" src="https://img.shields.io/badge/Wear%20OS-API%2030%2B-4285F4?style=flat-square&logo=wearos&logoColor=white">
-<img alt="Kotlin 2.5.0" src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
-<img alt="Jetpack Compose Material 3" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
+<img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-34A853?style=for-the-badge">
+<img alt="Gratuit" src="https://img.shields.io/badge/prix-gratuit-5DAE4A?style=for-the-badge">
+<img alt="Licence GPL v3" src="https://img.shields.io/badge/licence-GPL%20v3-7CB342?style=for-the-badge">
+<img alt="Dexcom G7" src="https://img.shields.io/badge/capteur-Dexcom%20G7-C0CA33?style=for-the-badge">
+<img alt="Wear OS" src="https://img.shields.io/badge/montre-Wear%20OS-F2B705?style=for-the-badge&logo=wearos&logoColor=white">
+<img alt="Pas un dispositif médical" src="https://img.shields.io/badge/pas%20un-dispositif%20m%C3%A9dical-EA4335?style=for-the-badge">
 
-[Télécharger](#télécharger) · [Fonctionnalités](#fonctionnalités) · [Fonctionnement](#fonctionnement) · [Installation](#installation) · [Compiler](#compiler-depuis-les-sources) · [Documentation](#documentation)
+<br><br>
 
-<br>
+<img alt="Une courbe de mesure va du capteur au téléphone puis à la montre" src="docs/assets/brand/readme-pulse.svg" width="100%">
 
-<img alt="Écrans de l’appli téléphone : bienvenue, configuration de la montre, accueil, réglages et mode sombre" src="docs/assets/screenshots/showcase-fr.png" width="100%">
+<a href="https://github.com/ToXY0392/Glucose-For-Watch/releases/latest"><img alt="Télécharger" src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-v1.0.0-555?style=flat-square&logo=android&logoColor=white"></a>
 
 </div>
 
-> [!WARNING]
-> **Pas un dispositif médical.** Les valeurs sont une simple recopie, à titre d’information, et ne doivent jamais servir seules à une décision de traitement. L’appli n’envoie **aucune alerte de glycémie** : gardez les alertes de l’appli Dexcom officielle activées. Lisez l’[avertissement médical](docs/legal/medical-disclaimer.md).
+> [!CAUTION]
+> **⚕️ Pas un dispositif médical, aucune alerte de glycémie.**
+> Les valeurs affichées sont une simple recopie, à titre d’information. Gardez l’appli Dexcom et ses alertes activées, et vérifiez-y toute valeur avant une décision de soin. → [Avertissement médical](docs/legal/medical-disclaimer.md)
 
-## Fonctionnalités
+<div align="center">
+<img alt="Écrans de l’appli : code de la montre, capteur trouvé, accueil, mode sombre" src="docs/assets/screenshots/screens-fr.png" width="80%">
+</div>
 
-- 📡 **Capteur en Bluetooth** : reçoit les lectures du **Dexcom G7** en *mode compagnon*. L’appli Dexcom officielle garde le capteur ; Glucose For Watch se contente d’écouter.
-- ☁️ **Dexcom Share, facultatif** : deuxième source quand le capteur est hors de portée.
-- ⌚ **Téléphone → montre** : chaque lecture part vers la montre par la liaison Wear OS, avec accusé de réception.
-- 🧩 **Sur la montre** : une tuile et des complications (texte court, texte long, jauge). `HI` au-dessus de 400 mg/dL, `LOW` au-dessous de 40.
-- 🛠️ **Configuration guidée** : choix de la montre, installation de l’appli montre depuis le téléphone par débogage sans fil, recherche du capteur.
-- 🎨 **mg/dL ou mmol/L**, thème clair ou sombre, **français ou anglais** (suit le téléphone ; réglable dans les Réglages sur Android 13+).
-- 🔒 **Confidentialité** : aucun serveur, aucun compte chez nous, aucune mesure d’audience, aucune publicité, aucune sauvegarde dans le cloud Android.
+## 🩺 Ce que fait l’appli
 
-L’appli téléphone n’affiche pas la glycémie : elle montre si la montre et le capteur sont connectés.
+Glucose For Watch recopie chaque lecture de votre **Dexcom G7** sur votre montre Wear OS, dans une **tuile** et dans les **complications** du cadran.
 
-## Fonctionnement
+L’appli téléphone écoute le capteur en Bluetooth, à côté de l’appli Dexcom officielle, puis envoie chaque lecture à la montre. Vous n’installez **qu’une seule appli**, sur le téléphone : elle installe elle-même l’appli montre. **Aucun outil de développement** n’est nécessaire.
+
+- 📡 **Capteur en Bluetooth**, en *mode compagnon* : l’appli Dexcom garde le capteur, Glucose For Watch écoute.
+- ☁️ **Dexcom Share** en deuxième source facultative, quand le capteur est hors de portée.
+- ⌚ **Tuile et complications** : `HI` au-dessus de 400 mg/dL, `LOW` au-dessous de 40. Un toucher sur la complication relance la synchro.
+- 🎨 **mg/dL ou mmol/L**, thème clair ou sombre, français ou anglais.
+
+## 📥 Installer
+
+**Il vous faut :** un téléphone **Android 9+**, une montre **Wear OS** (API 30+) déjà reliée au téléphone, un **Dexcom G7** en service avec l’appli Dexcom sur ce même téléphone.
+
+1. **Télécharger.** Sur un ordinateur, récupérez **`glucose-for-watch-phone-<version>.apk`** dans la [dernière version](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (*Assets*).
+2. **Copier.** Transférez-le sur une clé USB-C (ou une clé USB avec adaptateur OTG), ou par câble dans le dossier *Téléchargements* du téléphone.
+3. **Installer.** Sur le téléphone, ouvrez l’appli **Fichiers**, touchez l’APK, puis **Installer**.
+4. **Configurer.** Ouvrez **Glucose For Watch** et suivez le guide : montre, Bluetooth, envoi en arrière-plan, Dexcom Share (facultatif).
+5. **Afficher.** Ajoutez la tuile ou une complication **Glucose For Watch** sur le cadran de la montre.
+
+<details>
+<summary>🛡️ <b>Android bloque l’installation ?</b></summary>
+
+<br>
+
+L’appli ne vient pas de Google Play, Android peut donc demander une confirmation :
+
+- **« Votre téléphone n’est pas autorisé à installer des applis inconnues »** → touchez **Paramètres**, activez **Autoriser cette source** pour Fichiers, puis revenez.
+- **Google Play Protect : « Application non vérifiée » ou « non sécurisée »** → touchez **Plus de détails › Installer quand même**.
+
+Ne le faites que pour l’APK téléchargé depuis ce dépôt.
+
+</details>
+
+<details>
+<summary>⌚ <b>Bon à savoir pour la montre</b></summary>
+
+<br>
+
+- Pendant la configuration, activez sur la montre les options pour les développeurs et le *Débogage sans fil*, puis tapez le code à 6 chiffres affiché. Le téléphone installe l’appli montre en une minute environ.
+- Téléphone et montre doivent être sur le **même Wi-Fi de confiance**, seulement pendant la configuration. L’appli coupe ensuite le *Débogage sans fil* : vérifiez qu’il est bien désactivé.
+- Après une réinstallation, si la complication ne réagit plus au toucher, retirez-la puis remettez-la sur le cadran.
+
+</details>
+
+## ⚙️ Comment ça marche
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-fr-dark.svg">
   <img alt="Le Dexcom G7 envoie ses lectures en Bluetooth à l’appli téléphone, qui les envoie à la montre Wear OS et reçoit un accusé de réception ; Dexcom Share sert de secours facultatif." src="docs/assets/brand/how-it-works-fr-light.svg" width="100%">
 </picture>
 
-Plus de détails dans le [guide d’architecture](docs/dev/architecture.md) (en anglais).
+L’appli téléphone n’affiche pas la glycémie : elle montre seulement si la montre et le capteur sont connectés.
 
-## Télécharger
+## 🔒 Vos données restent chez vous
 
-**[⬇️ Dernière version](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest)**, dans les *Assets* de la version :
+- 📍 Les lectures restent sur votre téléphone et votre montre. **Aucun serveur**, aucun compte chez nous, aucune publicité, aucune mesure d’audience.
+- 🔑 Les identifiants Dexcom Share sont **chiffrés** sur le téléphone avec une clé Android.
+- 📝 Les journaux ne contiennent jamais de valeur de glycémie.
+- ✍️ Les APK sont signés par l’éditeur ToXY : les mises à jour s’installent par-dessus.
 
-| Fichier | Contenu |
-|---|---|
-| `glucose-for-watch-phone-<version>.apk` | Appli téléphone. Elle contient l’appli montre et l’installe sur la montre pendant la configuration. |
-| `glucose-for-watch-watch-<version>.apk` | Appli montre seule, uniquement si vous préférez l’installer vous-même avec ADB. |
+→ [Politique de confidentialité](docs/legal/privacy-policy.md) · [Politique de sécurité](SECURITY.md) (en anglais)
 
-> [!IMPORTANT]
-> Hors Google Play : téléchargez uniquement les versions publiées de ce dépôt.
-> - Signées avec la clé de l’éditeur ToXY. Une mise à jour ne s’installe que par-dessus une appli signée avec la même clé ; sinon, désinstallez d’abord, ce qui efface les données locales de l’appli.
-> - Téléchargez uniquement depuis les versions publiées de ce dépôt.
+## 📚 Pour aller plus loin
 
-## Prérequis
+[Guide utilisateur](docs/guide/user.md) · [Dexcom et Dexcom Share](docs/guide/dexcom.md) · [Conditions d’utilisation](docs/legal/terms-of-use.md) · [Avertissement médical](docs/legal/medical-disclaimer.md) · [Toute la documentation](docs/index.md)
 
-- Téléphone Android, **Android 9 (API 28)** ou plus récent.
-- Montre Wear OS, **API 30** ou plus récente, déjà reliée au téléphone.
-- **Dexcom G7** en service avec l’appli Dexcom officielle sur le même téléphone.
-- Téléphone et montre sur le même Wi-Fi, seulement pour configurer la montre.
+La notice est aussi dans l’appli : **Réglages › À propos**.
 
-## Installation
+## ⚖️ Licence
 
-> [!NOTE]
-> Aucun outil de développement : ni Android Studio, ni ADB. Vous n’installez que l’appli téléphone ; c’est elle qui installe l’appli montre pendant la configuration.
+Logiciel libre sous **[GPL v3](LICENSE)** : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon ses conditions. Une version modifiée n’est pas officielle et ne doit pas utiliser le nom ni le logo de Glucose For Watch pour se présenter comme telle. L’utilisation de l’appli est aussi régie par les [conditions d’utilisation](docs/legal/terms-of-use.md).
 
-1. Installez l’APK téléphone. Le plus simple, depuis un ordinateur : téléchargez `glucose-for-watch-phone-<version>.apk` dans la [dernière version](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest), copiez-le sur une clé USB-C (ou une clé USB avec un adaptateur OTG) et branchez-la au téléphone, ou copiez-le par câble dans le dossier *Téléchargements* du téléphone. Sur le téléphone, ouvrez l’appli **Fichiers**, touchez l’APK puis autorisez l’installation depuis Fichiers. Vous pouvez aussi télécharger l’APK directement depuis le navigateur du téléphone.
-   *Si Android bloque l’installation* (l’appli ne vient pas de Google Play) : autorisez **Fichiers** à installer des applis inconnues quand Android le propose (ou Paramètres › Applications › Accès spécifiques › Installer des applis inconnues). Si Google Play Protect affiche « Application non vérifiée » ou « non sécurisée », touchez **Plus de détails › Installer quand même**. Ne le faites que pour l’APK téléchargé depuis ce dépôt.
-2. Ouvrez **Glucose For Watch**, lisez l’avertissement, acceptez les conditions d’utilisation et lisez la politique de confidentialité.
-3. Suivez la configuration : choisissez votre montre, activez les options pour les développeurs et le *Débogage sans fil* sur la montre, tapez le code à 6 chiffres affiché sur la montre. Le téléphone installe l’appli montre (environ 1 minute).
-4. Autorisez le Bluetooth (appareils à proximité) : l’appli trouve le capteur utilisé par l’appli Dexcom.
-5. Autorisez l’envoi en arrière-plan, pour que les lectures arrivent sur la montre écran éteint.
-6. Facultatif : connectez-vous à **Dexcom Share** comme deuxième source, ou passez.
-7. Sur la montre, ajoutez la tuile ou une complication **Glucose For Watch**.
+Éditeur : **ToXY** · ToXY0392@outlook.fr · Copyright © 2026 ToXY.
 
-> [!TIP]
-> Configurez uniquement sur un Wi-Fi de confiance. L’appli coupe le *Débogage sans fil* de la montre une fois l’installation faite ; vérifiez qu’il est bien désactivé.
+## 🛠️ Développeurs
 
-Pas à pas : [guide utilisateur](docs/guide/user.md) (en anglais) ou notice dans l’appli (menu ☰ › À propos).
+<details>
+<summary><b>Compiler depuis les sources</b> (inutile pour installer l’appli)</summary>
 
-## Compiler depuis les sources
+<br>
 
-_Pour les développeurs seulement : inutile pour installer l’appli._
+<img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B%20(API%2028)-3DDC84?style=flat-square&logo=android&logoColor=white"> <img alt="Wear OS API 30+" src="https://img.shields.io/badge/Wear%20OS-API%2030%2B-4285F4?style=flat-square&logo=wearos&logoColor=white"> <img alt="Kotlin 2.5.0" src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white"> <img alt="Jetpack Compose Material 3" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
 
 Il faut Android Studio, le **SDK Android Platform 37** et un **JDK 17+** (JBR 21 recommandé).
 
@@ -101,15 +124,19 @@ Il faut Android Studio, le **SDK Android Platform 37** et un **JDK 17+** (JBR 21
 ./gradlew :mobile:assembleDebug :wear:assembleDebug     # Windows : .\gradlew.bat …
 ```
 
-APK : `mobile/build/outputs/apk/debug/mobile-debug.apk` (téléphone) et `wear/build/outputs/apk/debug/wear-debug.apk` (montre).
-Debug et release sont la même appli ; la version release (`:mobile:assembleRelease`) est optimisée par R8 et embarque l’APK montre release.
-Autres commandes dans le [guide de configuration développeur](docs/dev/setup.md) (en anglais).
+APK : `mobile/build/outputs/apk/debug/mobile-debug.apk` (téléphone) et `wear/build/outputs/apk/debug/wear-debug.apk` (montre). La version release (`:mobile:assembleRelease`) est optimisée par R8 et embarque l’APK montre release. L’APK montre seul (`glucose-for-watch-watch-<version>.apk`) ne sert qu’à une installation manuelle avec ADB.
+
+Autres commandes : [guide de configuration développeur](docs/dev/setup.md) · [architecture](docs/dev/architecture.md) (en anglais).
+
+</details>
 
 <details>
 <summary><b>Structure du projet</b></summary>
 
+<br>
+
 | Dossier | Rôle |
-|------|---------|
+|---|---|
 | `mobile/` | Appli téléphone : capteur Bluetooth, configuration, pilotage de la synchro |
 | `wear/` | Appli Wear OS, tuile et complications |
 | `core/model/` | Modèles partagés de glycémie et de synchro |
@@ -122,38 +149,17 @@ Autres commandes dans le [guide de configuration développeur](docs/dev/setup.md
 
 </details>
 
-## Confidentialité et sécurité
+<details>
+<summary><b>Contribuer et feuille de route</b></summary>
 
-- Les lectures restent sur votre téléphone et votre montre ; le projet n’exploite aucun serveur et ne reçoit aucune donnée.
-- Les identifiants Dexcom Share, si vous les utilisez, sont **chiffrés** sur le téléphone.
-- Les journaux ne contiennent jamais de valeur de glycémie.
+<br>
 
-Détails : [politique de confidentialité](docs/legal/privacy-policy.md) · [politique de sécurité](SECURITY.md) (en anglais)
+- 🤝 Lisez [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais). Ne commitez jamais d’identifiants, de `local.properties`, de keystore ni de vraies valeurs de glycémie.
+- 🎨 À venir : évolution visuelle, dessinée d’abord sur la maquette (`sandbox/design`), puis portée dans l’appli.
+- 🔄 Mises à jour : lot hebdomadaire des bibliothèques et outils sur `sandbox/updates` ([UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md), en anglais).
 
-## Documentation
+</details>
 
-| | |
-|---|---|
-| 👤 [Guide utilisateur](docs/guide/user.md) | Configuration et usage quotidien (en anglais) |
-| 🩸 [Dexcom](docs/guide/dexcom.md) | Compatibilité, Dexcom Share, pannes (en anglais) |
-| ⚖️ [Conditions d’utilisation](docs/legal/terms-of-use.md) | Conditions, [confidentialité](docs/legal/privacy-policy.md), [avertissement médical](docs/legal/medical-disclaimer.md) |
-| 🛠️ [Configuration développeur](docs/dev/setup.md) | Outils et commandes de compilation (en anglais) |
-| 🧭 [Architecture](docs/dev/architecture.md) | Modules et flux de synchronisation (en anglais) |
-| 📚 [Index de la documentation](docs/index.md) | Tout le reste (en anglais) |
-
-## À venir
-
-1. 🎨 **Évolution visuelle** : une branche partie de `sandbox/design`, où le nouveau look est d’abord dessiné sur la maquette, puis porté dans l’appli.
-2. 🔄 **Service de mise à jour** : une branche où arrivent toutes les mises à jour de l’appli et de ses outils (bibliothèques, Kotlin/AGP/Gradle, SDK Android, JDK, actions CI, skills des agents), testées puis envoyées en un seul lot. En place depuis le 2026-12-08 (`sandbox/updates`, chaque semaine) : [docs/plan/UPDATE-SERVICE.md](docs/plan/UPDATE-SERVICE.md) (en anglais).
-
-## Contribuer
-
-Lisez [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais) avant d’ouvrir une pull request. Ne commitez jamais d’identifiants, de `local.properties`, de keystore ni de vraies valeurs de glycémie.
-
-## Licence
-
-Logiciel libre sous [licence GPL v3](LICENSE) (en anglais) : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon ses conditions. Une version modifiée n’est pas une version officielle et ne doit pas utiliser le nom ni le logo de Glucose For Watch pour se présenter comme telle. L’utilisation de l’appli est aussi régie par les [conditions d’utilisation](docs/legal/terms-of-use.md).
-
-Copyright © 2026 ToXY.
+<br>
 
 <sub>Dexcom, Dexcom G7 et Dexcom Share sont des marques de Dexcom, Inc. ; Android et Wear OS sont des marques de Google LLC. Ce projet indépendant n’est ni affilié à ces sociétés, ni approuvé par elles.</sub>
