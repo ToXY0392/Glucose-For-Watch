@@ -64,3 +64,6 @@ node_modules/
 # Third-party skill scratch output (play-policy-insights, r8-analyzer)
 .scratch/
 /tmp/
+
+# Live phone capture written by scripts/qa/open-phone-in-cursor.ps1 (real data)
+docs/qa/captures/live-phone.png
