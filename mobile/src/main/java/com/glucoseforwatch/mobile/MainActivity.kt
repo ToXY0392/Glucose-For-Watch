@@ -13,6 +13,7 @@ import androidx.annotation.RequiresApi
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.addCallback
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -118,6 +119,9 @@ class MainActivity : ComponentActivity() {
         page = savedInstanceState?.getString(KEY_PAGE)?.let { runCatching { MainPage.valueOf(it) }.getOrNull() } ?: MainPage.HOME
         // Loaded ahead: Réglages opens already filled.
         refreshSettings()
+        // Back on home keeps the app alive in the background (the launcher entry is the splash,
+        // so the system would otherwise finish this activity and replay the splash next time).
+        onBackPressedDispatcher.addCallback(this) { moveTaskToBack(true) }
         // Edge-to-edge from the first frame; bar icons are set to the app mode just below.
         enableEdgeToEdge()
         setContent {
