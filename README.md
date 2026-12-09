@@ -29,7 +29,7 @@
 > Values are a plain copy, for information only. Keep the Dexcom app and its alerts on, and check any value there before a care decision. → [Medical disclaimer](docs/legal/medical-disclaimer.md)
 
 <div align="center">
-<img alt="App screens: watch setup, home, dark mode" src="docs/assets/screenshots/screens.png" width="80%">
+<img alt="App screens: watch code, sensor found, home, dark mode" src="docs/assets/screenshots/screens.png" width="80%">
 </div>
 
 ## 🩺 What the app does
