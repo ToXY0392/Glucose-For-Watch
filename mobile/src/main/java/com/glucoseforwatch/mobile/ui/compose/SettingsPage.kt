@@ -269,15 +269,16 @@ internal fun SettingsScaffold(
                         content = content,
                     )
                 }
-                GlassIconBubble(
-                    icon = topIcon,
-                    contentDescription =
-                        stringResource(if (topIcon == R.drawable.ic_close_24) R.string.common_close else R.string.common_back),
-                    onClick = onBack,
-                    tint = BlePalette.Icon,
-                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = 16.dp),
-                )
             }
+            // Outside the scaled density: same size and place as the home settings button.
+            GlassIconBubble(
+                icon = topIcon,
+                contentDescription =
+                    stringResource(if (topIcon == R.drawable.ic_close_24) R.string.common_close else R.string.common_back),
+                onClick = onBack,
+                tint = BlePalette.Icon,
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 16.dp, end = 16.dp),
+            )
         }
     }
 }
