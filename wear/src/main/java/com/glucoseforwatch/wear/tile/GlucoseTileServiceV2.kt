@@ -1,7 +1,7 @@
 package com.glucoseforwatch.wear.tile
 
+import androidx.wear.protolayout.ResourceBuilders
 import androidx.wear.tiles.RequestBuilders
-import androidx.wear.tiles.ResourceBuilders
 import androidx.wear.tiles.TileBuilders
 import androidx.wear.tiles.TileService
 import com.glucoseforwatch.wear.data.GlucoseCache
@@ -37,11 +37,8 @@ class GlucoseTileServiceV2 : TileService() {
         return Futures.immediateFuture(tile)
     }
 
-    override fun onResourcesRequest(requestParams: RequestBuilders.ResourcesRequest): ListenableFuture<ResourceBuilders.Resources> {
-        val protoResources = GlucoseSimpleTileLayout.emptyResources()
-        val resources = ResourceBuilders.Resources.Builder()
-            .setVersion(protoResources.version)
-            .build()
-        return Futures.immediateFuture(resources)
-    }
+    override fun onTileResourcesRequest(
+        requestParams: RequestBuilders.ResourcesRequest,
+    ): ListenableFuture<ResourceBuilders.Resources> =
+        Futures.immediateFuture(GlucoseSimpleTileLayout.emptyResources())
 }
