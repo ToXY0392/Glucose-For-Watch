@@ -20,7 +20,7 @@
 
 <img alt="A measurement curve runs from the sensor to the phone, then to the watch" src="docs/assets/brand/readme-pulse.svg" width="100%">
 
-<a href="https://github.com/ToXY0392/Glucose-For-Watch/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20Download%20the%20latest%20release-34A853?style=for-the-badge"></a>
+<a href="https://github.com/ToXY0392/Glucose-For-Watch/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-v1.0.0-555?style=flat-square&logo=android&logoColor=white"></a>
 
 </div>
 
