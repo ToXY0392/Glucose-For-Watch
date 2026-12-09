@@ -18,6 +18,16 @@ optional fallback when an account is set.
   credentials (not the patient app login unless Share is configured), US or
   outside-US region.
 
+## Installing the app
+
+Download `glucose-for-watch-phone-<version>.apk` from the [latest release](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest).
+
+- **On the phone:** open the file from the browser download and allow installs from the browser when Android asks.
+- **From a computer, with a USB stick:** copy the APK to a USB-C stick (or a USB stick with an OTG adapter), plug it into the phone, open the **Files** app, tap the APK and allow installs from Files.
+- **From a computer, with a cable:** plug the phone in, choose *File transfer* on the phone, copy the APK to its *Downloads* folder, then open it from the **Files** app.
+
+Install only the phone APK: it installs the watch app during the setup.
+
 ## Opening the app
 
 A short animated intro (logo, name) plays when the app starts, then fades into

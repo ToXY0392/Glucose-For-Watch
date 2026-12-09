@@ -76,6 +76,7 @@ More in the [architecture guide](docs/dev/architecture.md).
 ## Install
 
 1. Install the phone APK from the [latest release](https://github.com/ToXY0392/Glucose-For-Watch/releases/latest) (allow installs from your browser or file manager when Android asks).
+   *From a computer:* download the APK, copy it to a USB-C stick (or a USB stick with an OTG adapter) or, over a cable, to the phone's *Downloads* folder. On the phone, open the **Files** app, tap the APK and allow installs from Files.
 2. Open **Glucose For Watch**, read the warning, accept the terms of use and read the privacy policy.
 3. Follow the setup: choose your watch, enable developer options and *Wireless debugging* on the watch, type the 6-digit pairing code shown on the watch. The phone installs the watch app (about 1 minute).
 4. Allow Bluetooth (nearby devices): the app finds the sensor used by the Dexcom app.
