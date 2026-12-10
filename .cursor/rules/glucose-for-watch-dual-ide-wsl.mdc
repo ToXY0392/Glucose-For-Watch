@@ -1,10 +1,10 @@
 ---
-description: Single Windows working copy (C:\Dev\Glucose-For-Watch) shared by the IDEs and Android Studio — no duplicate clone.
+description: Single Windows working copy (C:\Dev\Projects\Appli\Glucose-For-Watch) shared by the IDEs and Android Studio — no duplicate clone.
 alwaysApply: true
 ---
 
 # Single Windows working copy (IDEs + Android Studio)
 
-- **Single** editable copy: **`C:\Dev\Glucose-For-Watch`** on Windows, opened directly (not through WSL) by Cursor, VS Code / Claude Code and Android Studio. Gradle runs with **`.\gradlew.bat`** and the Android Studio JBR 21 (`JAVA_HOME`).
+- **Single** editable copy: **`C:\Dev\Projects\Appli\Glucose-For-Watch`** on Windows, opened directly (not through WSL) by Cursor, VS Code / Claude Code and Android Studio. Gradle runs with **`.\gradlew.bat`** and the Android Studio JBR 21 (`JAVA_HOME`).
 - **`local.properties`** out of git: **Windows** SDK path in **`sdk.dir`** (escape `\`).
 - Keep line endings consistent (**LF**). Avoid two large concurrent Gradle syncs from Cursor + Studio on the same root.

@@ -50,7 +50,7 @@ Code goes on a short-lived `feat/`, `fix/`, `chore/`, `test/` or `qa/` branch wi
 
 Cursor loads these `.mdc` files itself. Claude Code does not, so their content is summarised here:
 
-- **Single working copy (Windows):** one editable clone at `C:\Dev\Glucose-For-Watch`, opened directly by the IDEs and Android Studio (not through WSL), Gradle via `.\gradlew.bat`; `local.properties` stays out of git (Windows `sdk.dir`); LF line endings; avoid concurrent Gradle syncs.
+- **Single working copy (Windows):** one editable clone at `C:\Dev\Projects\Appli\Glucose-For-Watch`, opened directly by the IDEs and Android Studio (not through WSL), Gradle via `.\gradlew.bat`; `local.properties` stays out of git (Windows `sdk.dir`); LF line endings; avoid concurrent Gradle syncs.
 - **After `mobile/` or `wear/` changes:** compile and run module tests. Install on devices **only on explicit user request** (see hard constraints). Claude Code asks for confirmation through the hook in [.claude/settings.json](.claude/settings.json).
 - **Scopes:** before editing, check the branch and the paths you touch with `glucose-for-watch-sandbox-guard`; refuse out-of-scope edits; run `glucose-for-watch-repo-hygiene` before commit; PR to `develop/integration` with `glucose-for-watch-pr-gatekeeper`.
 
