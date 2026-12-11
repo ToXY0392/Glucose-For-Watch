@@ -6,6 +6,10 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Unreleased]
 
+### Corrigé
+
+- Capteur : les Dexcom ONE+ (DX01…) et Stelo (DX02…) sont maintenant détectés, plus seulement le G7.
+
 ## [1.0.1] - 2026-12-09
 
 ### Corrigé
