@@ -4,7 +4,7 @@ _Version du 9 décembre 2026._
 
 ## 1. Éditeur
 
-L’application Glucose For Watch (l’« Application ») est éditée par ToXY, personne physique (l’« Éditeur »). Contact : ToXY0392@outlook.fr.
+Glucose For Watch est une application éditée par ToXY, une personne physique. Dans ces conditions, « l’Application » désigne Glucose For Watch et « l’Éditeur » désigne ToXY. Contact : ToXY0392@outlook.fr.
 
 ## 2. Objet
 
