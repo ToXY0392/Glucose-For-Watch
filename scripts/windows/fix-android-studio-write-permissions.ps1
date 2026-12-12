@@ -37,7 +37,7 @@ try {
 } catch {
     Write-Host "Write probe FAILED: $($_.Exception.Message)"
     Write-Host "If probe fails : projet sous OneDrive, antivirus (Protection contre les ransomware), ou dossier Lecture seule. "
-    Write-Host "Déplace le projet vers ex. C:\Dev\Glucose-For-Watch (hors Desktop/OneDrive) ou exécute ce script en admin avec -ElevatedTakeOwnership."
+    Write-Host "Déplace le projet vers ex. C:\Dev\Projects\Appli\Glucose-For-Watch (hors Desktop/OneDrive) ou exécute ce script en admin avec -ElevatedTakeOwnership."
 }
 
 # 0b. Fix ACL + lecture seule sur la chaîne de dossiers du profil (Desktop / THP / … bloquent souvent Studio).
@@ -94,6 +94,6 @@ Get-ChildItem -LiteralPath $root -Force -File -ErrorAction SilentlyContinue | Fo
 Write-Host ""
 Write-Host "Si Studio affiche encore l'erreur :"
 Write-Host "  • Windows Sécurité > Protection contre les ransomware > Accès aux dossiers contrôlés : autoriser Android Studio (studio64.exe)."
-Write-Host "  • Ou déplace le dépôt hors Desktop/OneDrive (ex. C:\Dev\Glucose-For-Watch) puis rouvre depuis ce chemin ou \\wsl$\...\Glucose-For-Watch ."
+Write-Host "  • Ou déplace le dépôt hors Desktop/OneDrive (ex. C:\Dev\Projects\Appli\Glucose-For-Watch) puis rouvre depuis ce chemin ou \\wsl$\...\Glucose-For-Watch ."
 Write-Host "Done. Re-open the project in Android Studio (File > Invalidate Caches rarely needed)."
 exit 0

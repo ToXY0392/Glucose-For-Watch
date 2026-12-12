@@ -194,10 +194,10 @@ If Studio shows **Write Permissions Issue**, run as Administrator:
 
 ```powershell
 cd scripts\windows
-.\fix-windows-studio-defender-admin.ps1 -ProjectPath "C:\Dev\Glucose-For-Watch"
+.\fix-windows-studio-defender-admin.ps1 -ProjectPath "C:\Dev\Projects\Appli\Glucose-For-Watch"
 ```
 
-Prefer `C:\Dev\Glucose-For-Watch` (no spaces) or a WSL UNC path over Desktop/OneDrive.
+Prefer `C:\Dev\Projects\Appli\Glucose-For-Watch` (no spaces) or a WSL UNC path over Desktop/OneDrive.
 
 ## Project layout
 
