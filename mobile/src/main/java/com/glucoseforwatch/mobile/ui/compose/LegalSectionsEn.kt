@@ -9,8 +9,9 @@ internal val CGU_SECTIONS_EN =
             heading = "1. Publisher",
             blocks = listOf(
                 LegalBlock.Paragraph(
-                    "The Glucose For Watch app (the “App”) is published by ToXY, " +
-                        "a private individual (the “Publisher”). Contact: ToXY0392@outlook.fr.",
+                    "Glucose For Watch is an app published by ToXY, a private individual. " +
+                        "In these terms, “the App” means Glucose For Watch and “the Publisher” " +
+                        "means ToXY. Contact: ToXY0392@outlook.fr.",
                 ),
             ),
         ),
