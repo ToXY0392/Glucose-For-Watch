@@ -43,8 +43,6 @@ data class BleHomeUiState(
 
 /** Pure mapping from sensor and watch state to home texts. */
 object BleHomeStateMapper {
-    /** Bluetooth name prefix seen on the Dexcom G7 sensor of the test phone. To confirm on other sensors. */
-    private const val G7_NAME_PREFIX = "DXCM"
 
     fun map(
         res: Resources,
@@ -112,7 +110,13 @@ object BleHomeStateMapper {
 
     /** "Dexcom G7" for a G7 Bluetooth name, else the generic "Capteur" / "Sensor". */
     fun sensorTitle(res: Resources, sensorName: String?): String =
-        if (sensorName?.startsWith(G7_NAME_PREFIX) == true) "Dexcom G7" else res.getString(R.string.sensor_title)
+        when {
+            sensorName == null -> res.getString(R.string.sensor_title)
+            sensorName.startsWith("DXCM") -> "Dexcom G7"
+            sensorName.startsWith("DX01") -> "Dexcom ONE+"
+            sensorName.startsWith("DX02") -> "Dexcom Stelo"
+            else -> res.getString(R.string.sensor_title)
+        }
 
     /** "lecture il y a 2 min" when [reading], else "il y a 2 min". */
     private fun readingAge(res: Resources, timestampEpochMs: Long, nowEpochMs: Long, reading: Boolean): String {

@@ -152,4 +152,13 @@ class BleHomeStateTest {
         assertTrue(state.watchConnected)
         assertFalse(state.watchOk)
     }
+
+    @Test
+    fun sensorTitle_namesEachDexcomModel() {
+        val res = ApplicationProvider.getApplicationContext<android.content.Context>().resources
+        assertEquals("Dexcom G7", BleHomeStateMapper.sensorTitle(res, "DXCMAB1234"))
+        assertEquals("Dexcom ONE+", BleHomeStateMapper.sensorTitle(res, "DX01AB1234"))
+        assertEquals("Dexcom Stelo", BleHomeStateMapper.sensorTitle(res, "DX02AB1234"))
+        assertEquals("Capteur", BleHomeStateMapper.sensorTitle(res, null))
+    }
 }

@@ -77,7 +77,10 @@ class G7CompanionListener(
             return
         }
         // Only a sensor the phone already trusts: the bond made by the Dexcom app.
-        if (!name.startsWith(SENSOR_PREFIX)) return
+        if (SENSOR_PREFIXES.none { name.startsWith(it) }) {
+            Log.i(TAG, "skip not_dexcom")
+            return
+        }
         if (device.bondState != BluetoothDevice.BOND_BONDED) {
             Log.i(TAG, "skip not_bonded name=$name")
             return
@@ -112,7 +115,7 @@ class G7CompanionListener(
         val bonded = appContext.getSystemService(BluetoothManager::class.java)?.adapter?.bondedDevices ?: return true
         return bonded.any { other ->
             val otherName = runCatching { other.name }.getOrNull()
-            otherName != null && otherName != name && otherName.startsWith(SENSOR_PREFIX)
+            otherName != null && otherName != name && SENSOR_PREFIXES.any { otherName.startsWith(it) }
         }
     }
 
@@ -176,7 +179,8 @@ class G7CompanionListener(
 
     private companion object {
         const val TAG = "GFW.G7Companion"
-        const val SENSOR_PREFIX = "DXC"
+        /** Bluetooth name prefixes: G7, Dexcom ONE+, Stelo. */
+        val SENSOR_PREFIXES = listOf("DXCM", "DX01", "DX02")
         val CGM_SERVICE: UUID = UUID.fromString("F8083532-849E-531C-C594-30F1F86A4EA5")
         val CONTROL: UUID = UUID.fromString("F8083534-849E-531C-C594-30F1F86A4EA5")
         val BACKFILL: UUID = UUID.fromString("F8083536-849E-531C-C594-30F1F86A4EA5")
