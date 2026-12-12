@@ -115,7 +115,7 @@ class G7CompanionListener(
         val bonded = appContext.getSystemService(BluetoothManager::class.java)?.adapter?.bondedDevices ?: return true
         return bonded.any { other ->
             val otherName = runCatching { other.name }.getOrNull()
-            otherName != null && otherName != name && otherName.startsWith(SENSOR_PREFIX)
+            otherName != null && otherName != name && SENSOR_PREFIXES.any { otherName.startsWith(it) }
         }
     }
 
