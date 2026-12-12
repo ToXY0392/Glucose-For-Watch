@@ -80,8 +80,10 @@ All periodic sync scheduling goes through **`ActiveGlucoseSyncController`** — 
 - `PendingPushQueue` flushes on reconnect; WorkManager catch-up as fallback
 - Unacked delivery: repush at 10/30/60/120 s (normal) or 20/45/90 s
   (degraded), outside the sync lock so a watch refresh never waits behind it
-- Android 15+ stops the dataSync service after 6 h per 24 h; active sync stays
-  enabled and the alarm + WorkManager fallback takes over
+- With Bluetooth permission the service runs as `connectedDevice` (no time cap, the
+  sensor is worn all day). Without it (Dexcom Share only) it runs as `dataSync`:
+  Android 15+ stops it after 6 h per 24 h; active sync stays enabled and the
+  alarm + WorkManager fallback takes over
 - Interrupted-sync notification appears after 3 consecutive failures;
   Dexcom-auth notification appears after 2 consecutive authentication failures
 

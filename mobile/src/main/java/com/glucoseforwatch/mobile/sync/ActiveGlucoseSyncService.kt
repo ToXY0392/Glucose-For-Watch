@@ -10,6 +10,7 @@ import androidx.core.app.ServiceCompat
 import com.glucoseforwatch.core.model.GlucoseReading
 import com.glucoseforwatch.feature.sync.GlucosePollScheduler
 import com.glucoseforwatch.feature.sync.SyncExecutionResult
+import com.glucoseforwatch.mobile.ble.CompanionSensorLink
 import com.glucoseforwatch.mobile.ble.G7CompanionListener
 import com.glucoseforwatch.mobile.notifications.NotificationHelper
 import com.glucoseforwatch.mobile.settings.AppSettingsStore
@@ -277,7 +278,12 @@ class ActiveGlucoseSyncService : Service() {
                 this,
                 NotificationHelper.ID_ACTIVE_SYNC,
                 NotificationHelper(this).buildActiveSyncNotification(),
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+                // connectedDevice has no 6 h cap (sensor worn all day) but needs BLUETOOTH_CONNECT.
+                if (CompanionSensorLink.hasConnectPermission(this)) {
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+                } else {
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                },
             )
             PhoneSyncStateStore(this).recordActiveServiceState("running")
         }

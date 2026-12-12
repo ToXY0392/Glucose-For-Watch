@@ -48,6 +48,12 @@ class CompanionSensorStore(context: Context) {
     fun isForgotten(sensorName: String): Boolean =
         sensorName in forgotten.getStringSet(KEY_FORGOTTEN, emptySet()).orEmpty()
 
+    /** Undoes [forgetCurrentSensor] for [sensorName]: it is the only sensor left, so it is the one worn. */
+    fun remember(sensorName: String) {
+        val names = forgotten.getStringSet(KEY_FORGOTTEN, emptySet()).orEmpty() - sensorName
+        forgotten.edit().putStringSet(KEY_FORGOTTEN, names).apply()
+    }
+
     /** The sensor the Dexcom app just connected to: the one in use. Another name drops the old reading. */
     fun saveSensorSeen(sensorName: String) {
         if (isForgotten(sensorName)) return

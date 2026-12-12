@@ -6,6 +6,7 @@ import android.bluetooth.BluetoothGatt
 import android.bluetooth.BluetoothGattCallback
 import android.bluetooth.BluetoothGattConnectionSettings
 import android.bluetooth.BluetoothGattCharacteristic
+import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -82,8 +83,13 @@ class G7CompanionListener(
             return
         }
         if (store.isForgotten(name)) {
-            Log.i(TAG, "skip forgotten name=$name")
-            return
+            // Forgotten by « Changer de capteur », but no other Dexcom sensor is bonded: it is the one worn.
+            if (hasOtherBondedSensor(name)) {
+                Log.i(TAG, "skip forgotten name=$name")
+                return
+            }
+            Log.i(TAG, "remember only_bonded name=$name")
+            store.remember(name)
         }
         Log.i(TAG, "sensor_link name=$name")
         store.saveSensorSeen(name)
@@ -98,6 +104,15 @@ class G7CompanionListener(
         } else {
             @Suppress("DEPRECATION")
             device.connectGatt(appContext, false, GattListener(name), BluetoothDevice.TRANSPORT_LE)
+        }
+    }
+
+    @SuppressLint("MissingPermission") // only reached after onDeviceConnected checked the permission
+    private fun hasOtherBondedSensor(name: String): Boolean {
+        val bonded = appContext.getSystemService(BluetoothManager::class.java)?.adapter?.bondedDevices ?: return true
+        return bonded.any { other ->
+            val otherName = runCatching { other.name }.getOrNull()
+            otherName != null && otherName != name && otherName.startsWith(SENSOR_PREFIX)
         }
     }
 
