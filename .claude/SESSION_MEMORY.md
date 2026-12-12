@@ -1,7 +1,8 @@
 # Session memory
-_Màj : 2026-12-07 nuit · branche : feat/bloc-design-drawer-light (fusionnée, #205) · prochaine étape : fusionner #206 vers main si vert, puis avancer develop/integration sur main_
+_Màj : 2026-12-12 · branche : develop/integration (`main` = même contenu, CI verte) · prochaine étape : aucune en cours_
 
 ## En cours
+- **2026-12-12** : #280 (service de sync en `connectedDevice` quand le Bluetooth est autorisé, plus de limite 6 h Android 15 ; capteur oublié repris s'il est le seul Dexcom appairé) vérifié sur le Pixel 8a, service en vie depuis 9 h 34. #279 (préfixes `DXCM`/`DX01`/`DX02`, fusionnée directement dans `main`) + #280 → `main` cassée (`SENSOR_PREFIX` non résolu). Réparé par #282 (→ develop/integration, `main` réintégrée) puis #283 (`release/build-fix` → main), CI verte, 3 sandbox à jour. Release installée sur le téléphone (`install -r`, 15:33), mesure seq 1161 reçue puis ack montre à 15:38:18. Journal Obsidian 2026-12-12 écrit. ONE+/Stelo pas testés sur un vrai capteur.
 - **2026-12-06 suite, validé « tout fonctionne » par l'utilisateur, envoyé vers main** (PR feat → develop/integration → main, aucune branche supprimée) :
   - Intro : 3,6 s, jouée **par-dessus l'accueil** dans `MainActivity` (extra `EXTRA_PLAY_INTRO` posé par `SplashActivity` quand l'onboarding est fait) avec fondu enchaîné 0,7 s ; sinon `SplashActivity` la joue puis ouvre l'onboarding (étape `INTRO` retirée, onboarding démarre à WELCOME). Pas rejouée si la tâche existe encore (appli en arrière-plan) ; rejouée après fermeture par glissement (le service de sync garde le process, d'où pas de drapeau process).
   - Chargement = **contour de la tuile qui se trace** (plus de barre). Fond démarre sur le blanc chaud `gfw_intro_start` #FBFBF2 puis dégradé en fondu 0,6 s. `values-v31/themes.xml` : écran de démarrage Android 12+ sans icône (sinon le G s'affichait avant l'animation).
@@ -219,6 +220,8 @@ _État au 2026-12-06 (Windows, `C:\Dev\Glucose-For-Watch`). Un point à la fois.
 7. Textes légaux : finaux (#161), en attente du retour de l'avocate ; remplacer `[Nom de l’éditeur]` / `[adresse e-mail de contact]` seulement sur instruction de l'utilisateur (jamais le nom réel sur GitHub).
 
 ## Pièges connus
+- Jamais de PR directe vers `main` : #279 l'a fait le 2026-12-12 et a cassé le build avec #280. Tout passe par develop/integration puis `release/…`.
+- Gradle depuis l'agent : `local.properties` absent de la copie → définir `ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk` ; adb = `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe` (pas dans le PATH) ; montre et téléphone branchés → toujours `adb -s`.
 - WSL depuis Windows : Git Bash réécrit les chemins `/home/...` (`MSYS` path conversion) ; PowerShell + `wsl.exe -- bash -c '…'` casse les guillemets → écrire un script et le lancer par `wsl.exe -d Ubuntu -- bash /mnt/c/.../script.sh`.
 - `cmdline-tools` du SDK Linux anciens (avertissement « SDK XML version 4 ») : fonctionnent, à mettre à jour un jour.
 - Publication d'artifact refusée par le mode auto (« Unsanctioned Communication ») si une image montre une donnée de santé (ex. rythme cardiaque sur un cadran) : masquer la donnée, puis republier.
