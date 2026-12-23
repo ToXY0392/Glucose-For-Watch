@@ -6,9 +6,17 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-23
+
 ### Corrigé
 
-- Capteur : les Dexcom ONE+ (DX01…) et Stelo (DX02…) sont maintenant détectés, plus seulement le G7.
+- Capteur : les Dexcom ONE+ (DX01…) et Stelo (DX02…) sont maintenant détectés, plus seulement le G7 (#279).
+- Synchronisation : le service reste actif toute la journée quand le Bluetooth est autorisé, sans la limite de 6 h d’Android 15 ; un capteur oublié est repris s’il est le seul Dexcom appairé (#280, #282).
+- Conditions d’utilisation : section « éditeur » reformulée en termes simples (#284).
+
+### Mises à jour
+
+- Gradle 9.9.4 (somme de contrôle vérifiée), KSP 2.3.16, AndroidX core-ktx 1.20.0 et fragment 1.9.2, plugin ktlint 15.0.1, action setup-gradle 6.5.0 (#291, #294, #287, #286).
 
 ## [1.0.1] - 2026-12-09
 
